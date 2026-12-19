@@ -1,0 +1,3077 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon-enhanced">
+  <title>LPIC-1 (101 &amp; 102) Bilingual Study &amp; Command Explorer — English / Myanmar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Light Theme Tokens (Carbon-refined) */
+      --bg: #f8f9fb;
+      --bg-elevated: #ffffff;
+      --surface-1: #f2f4f8;
+      --surface-2: #e8ecf2;
+      --surface-hover: #dde3ec;
+      --nav-bg: rgba(255, 255, 255, 0.86);
+
+      --text-primary: #121619;
+      --text-secondary: #4d5358;
+      --text-tertiary: #697077;
+
+      --border: #dde1e6;
+      --border-strong: #c1c7cd;
+
+      /* Exam Accent Tokens */
+      --exam-101: #0f62fe;
+      --exam-101-soft: #e8f0ff;
+      --exam-101-text: #0043ce;
+
+      --exam-102: #007d79;
+      --exam-102-soft: #e0f5f4;
+      --exam-102-text: #005d5d;
+
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --primary-soft: #e8f0ff;
+      --on-primary: #ffffff;
+
+      --positive: #198038;
+      --positive-soft: #defbe6;
+      --warning: #8e6a00;
+      --warning-soft: #fcf4d6;
+      --error: #da1e28;
+      --error-soft: #fff1f1;
+
+      /* Terminal Chrome */
+      --term-bg: #11161d;
+      --term-bar: #1a212b;
+      --term-border: #2a3441;
+      --term-text: #e6edf3;
+      --term-prompt: #79c0ff;
+      --term-comment: #8b949e;
+      --term-output: #7ee787;
+
+      /* Code Block */
+      --code-bg: #161b22;
+      --code-header: #1f2630;
+      --code-text: #f0f6fc;
+      --inline-code-bg: #eaeef4;
+      --inline-code-text: #0f3a9e;
+
+      /* Typography */
+      --font-sans: 'IBM Plex Sans', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      --font-mm: 'Noto Sans Myanmar', 'IBM Plex Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans Myanmar', ui-monospace, monospace;
+
+      /* Elevation & Radii */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 9999px;
+
+      --shadow-xs: 0 1px 2px rgba(18, 22, 25, 0.05);
+      --shadow-sm: 0 2px 8px rgba(18, 22, 25, 0.06);
+      --shadow-md: 0 8px 24px rgba(18, 22, 25, 0.09);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur: 180ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --bg: #0d1117;
+      --bg-elevated: #161b22;
+      --surface-1: #1c222b;
+      --surface-2: #242c38;
+      --surface-hover: #2d3645;
+      --nav-bg: rgba(13, 17, 23, 0.85);
+
+      --text-primary: #f0f6fc;
+      --text-secondary: #b1bac4;
+      --text-tertiary: #8b949e;
+
+      --border: #2a3340;
+      --border-strong: #3d4756;
+
+      --exam-101: #4589ff;
+      --exam-101-soft: rgba(69, 137, 255, 0.16);
+      --exam-101-text: #8ab4ff;
+
+      --exam-102: #3ddbd9;
+      --exam-102-soft: rgba(61, 219, 217, 0.15);
+      --exam-102-text: #74e8e6;
+
+      --primary: #4589ff;
+      --primary-hover: #6fa3ff;
+      --primary-soft: rgba(69, 137, 255, 0.16);
+      --on-primary: #0b1220;
+
+      --positive: #42be65;
+      --positive-soft: rgba(66, 190, 101, 0.15);
+      --warning: #f1c21b;
+      --warning-soft: rgba(241, 194, 27, 0.14);
+      --error: #ff8389;
+      --error-soft: rgba(255, 131, 137, 0.14);
+
+      --inline-code-bg: #222933;
+      --inline-code-text: #79c0ff;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+      overflow-x: clip;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--exam-101), var(--exam-102));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-tertiary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--surface-1);
+      padding: 0.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 3rem;
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--exam-101) 0%, var(--exam-102) 100%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--exam-101-text);
+      background: var(--exam-101-soft);
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      margin: 0.5rem 0 0;
+      color: var(--text-secondary);
+      max-width: 72ch;
+      font-size: 0.95rem;
+    }
+
+    .exam-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Typography Utilities */
+    .label-mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-tertiary);
+    }
+
+    .mm-text {
+      font-family: var(--font-mm);
+      line-height: 1.85;
+      letter-spacing: 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0.15rem 0 0;
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .subhead-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .helper-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 38px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--dur) var(--ease-out);
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-icon {
+      min-width: 38px;
+      padding: 0.45rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--exam-101-text);
+      border-color: var(--exam-101);
+    }
+    .btn-secondary:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-1);
+    }
+
+    .btn-danger-ghost {
+      background: var(--bg-elevated);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn-danger-ghost:hover {
+      background: var(--error-soft);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      height: 24px;
+      padding: 0 0.6rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+    }
+
+    .tag-101 {
+      background: var(--exam-101-soft);
+      color: var(--exam-101-text);
+    }
+
+    .tag-102 {
+      background: var(--exam-102-soft);
+      color: var(--exam-102-text);
+    }
+
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* KPI Progress Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-tile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+      transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+    }
+
+    .kpi-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .kpi-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-1);
+      color: var(--text-secondary);
+    }
+    .kpi-icon.blue { background: var(--exam-101-soft); color: var(--exam-101-text); }
+    .kpi-icon.teal { background: var(--exam-102-soft); color: var(--exam-102-text); }
+    .kpi-icon.green { background: var(--positive-soft); color: var(--positive); }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-pct {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      transition: width 360ms var(--ease-out);
+    }
+    .progress-fill.blue { background: var(--exam-101); }
+    .progress-fill.green { background: var(--positive); }
+
+    /* Control Bar (Search, Language, Exam Pills) */
+    .control-bar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      grid-template-columns: minmax(260px, 1.5fr) minmax(220px, 0.9fr) auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--text-tertiary);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.45rem;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear:hover {
+      background: var(--surface-2);
+      color: var(--text-primary);
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 40px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.9rem;
+      transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+    }
+
+    .input-search {
+      padding-left: 2.35rem;
+      padding-right: 2.25rem;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--bg-elevated);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      padding: 0.2rem;
+      border-radius: var(--radius-pill);
+      gap: 0.2rem;
+      min-height: 40px;
+      align-items: center;
+    }
+
+    .pill-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--dur) var(--ease-out);
+    }
+    .pill-tab:hover {
+      color: var(--text-primary);
+    }
+    .pill-tab.is-active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Section 1: Objective Explorer Split */
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(290px, 350px) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .module-nav-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .module-nav-header {
+      padding: 0.85rem 1rem;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .module-list {
+      display: grid;
+      max-height: 760px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .module-list::-webkit-scrollbar { width: 6px; }
+    .module-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+    .module-item-btn {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      background: var(--bg-elevated);
+      padding: 0.9rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 0.3rem;
+      transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+    }
+    .module-item-btn:last-child { border-bottom: 0; }
+    .module-item-btn:hover { background: var(--surface-1); }
+
+    .module-item-btn.is-active[data-exam="101"] {
+      background: var(--exam-101-soft);
+      border-left-color: var(--exam-101);
+    }
+    .module-item-btn.is-active[data-exam="102"] {
+      background: var(--exam-102-soft);
+      border-left-color: var(--exam-102);
+    }
+
+    .module-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .module-item-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .module-item-mm {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .check-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--positive-soft);
+      color: var(--positive);
+      flex-shrink: 0;
+    }
+
+    /* Detail Panel */
+    .detail-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .lang-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--exam-101);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.75rem;
+      align-content: start;
+    }
+    .lang-card.lang-mm {
+      border-top-color: var(--exam-102);
+    }
+
+    .lang-card p { margin: 0; }
+
+    .fact-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    /* Inline code */
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      padding: 0.14rem 0.42rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    /* Modern Code Snippet Cards */
+    .code-card-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .code-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .code-card-bar {
+      background: var(--code-header);
+      color: #c9d1d9;
+      padding: 0.45rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .code-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #8b949e;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .code-card-body {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      padding: 0.8rem 0.95rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .code-card-notes {
+      padding: 0.65rem 0.95rem;
+      display: grid;
+      gap: 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .copy-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6edf3;
+      border-radius: 4px;
+      padding: 0.22rem 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all var(--dur) var(--ease-out);
+    }
+    .copy-chip:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .copy-chip.is-copied {
+      background: rgba(66, 190, 101, 0.22);
+      border-color: rgba(66, 190, 101, 0.5);
+      color: #7ee787;
+    }
+
+    /* Section 2: Interactive Labs */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(370px, 100%), 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .lab-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .lab-inputs-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .lab-sublayer {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .mini-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    /* Realistic Terminal Chrome */
+    .terminal-window {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--term-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .terminal-chrome {
+      background: var(--term-bar);
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--term-border);
+    }
+
+    .chrome-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .chrome-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+
+    .chrome-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #9ba6b2;
+    }
+
+    .terminal-body {
+      background: var(--term-bg);
+      color: var(--term-text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .t-prompt { color: var(--term-prompt); font-weight: 600; }
+    .t-comment { color: var(--term-comment); font-style: italic; }
+    .t-out { color: var(--term-output); }
+
+    /* Section 3: Guided Exercises */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: 1rem;
+    }
+
+    .quiz-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      gap: 0.85rem;
+      align-content: start;
+      transition: border-color var(--dur) var(--ease-out);
+    }
+    .quiz-card.is-solved {
+      border-left-color: var(--positive);
+    }
+
+    .option-list {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      transition: all var(--dur) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+    .option-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: #ffffff;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #ffffff;
+    }
+
+    /* Notice Strip */
+    .notice-strip {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.86rem;
+    }
+    .notice-strip.is-success {
+      background: var(--positive-soft);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+      border-left-color: var(--positive);
+    }
+    .notice-strip.is-error {
+      background: var(--error-soft);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+      border-left-color: var(--error);
+    }
+    .notice-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Section 4: Command Table */
+    .table-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .data-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-2);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .data-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 120ms ease;
+    }
+    .data-table tbody tr:nth-child(even) {
+      background: color-mix(in srgb, var(--surface-1) 55%, transparent);
+    }
+    .data-table tbody tr:hover {
+      background: var(--primary-soft);
+    }
+    .data-table td {
+      padding: 0.7rem 0.9rem;
+      vertical-align: top;
+    }
+
+    .cmd-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .table-copy-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--dur) var(--ease-out);
+    }
+    .table-copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .table-copy-btn.is-copied {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .empty-state {
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      display: grid;
+      gap: 0.75rem;
+      justify-items: center;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--text-tertiary);
+      font-size: 0.84rem;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast Banner */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 80;
+      max-width: 360px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .control-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .control-bar .exam-filter-group {
+        grid-column: 1 / -1;
+      }
+      .explorer-split {
+        grid-template-columns: 1fr;
+      }
+      .module-list {
+        max-height: 320px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+      }
+      .control-bar {
+        grid-template-columns: 1fr;
+      }
+      .bilingual-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 1.25rem;
+      }
+      .container {
+        padding: 1.25rem 1rem 2.5rem;
+      }
+      .detail-panel, .lab-card, .quiz-card {
+        padding: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation Bar -->
+  <nav class="sticky-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="terminal" width="18" height="18"></i>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">LPIC-1 Explorer</span>
+          <span class="brand-sub">101-500 &amp; 102-500 · EN / MM</span>
+        </span>
+      </a>
+
+      <div class="nav-links" aria-label="Section jump links">
+        <a class="nav-pill" href="#section-explorer">01 Explorer</a>
+        <a class="nav-pill" href="#section-labs">02 Labs</a>
+        <a class="nav-pill" href="#section-practice">03 Practice</a>
+        <a class="nav-pill" href="#section-index">04 Index</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle-btn" class="btn btn-ghost btn-icon" title="Toggle Light / Dark theme" aria-label="Toggle Light or Dark theme" onclick="toggleTheme()">
+          <i data-lucide="moon" width="16" height="16"></i>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="exportProgress()">
+          <i data-lucide="download" width="15" height="15"></i>
+          <span>Export Notes</span>
+        </button>
+        <button type="button" id="reset-progress-btn" class="btn btn-danger-ghost btn-sm" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="15" height="15"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div>
+        <div class="hero-eyebrow">
+          <span>LPIC-1 Version 5.0</span>
+          <span>·</span>
+          <span>Dual-Language Study Console</span>
+        </div>
+        <h1 class="hero-title">LPIC-1 Bilingual Study &amp; Command Explorer</h1>
+        <p class="hero-desc">
+          English &amp; Myanmar (<span class="mm-text" lang="my">မြန်မာဘာသာ</span>) side-by-side guide to Linux system architecture, shell scripting, localisation, networking, and security — grounded in the LPI 101-500 &amp; 102-500 learning materials.
+        </p>
+      </div>
+      <div class="exam-legend">
+        <span class="tag tag-101">Exam 101 · System Architecture &amp; Files</span>
+        <span class="tag tag-102">Exam 102 · Shell, Locale, Net &amp; Security</span>
+      </div>
+    </header>
+
+    <!-- KPI Progress Dashboard -->
+    <section aria-label="Study metrics">
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-top">
+            <span class="label-mono">Objectives Reviewed</span>
+            <span class="kpi-icon blue" aria-hidden="true"><i data-lucide="book-check" width="17" height="17"></i></span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpi-reviewed">0 / 10</div>
+            <span class="kpi-pct" id="kpi-reviewed-pct">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill blue" id="kpi-reviewed-bar"></div>
+          </div>
+          <span class="helper-text" id="kpi-reviewed-hint">Mark objectives as you master them</span>
+        </div>
+
+        <div class="kpi-tile">
+          <div class="kpi-top">
+            <span class="label-mono">Guided Exercises Solved</span>
+            <span class="kpi-icon green" aria-hidden="true"><i data-lucide="check-circle-2" width="17" height="17"></i></span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpi-solved">0 / 8</div>
+            <span class="kpi-pct" id="kpi-solved-pct">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill green" id="kpi-solved-bar"></div>
+          </div>
+          <span class="helper-text">Source-based LPIC-1 self-checks</span>
+        </div>
+
+        <div class="kpi-tile">
+          <div class="kpi-top">
+            <span class="label-mono">Commands &amp; Paths Indexed</span>
+            <span class="kpi-icon teal" aria-hidden="true"><i data-lucide="terminal-square" width="17" height="17"></i></span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpi-commands">38</div>
+            <span class="tag tag-102">101 + 102</span>
+          </div>
+          <span class="helper-text">Quick-copy reference across both exams</span>
+        </div>
+
+        <div class="kpi-tile">
+          <div class="kpi-top">
+            <span class="label-mono">Language Display Mode</span>
+            <span class="kpi-icon" aria-hidden="true"><i data-lucide="languages" width="17" height="17"></i></span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpi-lang-mode" style="font-size: 1.35rem;">EN + MM</div>
+            <span class="tag tag-101">Bilingual</span>
+          </div>
+          <span class="helper-text">English UI with bilingual explanations</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Control Bar -->
+    <section aria-label="Filters and language controls">
+      <div class="control-bar">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Search Objectives, Commands, or File Paths</label>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true"><i data-lucide="search" width="16" height="16"></i></span>
+            <input
+              id="search-input"
+              type="text"
+              class="input input-search"
+              placeholder="e.g. iconv, ld.so, umask, gpg, /etc/passwd, sed"
+              oninput="handleSearchInput(this.value)"
+            >
+            <button type="button" id="search-clear-btn" class="search-clear hidden" aria-label="Clear search" onclick="clearSearchOnly()">
+              <i data-lucide="x" width="15" height="15"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="lang-mode-select">Explanation Language View</label>
+          <select id="lang-mode-select" class="select" onchange="setLanguageMode(this.value)">
+            <option value="dual">Dual Language (English + Myanmar)</option>
+            <option value="en">English Explanations Only</option>
+            <option value="mm">Myanmar Explanations (English Labels)</option>
+          </select>
+        </div>
+
+        <div class="field-group exam-filter-group">
+          <span class="field-label">Exam Scope</span>
+          <div class="pill-tabs" role="tablist" aria-label="Exam filter">
+            <button type="button" class="pill-tab is-active" data-exam="all" onclick="setExamFilter('all')">All (10)</button>
+            <button type="button" class="pill-tab" data-exam="101" onclick="setExamFilter('101')">Exam 101 (5)</button>
+            <button type="button" class="pill-tab" data-exam="102" onclick="setExamFilter('102')">Exam 102 (5)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Bilingual Objective Explorer -->
+    <section id="section-explorer" style="display: grid; gap: 1rem;">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">01 · Core Curriculum Explorer</span>
+          <h2 class="section-title">LPIC-1 Objectives in English &amp; Myanmar</h2>
+        </div>
+        <span class="helper-text" id="explorer-count-label">Showing 10 of 10 modules</span>
+      </div>
+
+      <div id="explorer-empty" class="empty-state hidden">
+        <i data-lucide="search-x" width="28" height="28" style="color: var(--text-tertiary);"></i>
+        <span class="label-mono">No Matching Objectives</span>
+        <p class="helper-text">No objectives match your current search or exam filter. Try clearing the search box or switching back to All exams.</p>
+        <button type="button" class="btn btn-primary" onclick="clearFilters()">Reset Filters</button>
+      </div>
+
+      <div id="explorer-split" class="explorer-split">
+        <aside class="module-nav-panel" aria-label="LPIC-1 objective list">
+          <div class="module-nav-header">
+            <span class="label-mono">Objectives</span>
+            <span class="tag" id="nav-badge-count">10 modules</span>
+          </div>
+          <div id="module-list" class="module-list"></div>
+        </aside>
+
+        <article id="module-detail" class="detail-panel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Source Labs -->
+    <section id="section-labs" style="display: grid; gap: 1rem;">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">02 · Hands-On Exam Calculators &amp; Simulators</span>
+          <h2 class="section-title">Interactive Source Labs (Subnetting, Locale &amp; Permissions)</h2>
+        </div>
+        <span class="helper-text">Built directly from LPI 101-500 &amp; 102-500 guided exercises</span>
+      </div>
+
+      <div class="labs-grid">
+        <!-- Lab A: IPv4 Subnetting -->
+        <div class="lab-card">
+          <div style="display: flex; justify-content: space-between; align-items: start; gap: 0.75rem;">
+            <div>
+              <span class="label-mono">Lab A · Exam 102 Networking</span>
+              <h3 class="subhead-title" style="margin-top: 0.2rem;">IPv4 Subnet &amp; CIDR Inspector</h3>
+            </div>
+            <span class="tag tag-102">109.1</span>
+          </div>
+
+          <p class="helper-text">
+            Test any IPv4 address and CIDR prefix. Pre-loaded with the source exercise: <code class="inline-code">172.16.30.230</code> / <code class="inline-code">255.255.255.224</code>.
+          </p>
+
+          <div class="lab-inputs-row">
+            <div class="field-group">
+              <label class="field-label" for="subnet-ip">IPv4 Address</label>
+              <input id="subnet-ip" type="text" class="input" value="172.16.30.230" oninput="updateSubnetLab()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="subnet-cidr">Prefix / Netmask</label>
+              <select id="subnet-cidr" class="select" onchange="updateSubnetLab()">
+                <option value="24">/24 (255.255.255.0)</option>
+                <option value="25">/25 (255.255.255.128)</option>
+                <option value="26">/26 (255.255.255.192)</option>
+                <option value="27" selected>/27 (255.255.255.224)</option>
+                <option value="28">/28 (255.255.255.240)</option>
+                <option value="29">/29 (255.255.255.248)</option>
+                <option value="30">/30 (255.255.255.252)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="loadSubnetPreset('172.16.30.230', 27)">Source Exercise (/27)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="loadSubnetPreset('192.168.1.77', 24)">SSH Host Lab (/24)</button>
+          </div>
+
+          <div id="subnet-error" class="notice-strip is-error hidden"></div>
+
+          <div class="lab-sublayer">
+            <div class="stat-grid" id="subnet-results"></div>
+            <div id="subnet-bilingual-note" style="display: grid; gap: 0.35rem; padding-top: 0.6rem; border-top: 1px solid var(--border);"></div>
+          </div>
+        </div>
+
+        <!-- Lab B: Locale, Timezone & iconv -->
+        <div class="lab-card">
+          <div style="display: flex; justify-content: space-between; align-items: start; gap: 0.75rem;">
+            <div>
+              <span class="label-mono">Lab B · Objective 107.3</span>
+              <h3 class="subhead-title" style="margin-top: 0.2rem;">Locale, Timezone &amp; <code class="inline-code">iconv</code> Simulator</h3>
+            </div>
+            <span class="tag tag-102">107.3</span>
+          </div>
+
+          <p class="helper-text">
+            Observe how <code class="inline-code">LANG</code>, <code class="inline-code">LC_ALL</code>, <code class="inline-code">TZ</code>, and <code class="inline-code">iconv</code> control shell dates, decimal separators, and encoding conversion.
+          </p>
+
+          <div class="lab-inputs-row">
+            <div class="field-group">
+              <label class="field-label" for="lab-lang">System LANG</label>
+              <select id="lab-lang" class="select" onchange="updateLocaleLab()">
+                <option value="pt_BR.UTF-8" selected>pt_BR.UTF-8 (Brazilian Portuguese)</option>
+                <option value="de_DE.UTF-8">de_DE.UTF-8 (German — comma decimal)</option>
+                <option value="en_US.UTF-8">en_US.UTF-8 (American English — dot decimal)</option>
+                <option value="C">C (POSIX bytewise order)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="lab-lcall">Override LC_ALL</label>
+              <select id="lab-lcall" class="select" onchange="updateLocaleLab()">
+                <option value="">(unset — inherit LANG)</option>
+                <option value="en_US.UTF-8">en_US.UTF-8 (Override all)</option>
+                <option value="C">C (Force ASCII bytewise sort)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lab-inputs-row">
+            <div class="field-group">
+              <label class="field-label" for="lab-tz">TZ Environment Variable</label>
+              <select id="lab-tz" class="select" onchange="updateLocaleLab()">
+                <option value="Africa/Cairo" selected>Africa/Cairo (EET +02)</option>
+                <option value="America/Sao_Paulo">America/Sao_Paulo (-03)</option>
+                <option value="Europe/Brussels">Europe/Brussels (CET +01)</option>
+                <option value="Pacific/Auckland">Pacific/Auckland (NZDT +13)</option>
+                <option value="Asia/Yangon">Asia/Yangon (MMT +06:30)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="lab-iconv">iconv Conversion Preset</label>
+              <select id="lab-iconv" class="select" onchange="updateLocaleLab()">
+                <option value="win1252">WINDOWS-1252 -> UTF-8 (old.txt to new.txt)</option>
+                <option value="translit">UTF-8 -> ASCII//TRANSLIT (readme.txt to ascii.txt)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-chrome">
+              <span class="chrome-dots" aria-hidden="true">
+                <span class="chrome-dot dot-r"></span>
+                <span class="chrome-dot dot-y"></span>
+                <span class="chrome-dot dot-g"></span>
+              </span>
+              <span class="chrome-title">bash — lpic1-lab</span>
+              <span style="width: 36px;"></span>
+            </div>
+            <div id="locale-terminal" class="terminal-body" aria-live="polite"></div>
+          </div>
+
+          <div id="locale-bilingual-note" style="display: grid; gap: 0.35rem;"></div>
+        </div>
+
+        <!-- Lab C: Permissions, umask & Special Bits -->
+        <div class="lab-card">
+          <div style="display: flex; justify-content: space-between; align-items: start; gap: 0.75rem;">
+            <div>
+              <span class="label-mono">Lab C · Objectives 104 &amp; 105</span>
+              <h3 class="subhead-title" style="margin-top: 0.2rem;"><code class="inline-code">umask</code>, Special Bits &amp; <code class="inline-code">test</code> Lab</h3>
+            </div>
+            <span class="tag tag-101">104 / 105</span>
+          </div>
+
+          <p class="helper-text">
+            Compute default file/directory permissions from <code class="inline-code">umask</code> (e.g., <code class="inline-code">027</code>) and inspect SUID/SGID <code class="inline-code">ls -l</code> notation.
+          </p>
+
+          <div class="lab-inputs-row">
+            <div class="field-group">
+              <label class="field-label" for="lab-umask">umask Octal Value</label>
+              <select id="lab-umask" class="select" onchange="updatePermLab()">
+                <option value="027" selected>027 (Source Guided Exercise)</option>
+                <option value="022">022 (Standard default)</option>
+                <option value="077">077 (Private user only)</option>
+                <option value="002">002 (Group collaborative)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="lab-special">Special Bit Scenario</label>
+              <select id="lab-special" class="select" onchange="updatePermLab()">
+                <option value="suid-no-x" selected>chmod u-x on SUID file (-rwSr-xr-x)</option>
+                <option value="suid-x">SUID with execute (-rwsr-xr-x)</option>
+                <option value="sgid-dir">chmod g+s on directory (drwxr-sr-x)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lab-sublayer">
+            <div class="stat-grid" id="perm-results"></div>
+            <div id="perm-bilingual-note" style="display: grid; gap: 0.35rem; padding-top: 0.6rem; border-top: 1px solid var(--border);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Guided Practice Exercises -->
+    <section id="section-practice" style="display: grid; gap: 1rem;">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">03 · Bilingual Exam Check</span>
+          <h2 class="section-title">Guided &amp; Explorational Exercise Self-Test</h2>
+        </div>
+        <span class="tag tag-positive" id="practice-summary">0 of 8 answered correctly</span>
+      </div>
+
+      <div id="quiz-grid" class="quiz-grid"></div>
+    </section>
+
+    <!-- Section 4: Searchable Command & File Path Reference Table -->
+    <section id="section-index" style="display: grid; gap: 1rem;">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">04 · Quick Lookup Table</span>
+          <h2 class="section-title">Commands, Config Files &amp; Utilities Index</h2>
+        </div>
+        <div class="field-group" style="min-width: 240px;">
+          <label class="field-label" for="table-filter">Filter Index by Category</label>
+          <select id="table-filter" class="select" onchange="renderCommandTable()">
+            <option value="all">All Categories</option>
+            <option value="Boot & Packages">Boot &amp; Packages (101)</option>
+            <option value="Files, Streams & Links">Files, Streams &amp; Links (101)</option>
+            <option value="Shell & Scripting">Shell &amp; Scripting (102)</option>
+            <option value="Locale & System Services">Locale &amp; System Services (102)</option>
+            <option value="Networking & Security">Networking &amp; Security (102)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Command / Path</th>
+                <th>Exam</th>
+                <th>Category</th>
+                <th>English Purpose</th>
+                <th>Myanmar Explanation (<span class="mm-text" lang="my">မြန်မာရှင်းလင်းချက်</span>)</th>
+              </tr>
+            </thead>
+            <tbody id="command-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="footer-note">
+      <div>
+        <strong>Sources:</strong> LPI Learning Material 101-500 (LPIC-1 Exam 101, Version 5.0) and LPI Learning Material 102-500 (LPIC-1 Exam 102, Version 5.0).
+      </div>
+      <div>
+        Page framing &amp; controls in English · Curriculum content in English &amp; Myanmar (<span class="mm-text" lang="my">မြန်မာ</span>).
+      </div>
+    </footer>
+  </main>
+
+  <div id="status-banner" class="notice-strip toast-banner hidden" role="status"></div>
+
+  <script>
+    const MODULES = [
+      {
+        id: `101-2-boot`,
+        exam: `101`,
+        code: `101.2`,
+        weight: `Weight 3`,
+        titleEn: `Boot the System & Service Managers`,
+        titleMm: `စနစ် Boot တက်ခြင်းနှင့် Service Manager များ`,
+        summaryEn: `Traces the Linux boot chain from BIOS/UEFI firmware through GRUB, kernel parameters, initramfs, init/systemd/Upstart, and boot log inspection.`,
+        summaryMm: `BIOS/UEFI မှစတင်၍ GRUB Bootloader၊ Kernel Parameter များ၊ initramfs နှင့် init/systemd/Upstart ဝန်ဆောင်မှုစီမံခန့်ခွဲမှုအပြင် Boot မှတ်တမ်းစစ်ဆေးခြင်းတို့ကို ရှင်းပြထားသည်။`,
+        pointsEn: [
+          `GRUB is the standard x86 bootloader. Hold Shift on BIOS systems or press Esc on UEFI systems if the OS menu does not appear automatically.`,
+          `From the GRUB menu, select an installed kernel and pass parameters in option=value format before loading initramfs and init.`,
+          `Service managers control active daemons at runtime without rebooting: SysVinit (SysV) uses shell scripts, while systemd and Upstart use a manager program plus configuration files.`,
+          `Inspect boot events in system logs using dmesg (kernel ring buffer) and journalctl (systemd journal).`
+        ],
+        pointsMm: [
+          `GRUB (Grand Unified Bootloader) သည် x86 စနစ်များတွင် အသုံးအများဆုံး Bootloader ဖြစ်ပြီး မီနူးမပေါ်ပါက BIOS တွင် Shift ခလုတ်၊ UEFI တွင် Esc ခလုတ်ကို နှိပ်၍ ခေါ်နိုင်သည်။`,
+          `GRUB မီနူးမှ Kernel ကို ရွေးချယ်ပြီး option=value ပုံစံဖြင့် Kernel Parameter အသစ်များ ထည့်သွင်းပေးနိုင်သည်။`,
+          `စနစ်ကို Reboot မချဘဲ Daemon များကို ဖွင့်/ပိတ်ရန် SysVinit (Shell script နည်းလမ်း) နှင့် ခေတ်သစ် systemd / Upstart (ပရိုဂရမ်နှင့် Config ဖိုင်နည်းလမ်း) တို့ကို အသုံးပြုသည်။`,
+          `Boot တက်စဉ် ဖြစ်ပျက်မှုများကို dmesg နှင့် journalctl မှတ်တမ်းများတွင် ပြန်လည်စစ်ဆေးနိုင်သည်။`
+        ],
+        commands: [
+          { cmd: `dmesg | less`, noteEn: `Inspect kernel boot ring-buffer messages`, noteMm: `Kernel boot တက်စဉ် မှတ်တမ်းများကို ကြည့်ရှုရန်` },
+          { cmd: `journalctl -b`, noteEn: `View systemd journal logs for the current boot`, noteMm: `လက်ရှိ Boot အတွက် systemd journal မှတ်တမ်းကို ကြည့်ရန်` }
+        ],
+        paths: [`BIOS / UEFI`, `GRUB`, `initramfs`, `SysVinit`, `systemd`, `Upstart`]
+      },
+      {
+        id: `102-3-4-libs-pkg`,
+        exam: `101`,
+        code: `102.3 · 102.4`,
+        weight: `Core`,
+        titleEn: `Shared Libraries & Debian Package Tools`,
+        titleMm: `Shared Library များနှင့် Debian Package စီမံခန့်ခွဲမှု`,
+        summaryEn: `Covers dynamic vs. static libraries, sonames, dynamic linker configuration (ld.so), and Debian dpkg / apt-cache / apt-file package queries.`,
+        summaryMm: `Shared နှင့် Static Library ကွာခြားချက်၊ soname များ၊ ld.so Dynamic Linker ချိန်ညှိပုံနှင့် Debian စနစ်သုံး dpkg / apt-cache / apt-file အမိန့်များကို ဖော်ပြထားသည်။`,
+        pointsEn: [
+          `Shared (dynamic) libraries reduce executable size and live in preferred directories such as /lib and /usr/lib, identified by sonames.`,
+          `The dynamic linker ld.so (or ld-linux.so) resolves dependencies using /etc/ld.so.conf, files inside /etc/ld.so.conf.d/, and the LD_LIBRARY_PATH environment variable.`,
+          `Use dpkg -i package.deb to install a local .deb archive and dpkg -L to list files installed by a package.`,
+          `Query local APT caches with apt-cache search, and locate which package provides a specific file via apt-file update, apt-file search, and apt-file list.`
+        ],
+        pointsMm: [
+          `Shared (Dynamic) Library များသည် /lib နှင့် /usr/lib ကဲ့သို့ နေရာများတွင် ရှိပြီး soname ဖြင့် အမည်ပေးထားသည်။ Static Library များနှင့် မတူဘဲ ပရိုဂရမ်များ မျှဝေသုံးစွဲနိုင်သည်။`,
+          `Dynamic Linker ဖြစ်သော ld.so (သို့) ld-linux.so သည် /etc/ld.so.conf၊ ld.so.conf.d လမ်းညွှန်နှင့် LD_LIBRARY_PATH တို့မှတစ်ဆင့် Library လမ်းကြောင်းများကို ရှာဖွေပေးသည်။`,
+          `dpkg -i package.deb ဖြင့် .deb ဖိုင်ကို ထည့်သွင်းနိုင်ပြီး dpkg -L ဖြင့် Package အတွင်းပါ ဖိုင်စာရင်းကို ကြည့်နိုင်သည်။`,
+          `apt-cache search ဖြင့် APT cache ထဲရှိ Package ကို ရှာနိုင်ပြီး apt-file update / search / list တို့ဖြင့် ဖိုင်တစ်ခု မည်သည့် Package တွင် ပါဝင်ကြောင်း ရှာဖွေနိုင်သည်။`
+        ],
+        commands: [
+          { cmd: `sudo dpkg -i package.deb`, noteEn: `Install a local Debian package archive`, noteMm: `စက်တွင်းရှိ .deb Package ကို ထည့်သွင်းရန်` },
+          { cmd: `apt-cache search <pattern>`, noteEn: `Search local APT cached package database`, noteMm: `APT cache ဒေတာဘေ့စ်အတွင်း Package ရှာဖွေရန်` },
+          { cmd: `apt-file update && apt-file search <file>`, noteEn: `Update file index and find which package owns a file`, noteMm: `apt-file စာရင်းအသစ်တင်ပြီး ဖိုင်ပါဝင်သော Package ကို ရှာရန်` }
+        ],
+        paths: [`/lib`, `/usr/lib`, `/etc/ld.so.conf`, `/etc/ld.so.conf.d/`, `LD_LIBRARY_PATH`, `ld.so`]
+      },
+      {
+        id: `102-6-virt`,
+        exam: `101`,
+        code: `102.6`,
+        weight: `Core`,
+        titleEn: `Virtualization Guests, Templates & D-Bus ID`,
+        titleMm: `Virtualization Guest များ၊ Template နှင့် D-Bus Machine ID`,
+        summaryEn: `Explains how hypervisors isolate guest hardware, SAN/NAS/LVM backing storage in platforms like oVirt/RHEV, and cloning hygiene.`,
+        summaryMm: `Hypervisor မှ Guest စနစ်များကို ခွဲဝေအုပ်ချုပ်ပုံ၊ SAN/NAS/LVM သိုလှောင်မှုများနှင့် VM Template များ Clone လုပ်ရာတွင် D-Bus Machine ID အသစ်ထုတ်ပေးရန် လိုအပ်ပုံကို ရှင်းပြထားသည်။`,
+        pointsEn: [
+          `A hypervisor runs guest virtual machines with software-emulated BIOS and disk controllers while sharing host RAM and CPU.`,
+          `Platforms such as Red Hat Enterprise Virtualization (RHEV) and oVirt use SAN or NAS backing storage paired with LVM to resize disks and take snapshots.`,
+          `VM templates pre-install base packages and authentication/locale settings to speed up provisioning.`,
+          `When cloning a VM template, rename the guest, generate a new MAC address, and regenerate the D-Bus machine ID so hypervisor resources map to the right guest.`
+        ],
+        pointsMm: [
+          `Hypervisor သည် Host စက်၏ RAM နှင့် CPU ကို ခွဲဝေပေးပြီး BIOS နှင့် Disk Controller ကဲ့သို့ အစိတ်အပိုင်းများကို ဆော့ဖ်ဝဲဖြင့် ပုံတူဖန်တီးကာ Guest VM များကို လည်ပတ်စေသည်။`,
+          `Red Hat Enterprise Virtualization (RHEV) နှင့် oVirt တို့တွင် SAN/NAS သိုလှောင်မှုများပေါ်၌ LVM ကို အသုံးပြု၍ VM Disk အရွယ်အစား ချဲ့/ချုံ့ခြင်းနှင့် Snapshot ရိုက်ခြင်းများ ပြုလုပ်နိုင်သည်။`,
+          `VM Template များသည် အခြေခံ OS နှင့် Locale/Authentication ဆက်တင်များ ကြိုတင်ထည့်သွင်းထားသဖြင့် စနစ်သစ်တည်ဆောက်ချိန်ကို သက်သာစေသည်။`,
+          `Template မှ VM အသစ် Clone လုပ်သည့်အခါ Hostname ပြောင်းခြင်း၊ MAC Address အသစ်ထုတ်ခြင်းနှင့် D-Bus machine ID အသစ်ဖန်တီးခြင်းတို့ ပြုလုပ်ရမည်။`
+        ],
+        commands: [
+          { cmd: `cat /etc/machine-id`, noteEn: `Inspect the unique machine ID used by systemd / D-Bus`, noteMm: `စနစ်၏ D-Bus / systemd machine ID ကို စစ်ဆေးရန်` },
+          { cmd: `dbus-uuidgen --ensure`, noteEn: `Verify or regenerate a D-Bus machine UUID after cloning`, noteMm: `VM Clone လုပ်ပြီးနောက် D-Bus UUID အသစ်စစ်ဆေး/ဖန်တီးရန်` }
+        ],
+        paths: [`Hypervisor / Guest`, `SAN / NAS`, `LVM Snapshots`, `D-Bus Machine ID`, `MAC Address`]
+      },
+      {
+        id: `103-streams-proc`,
+        exam: `101`,
+        code: `103.2 – 103.7`,
+        weight: `High`,
+        titleEn: `Streams, find, sed, screen/tmux & Process Niceness`,
+        titleMm: `Stream/Pipe များ၊ find၊ sed၊ screen/tmux နှင့် Process Niceness`,
+        summaryEn: `Combines Unix stdin/stdout/stderr piping with touch, find regex searches, sed line filtering, terminal multiplexers, and ps niceness (-20 to 19).`,
+        summaryMm: `Unix stdin/stdout/stderr ပိုက်လိုင်းများ၊ touch နှင့် find regex ရှာဖွေမှု၊ sed စာကြောင်းစစ်ထုတ်မှု၊ screen/tmux နှင့် ps Process Niceness (-20 မှ 19) တို့ကို စုစည်းထားသည်။`,
+        pointsEn: [
+          `Programs read from stdin, write to stdout, and report errors to stderr—chaining small tools together via pipes and redirections.`,
+          `touch creates empty files or updates timestamps. find supports globbing (-name "*.png") and full-path regex (-regex '.*/\\..*' -size +100M, or -iregex for case-insensitive).`,
+          `sed -n suppresses default output so only addressed lines print (-e '1'p -e '10'p -e '$'p). Regex addresses between slashes delete matching lines (sed "1d;/:.*2.*/d" or sed -e "/^#/d").`,
+          `screen (Ctrl+a n/p/number/") and tmux (tmux ls, Ctrl+b :new, Ctrl+b $) keep independent shell sessions alive even when detached.`,
+          `Every normal process starts at nice value 0 (priority 120). Niceness ranges from -20 (highest priority, less nice) to 19 (lowest priority, more nice), shown in the NI column of ps.`
+        ],
+        pointsMm: [
+          `Unix ပရိုဂရမ်များသည် stdin မှ လက်ခံ၍ stdout သို့ ထုတ်ပေးပြီး အမှားများကို stderr သို့ ပို့ပေးကာ Pipe နှင့် Redirection များဖြင့် တွဲဖက်အလုပ်လုပ်သည်။`,
+          `touch သည် ဖိုင်အလွတ်ဖန်တီးခြင်း သို့မဟုတ် Timestamp ပြင်ခြင်းပြုလုပ်သည်။ find တွင် -name "*.png" (glob) သို့မဟုတ် -regex / -iregex ဖြင့် ပုံစံတူဖိုင်များကို ရှာနိုင်သည်။`,
+          `sed -n သည် ပုံမှန်ထုတ်ပေးမှုကို ပိတ်ပြီး သတ်မှတ်ထားသော စာကြောင်းများကိုသာ ထုတ်ပေးသည်။ မျဉ်းစောင်း (/) ကြားရှိ Regular Expression ဖြင့် ကိုက်ညီသော စာကြောင်းများကို ဖျက်နိုင်သည် (ဥပမာ /^#/d)။`,
+          `screen (Ctrl+a n/p/") နှင့် tmux (tmux ls, Ctrl+b :new, Ctrl+b $) တို့သည် Detach လုပ်ထားသည့်တိုင် ပရိုဂရမ်များကို ဆက်လက် Run နေစေသည်။`,
+          `ပုံမှန် Process တစ်ခုသည် Nice တန်ဖိုး 0 (Priority 120) ဖြင့် စတင်ပြီး -20 (ဦးစားပေးအမြင့်ဆုံး) မှ 19 (ဦးစားပေးအနိမ့်ဆုံး) အထိ သတ်မှတ်နိုင်သည်။`
+        ],
+        commands: [
+          { cmd: `find $HOME -regex '.*/\\..*' -size +100M`, noteEn: `Find hidden files or files in hidden dirs larger than 100 MiB`, noteMm: `100MB ထက်ကြီးသော Hidden ဖိုင်များကို ရှာဖွေရန်` },
+          { cmd: `sed -e "/^#/d" /etc/services`, noteEn: `Print /etc/services omitting comment lines starting with #`, noteMm: `# ဖြင့်စသော မှတ်ချက်စာကြောင်းများကို ဖယ်၍ ပြသရန်` },
+          { cmd: `ps -e -o user,uid,comm,tty,pid,ppid,pri,pmem,pcpu --sort=-pcpu | head`, noteEn: `Show top CPU-consuming processes with custom columns`, noteMm: `CPU အသုံးအများဆုံး Process များကို စိတ်ကြိုက်ကော်လံများဖြင့် ကြည့်ရန်` }
+        ],
+        paths: [`stdin / stdout / stderr`, `screen (Ctrl+a)`, `tmux (Ctrl+b)`, `NI: -20 to 19`, `/etc/services`]
+      },
+      {
+        id: `104-fs-perm-links`,
+        exam: `101`,
+        code: `104.3 – 104.7`,
+        weight: `High`,
+        titleEn: `Mounts, Permissions (SUID/SGID/umask), Links & FHS`,
+        titleMm: `Filesystem Mount၊ Permissions (SUID/SGID/umask)၊ Link များနှင့် FHS`,
+        summaryEn: `Covers mount -t filtering, SGID directory inheritance, SUID uppercase S behavior, umask 027 calculation, hard vs. soft links, and /var/tmp vs. /run.`,
+        summaryMm: `mount -t စစ်ထုတ်ခြင်း၊ SGID/SUID အထူးခွင့်ပြုချက်များ (စာလုံးကြီး S အဓိပ္ပာယ်)၊ umask 027 တွက်ချက်မှု၊ Hard Link နှင့် Symbolic Link ကွာခြားချက်၊ /var/tmp နှင့် /run တို့ကို ရှင်းပြထားသည်။`,
+        pointsEn: [
+          `mount lists all active filesystems including in-memory runtime filesystems; use mount -t ext4 (or comma-separated types) to filter.`,
+          `Setting SGID on a directory (chmod g+s Sample_Directory/) marks it drwxr-sr-x so newly created files inherit the directory group.`,
+          `On an SUID script (-rwsr-xr-x), running chmod u-x produces -rwSr-xr-x: uppercase S indicates the SUID bit is set while owner execute permission is absent.`,
+          `Hard links share the same inode and survive mv/rm of the original name. Symbolic links (ln -s) show type l, point to a path, and work across partitions and directories.`,
+          `/var/tmp persists across reboots, whereas /run stores runtime .pid data and must be cleared at boot (replacing legacy /var/run).`
+        ],
+        pointsMm: [
+          `mount အမိန့်သည် Memory တွင်းရှိ Runtime Filesystem များအပါအဝင် Mount လုပ်ထားသမျှကို ပြသပြီး mount -t ext4 ဖြင့် အမျိုးအစားခွဲ၍ ကြည့်နိုင်သည်။`,
+          `Directory တစ်ခုတွင် SGID (chmod g+s) ထည့်ထားပါက အတွင်း၌ အသစ်ဖန်တီးသော ဖိုင်များသည် ထို Directory ၏ Group ပိုင်ဆိုင်မှုကို ဆက်ခံရရှိသည်။`,
+          `SUID ပါသော ဖိုင် (-rwsr-xr-x) မှ chmod u-x ဖြင့် Owner execute ဖြုတ်လိုက်လျှင် -rwSr-xr-x ဖြစ်သွားပြီး စာလုံးကြီး S သည် Execute ခွင့်ပြုချက်မရှိဘဲ SUID ဖွင့်ထားကြောင်း ပြသည်။`,
+          `Hard Link သည် တူညီသော inode ကို ညွှန်ပြသဖြင့် မူလဖိုင်ကို ရွှေ့/ဖျက်သော်လည်း မပျက်စီးပါ။ Symbolic Link (ln -s) သည် l ဖြင့်ပြပြီး Partition မတူသည့် ဖိုင်/Folder များကိုပါ ညွှန်နိုင်သည်။`,
+          `/var/tmp ရှိ ဖိုင်များသည် Reboot ချပြီးနောက် ဆက်လက်တည်ရှိသော်လည်း /run (ယခင် /var/run) ရှိ .pid ဖိုင်များကိုမူ Boot တက်ချိန်တွင် ရှင်းလင်းပစ်သည်။`
+        ],
+        commands: [
+          { cmd: `mount -t ext4`, noteEn: `List only mounted ext4 filesystems`, noteMm: `ext4 အမျိုးအစား Mount လုပ်ထားသော Filesystem များကိုသာ ကြည့်ရန်` },
+          { cmd: `sudo chmod g+s Sample_Directory/`, noteEn: `Set SGID bit on a directory for group inheritance`, noteMm: `Directory ပေါ်တွင် SGID bit သတ်မှတ်ရန်` },
+          { cmd: `ln -s target.txt /home/carol/Documents/softlink`, noteEn: `Create a symbolic (soft) link pointing to target.txt`, noteMm: `target.txt သို့ ညွှန်ပြသော Symbolic Link ဖန်တီးရန်` }
+        ],
+        paths: [`/var/tmp (persists)`, `/run (cleared on boot)`, `/var/run`, `umask 027`, `inode / ln -s`]
+      },
+      {
+        id: `105-shell-test`,
+        exam: `102`,
+        code: `105.1 · 105.2`,
+        weight: `High`,
+        titleEn: `Shell Variables, Clean Environments & test Conditionals`,
+        titleMm: `Shell Variable များ၊ Environment ရှင်းလင်းခြင်းနှင့် test စစ်ဆေးချက်များ`,
+        summaryEn: `Covers strict no-space variable assignment, env -i bash, BASH_ENV, PATH updates in ~/.profile, let arithmetic, and file/string/numeric test operators.`,
+        summaryMm: `Variable သတ်မှတ်ရာတွင် Space မထည့်ရသည့် စည်းမျဉ်း၊ env -i bash၊ BASH_ENV၊ ~/.profile အတွင်း PATH ထည့်သွင်းမှု၊ let တွက်ချက်မှုနှင့် test ဖိုင်/စာသား/ဂဏန်း စစ်ဆေးချက်များကို ဖော်ပြထားသည်။`,
+        pointsEn: [
+          `Variable assignments cannot have spaces around = (distro=zorinos is valid; distro =zorinos fails). Check values with echo $distro.`,
+          `env -i bash starts a minimal shell clearing most variables, functions, and aliases. Non-interactive non-login scripts read the file referenced by BASH_ENV.`,
+          `Always double-quote tested variables ("$VAR1") so empty variables do not cause missing-operand syntax errors.`,
+          `File tests: -nt (newer than), -ot (older than), -ef (hardlink). String tests: -z (empty), -n (non-empty), =, !=, <, >. Numeric tests: -lt, -gt, -le, -ge, -eq, -ne; modifiers ! and -a.`,
+          `Set LANG=C before alphabetical string comparisons (< or >) in scripts so locale collation rules do not alter ordering.`
+        ],
+        pointsMm: [
+          `Bash တွင် Variable သတ်မှတ်သည့်အခါ = ဘေးနှစ်ဖက်တွင် Space လုံးဝမထားရပါ (ဥပမာ distro=zorinos)။ echo $distro ဖြင့် တန်ဖိုးကို ပြန်ကြည့်နိုင်သည်။`,
+          `env -i bash သည် Environment Variable အများစုကို ရှင်းလင်း၍ Shell အသစ်ဖွင့်ပေးသည်။ Non-interactive Script များသည် BASH_ENV ဖိုင်ကို ဖတ်ရှုသည်။`,
+          `test စစ်ဆေးရာတွင် Variable ဗလာဖြစ်နေပါက Syntax Error မတက်စေရန် "$VAR1" ဟု Double Quote ဖြင့် အမြဲဝန်းရံသင့်သည်။`,
+          `ဖိုင်စစ်ဆေးမှု (-nt, -ot, -ef)၊ စာသားစစ်ဆေးမှု (-z, -n, =, !=, <, >) နှင့် ဂဏန်းစစ်ဆေးမှု (-lt, -gt, -le, -ge, -eq, -ne) တို့အပြင် ! နှင့် -a တို့ကို သုံးနိုင်သည်။`,
+          `စာသားအက္ခရာစဉ် နှိုင်းယှဉ်ရာတွင် စနစ် Locale ကြောင့် ရလဒ်မပြောင်းစေရန် Script အတွင်း LANG=C သတ်မှတ်သင့်သည်။`
+        ],
+        commands: [
+          { cmd: `env -i bash`, noteEn: `Launch a clean Bash session without inherited environment`, noteMm: `Environment Variable များ ရှင်းလင်းထားသော Bash Session စတင်ရန်` },
+          { cmd: `test "$FROM" -nt "$TO"`, noteEn: `Return exit code 0 if $FROM file is newer than $TO`, noteMm: `$FROM ဖိုင်သည် $TO ထက် ပိုသစ်လျှင် True (0) ပြန်ပေးရန်` },
+          { cmd: `export PATH="$HOME/bin:$PATH"`, noteEn: `Prepend ~/bin so Bash searches it first for binaries`, noteMm: `~/bin ကို PATH ၏ ရှေ့ဆုံးတွင် ထည့်သွင်းရန်` }
+        ],
+        paths: [`BASH_ENV`, `~/.profile`, `LANG=C`, `let my_val=5+5`, `while [ $COUNTER -lt 10 ]`]
+      },
+      {
+        id: `106-107-x-users-cron`,
+        exam: `102`,
+        code: `106.1 · 107.1 · 107.2`,
+        weight: `Core`,
+        titleEn: `X11 Architecture, User/Group Accounts & Cron Scheduling`,
+        titleMm: `X11 ဂရပ်ဖစ်စနစ်၊ User/Group စီမံခန့်ခွဲမှုနှင့် Cron အချိန်ဇယား`,
+        summaryEn: `Covers the X Window System layer, the 7 fields of /etc/passwd, account locking/unlocking, groupadd, and cron vs. systemd timer automation.`,
+        summaryMm: `X Window System (X11) အခြေခံ၊ /etc/passwd ၏ အကွက် ၇ ကွက်၊ အကောင့် Lock/Unlock ပြုလုပ်ခြင်း၊ groupadd နှင့် cron / systemd timer အလိုအလျောက်စနစ်တို့ကို ရှင်းပြထားသည်။`,
+        pointsEn: [
+          `The X Window System (X11 or X) provides low-level graphical rendering and user input primitives beneath modular Linux desktop environments.`,
+          `/etc/passwd is world-readable with 7 colon-delimited fields per line: Username, Password (or x for shadow), UID, GID, GECOS, Home Directory, and Login Shell.`,
+          `Lock an account with usermod -L, usermod --lock, or passwd -l. Unlock it with usermod -U, usermod --unlock, or passwd -u. Create groups with groupadd.`,
+          `Schedule recurring jobs with crontab, /etc/crontab, and /etc/cron.d; restrict user access via /etc/cron.allow and /etc/cron.deny; or use systemd timer units.`
+        ],
+        pointsMm: [
+          `X Window System (X11 / X) သည် Linux Desktop များအတွက် အခြေခံဂရပ်ဖစ်ပုံဖော်မှုနှင့် Mouse/Keyboard ထိန်းချုပ်မှုများကို ပံ့ပိုးပေးသည်။`,
+          `/etc/passwd ဖိုင်တွင် တစ်ကြောင်းလျှင် Colon (:) ခြားထားသော အကွက် ၇ ခု ပါဝင်သည် (Username, Password/x, UID, GID, GECOS, Home, Shell)။`,
+          `User အကောင့်ကို ပိတ်ရန် usermod -L / --lock သို့မဟုတ် passwd -l ကိုသုံးပြီး ပြန်ဖွင့်ရန် usermod -U / --unlock သို့မဟုတ် passwd -u ကို သုံးနိုင်သည်။ Group အသစ်ဖွဲ့ရန် groupadd ကို သုံးသည်။`,
+          `အချိန်မှန်အလုပ်များအတွက် crontab၊ /etc/crontab၊ /etc/cron.d တို့ကို သုံးနိုင်ပြီး /etc/cron.allow နှင့် /etc/cron.deny ဖြင့် ခွင့်ပြုချက်ကန့်သတ်နိုင်သည်။ systemd timer ကိုလည်း အစားထိုးသုံးနိုင်သည်။`
+        ],
+        commands: [
+          { cmd: `sudo usermod -L carol && sudo usermod -U carol`, noteEn: `Lock and then unlock a user account`, noteMm: `User အကောင့်ကို Lock ချခြင်းနှင့် ပြန်ဖွင့်ခြင်း` },
+          { cmd: `sudo groupadd developers`, noteEn: `Create a new local group named developers`, noteMm: `developers အမည်ရှိ Group အသစ်ဖန်တီးရန်` },
+          { cmd: `crontab -e`, noteEn: `Edit the current user personal cron schedule`, noteMm: `လက်ရှိ User ၏ crontab အချိန်ဇယားကို ပြင်ဆင်ရန်` }
+        ],
+        paths: [`/etc/passwd`, `/etc/cron.allow`, `/etc/cron.deny`, `/etc/crontab`, `/etc/cron.d`, `X11`]
+      },
+      {
+        id: `107-3-locale`,
+        exam: `102`,
+        code: `107.3`,
+        weight: `Weight 3`,
+        titleEn: `Localisation, Time Zones & Character Encodings`,
+        titleMm: `Localisation၊ အချိန်ဇုန်များနှင့် Character Encoding ပြောင်းလဲခြင်း`,
+        summaryEn: `Deep dive into /etc/localtime symlinks to /usr/share/zoneinfo/, LANG vs. LC_* and LC_ALL precedence, Unicode UTF-8 vs. ISO-8859-1, and iconv.`,
+        summaryMm: `/etc/localtime နှင့် /usr/share/zoneinfo/ ချိတ်ဆက်ပုံ၊ LANG နှင့် LC_ALL ဦးစားပေးမှုအစဉ်၊ UTF-8/ISO-8859-1/ASCII စနစ်များနှင့် iconv အသုံးပြုပုံကို အသေးစိတ်ဖော်ပြထားသည်။`,
+        pointsEn: [
+          `Time zones adapt UTC offsets to borders and Daylight Savings Time. /etc/localtime is a symlink to /usr/share/zoneinfo/<Region>/<City> (e.g., Europe/Brussels or America/Sao_Paulo).`,
+          `LANG uses ab_CD.encoding (ISO-639 language + ISO-3166 region, e.g., pt_BR.UTF-8). System-wide settings live in /etc/locale.conf or can be set via localectl set-locale.`,
+          `Granular variables: LC_COLLATE (sort order), LC_CTYPE (case), LC_MESSAGES (UI messages), LC_MONETARY (currency), LC_NUMERIC (decimal separator), LC_TIME (dates), LC_PAPER (paper size). LC_ALL overrides all of them including LANG.`,
+          `UTF-8 (Unicode) replaces legacy ASCII and ISO-8859-1. Convert encodings with iconv -f <from> -t <to> -o <out> <in>, appending //TRANSLIT to approximate unsupported characters.`
+        ],
+        pointsMm: [
+          `အချိန်ဇုန်များသည် UTC ကို အခြေခံ၍ တွက်ချက်ပြီး /etc/localtime သည် /usr/share/zoneinfo/ အောက်ရှိ သက်ဆိုင်ရာမြို့အချိန်ဇုန်ဖိုင်သို့ ညွှန်ပြသော Symbolic Link ဖြစ်သည်။`,
+          `LANG သည် ab_CD.encoding ပုံစံဖြစ်ပြီး (ဥပမာ pt_BR.UTF-8) စနစ်တစ်ခုလုံးအတွက် /etc/locale.conf သို့မဟုတ် localectl set-locale ဖြင့် သတ်မှတ်နိုင်သည်။`,
+          `LC_COLLATE (အက္ခရာစဉ်)၊ LC_NUMERIC (ဒသမသင်္ကေတ)၊ LC_TIME (နေ့စွဲပုံစံ) စသည့် သီးသန့်ကိန်းရှင်များရှိပြီး LC_ALL သည် LANG အပါအဝင် အားလုံးကို လွှမ်းမိုးသည်။`,
+          `UTF-8 သည် စံသတ်မှတ်ချက်ဖြစ်ပြီး WINDOWS-1252 သို့မဟုတ် ISO-8859-1 မှ ပြောင်းလဲရန် iconv -f ... -t ... ကို သုံးနိုင်သည်။ //TRANSLIT ထည့်ခြင်းဖြင့် မရှိသောစာလုံးများကို အနီးစပ်ဆုံး အစားထိုးပေးသည်။`
+        ],
+        commands: [
+          { cmd: `env TZ='Africa/Cairo' date`, noteEn: `Run date temporarily under the Africa/Cairo time zone`, noteMm: `Africa/Cairo အချိန်ဇုန်ဖြင့် date ကို ယာယီစစ်ဆေးရန်` },
+          { cmd: `iconv -f WINDOWS-1252 -t UTF-8 -o new.txt old.txt`, noteEn: `Convert WINDOWS-1252 text file to UTF-8`, noteMm: `WINDOWS-1252 ဖိုင်ကို UTF-8 သို့ ပြောင်းလဲရန်` },
+          { cmd: `iconv -f UTF-8 -t ASCII//TRANSLIT -o ascii.txt readme.txt`, noteEn: `Transliterate UTF-8 text into plain ASCII`, noteMm: `UTF-8 ဖိုင်ကို ASCII စာသားသို့ အနီးစပ်ဆုံး ပြောင်းလဲရန်` }
+        ],
+        paths: [`/etc/localtime`, `/etc/timezone`, `/usr/share/zoneinfo/`, `/etc/locale.conf`, `tzselect`, `timedatectl`]
+      },
+      {
+        id: `108-time-logs-mail-print`,
+        exam: `102`,
+        code: `108.1 – 108.4`,
+        weight: `High`,
+        titleEn: `NTP, rsyslogd, systemd-journald, Mail & CUPS`,
+        titleMm: `NTP အချိန်ညှိခြင်း၊ rsyslogd/journald မှတ်တမ်း၊ Mail နှင့် CUPS ပရင့်ထုတ်ခြင်း`,
+        summaryEn: `Covers UTC/NTP clock sync, rsyslog selector rules, binary journald storage, mailq/aliases/.forward, and CUPS lpr printing options.`,
+        summaryMm: `NTP ဖြင့် စနစ်အချိန်တိုက်ဆိုင်ခြင်း၊ rsyslogd မှတ်တမ်းစည်းမျဉ်းများ၊ systemd-journald ဖိုင်များ၊ Mail/Postfix/mailq စီမံခန့်ခွဲမှုနှင့် CUPS ပရင့်ထုတ်နည်းတို့ကို ဖော်ပြထားသည်။`,
+        pointsEn: [
+          `NTP synchronizes the UTC system clock; local time applies the timezone and DST offset automatically.`,
+          `rsyslogd uses rules in /etc/rsyslog.conf and /etc/rsyslog.d/* formatted as <facility>.<priority> <action> (e.g., auth,authpriv.* /var/log/auth.log). Use logger to write custom log entries.`,
+          `systemd-journald stores binary logs in /var/log/journal/<machine-id>/system.journal or /run/log/journal/; corrupted journals are renamed with ~.`,
+          `MTAs (Sendmail, Postfix, qmail, Exim) route mail. Check the queue with mailq or sendmail -bp, configure /etc/aliases + newaliases, forward user mail with ~/.forward, and finish interactive mail with Ctrl+D.`,
+          `Submit print jobs to CUPS via lpr -P FRONT-DESK report.txt and customize layout using -o options.`
+        ],
+        pointsMm: [
+          `NTP (Network Time Protocol) သည် စနစ်နာရီကို UTC အချိန်နှင့် တိုက်ဆိုင်ပေးပြီး Local Time ကို Offset ပေါင်း၍ ပြသပေးသည်။`,
+          `rsyslogd သည် /etc/rsyslog.conf နှင့် /etc/rsyslog.d/* ရှိ <facility>.<priority> <action> စည်းမျဉ်းများဖြင့် မှတ်တမ်းခွဲခြားသိမ်းဆည်းသည်။ logger ဖြင့် ကိုယ်တိုင် Log ရေးသွင်းနိုင်သည်။`,
+          `systemd-journald သည် /var/log/journal/<machine-id>/system.journal တွင် Binary မှတ်တမ်းသိမ်းပြီး ပျက်စီးပါက ~ နောက်ဆက်တွဲတပ်၍ ဖိုင်သစ်စရေးသည်။`,
+          `Mail စနစ်တွင် mailq (သို့) sendmail -bp ဖြင့် မပို့ရသေးသော စာတန်းစီစာရင်းကို ကြည့်နိုင်ပြီး ~/.forward၊ /etc/aliases နှင့် newaliases တို့ကို သုံးသည်။`,
+          `CUPS ပရင်တာသို့ lpr -P FRONT-DESK report.txt ဖြင့် ပရင့်ပို့နိုင်ပြီး -o ဖြင့် စာမျက်နှာပုံစံ ချိန်ညှိနိုင်သည်။`
+        ],
+        commands: [
+          { cmd: `logger "Backup completed"`, noteEn: `Manually insert a message into the system log`, noteMm: `System log ထဲသို့ ကိုယ်တိုင်စာသားမှတ်တမ်း ထည့်သွင်းရန်` },
+          { cmd: `mailq || sendmail -bp`, noteEn: `List undelivered messages in the local mail queue`, noteMm: `စက်တွင်း၌ မပို့ရသေးသော အီးမေးလ်များကို စစ်ဆေးရန်` },
+          { cmd: `lpr -P FRONT-DESK report.txt`, noteEn: `Send report.txt to the FRONT-DESK CUPS printer`, noteMm: `FRONT-DESK ပရင်တာသို့ ဖိုင်ပရင့်ထုတ်ရန်` }
+        ],
+        paths: [`/etc/rsyslog.conf`, `/var/log/journal/`, `/etc/aliases`, `~/.forward`, `newaliases`, `CUPS`]
+      },
+      {
+        id: `109-networking`,
+        exam: `102`,
+        code: `109.1 – 109.4`,
+        weight: `High`,
+        titleEn: `IPv4 Subnetting, Routing, ip/ifconfig & DNS Resolution`,
+        titleMm: `IPv4 Subnet ခွဲခြင်း၊ Routing၊ ip/ifconfig နှင့် DNS ချိတ်ဆက်မှု`,
+        summaryEn: `Covers CIDR notation, network/broadcast calculation, TTL and NAT concepts, modern ip vs. legacy ifconfig, and /etc/nsswitch.conf, /etc/resolv.conf, /etc/hosts.`,
+        summaryMm: `CIDR သင်္ကေတ၊ Network/Broadcast လိပ်စာတွက်ချက်မှု၊ TTL နှင့် NAT လုပ်ဆောင်ပုံ၊ ip နှင့် ifconfig အသုံးပြုပုံ၊ /etc/nsswitch.conf၊ /etc/resolv.conf နှင့် /etc/hosts တို့ကို ရှင်းပြထားသည်။`,
+        pointsEn: [
+          `Subnetting example: 172.16.30.230 with netmask 255.255.255.224 is /27, giving network 172.16.30.224, broadcast 172.16.30.255, and 30 usable host IPs.`,
+          `Communicating with a host on a different logical network requires a configured default gateway (router).`,
+          `IP class ranges exclude 127.0.0.0/8 (loopback) and 224+ (multicast/experimental). TTL prevents infinite routing loops; NAT translates private IPs to public IPs.`,
+          `ip is the modern tool for configuring interfaces; ifconfig is legacy (provided by net-tools). Name resolution order and sources are controlled by /etc/nsswitch.conf, /etc/resolv.conf (DNS), and /etc/hosts (static local hosts).`
+        ],
+        pointsMm: [
+          `Subnet တွက်ချက်မှု ဥပမာ- 172.16.30.230 နှင့် Netmask 255.255.255.224 သည် /27 ဖြစ်ပြီး Network 172.16.30.224၊ Broadcast 172.16.30.255 နှင့် သုံးနိုင်သော Host IP ၃၀ ခု ရရှိသည်။`,
+          `ကွဲပြားသော Logical Network တစ်ခုသို့ ဆက်သွယ်ရန် Default Gateway (Router) လိပ်စာ သတ်မှတ်ပေးရန် လိုအပ်သည်။`,
+          `127 (Loopback) နှင့် 224 အထက် (Multicast/Reserved) တို့သည် Class A/B/C တွင် မပါဝင်ပါ။ TTL သည် Packet မဆုံးနိုင်အောင် ကာကွယ်ပြီး NAT သည် Private IP ကို Public IP သို့ ပြောင်းလဲပေးသည်။`,
+          `Network Interface အတွက် ခေတ်သစ် ip အမိန့်ကို သုံးပြီး ifconfig သည် Legacy (net-tools) ဖြစ်သည်။ အမည်ဘာသာပြန်ခြင်းကို /etc/nsswitch.conf၊ /etc/resolv.conf နှင့် /etc/hosts တို့က ထိန်းချုပ်သည်။`
+        ],
+        commands: [
+          { cmd: `ip addr show`, noteEn: `List network interfaces and assigned IP addresses`, noteMm: `Network Interface များနှင့် IP လိပ်စာများကို ကြည့်ရှုရန်` },
+          { cmd: `ifconfig -a`, noteEn: `Legacy net-tools command listing all interfaces`, noteMm: `Interface အားလုံးကို Legacy ifconfig ဖြင့် ကြည့်ရန်` }
+        ],
+        paths: [`/etc/nsswitch.conf`, `/etc/resolv.conf`, `/etc/hosts`, `net-tools`, `TTL / NAT`, `CIDR /27`]
+      },
+      {
+        id: `110-security-ssh-gpg`,
+        exam: `102`,
+        code: `110.1 – 110.3`,
+        weight: `High`,
+        titleEn: `Login Audits (last/wtmp), SSH Keys & GPG Encryption`,
+        titleMm: `Login စစ်ဆေးခြင်း (last/wtmp)၊ SSH Key နှင့် GPG လျှို့ဝှက်ကုဒ်စနစ်`,
+        summaryEn: `Covers tracking logins in /var/log/wtmp, pts vs. tty terminals, passwordless SSH via authorized_keys, and GPG encryption, signing, export, and revocation.`,
+        summaryMm: `/var/log/wtmp မှ Login မှတ်တမ်းစစ်ဆေးခြင်း၊ pts နှင့် tty ကွာခြားချက်၊ SSH Public Key ချိတ်ဆက်ခြင်းနှင့် GPG ဖြင့် ဖိုင်ဝှက်/လက်မှတ်ထိုး/Key ထုတ်ယူခြင်းတို့ကို ရှင်းပြထားသည်။`,
+        pointsEn: [
+          `last reads /var/log/wtmp (e.g., last carol). pts/0 means Pseudo Terminal Slave (remote/GUI terminal), distinct from hardware/console tty.`,
+          `Copy a public key for SSH authentication with cat id_ecdsa.pub | ssh ina@192.168.1.77 'cat >> .ssh/authorized_keys'. Without a passphrase, login is automatic.`,
+          `GPG short/long flags: --armor (-a), --output (-o), --recipient (-r), --decrypt (-d), --encrypt (-e), --sign (-s).`,
+          `Use --clearsign for a readable signed message, --export for public keys, --export-secret-keys for private keys, --edit-key for interactive management, and publish revoked keys to peers/keyservers.`
+        ],
+        pointsMm: [
+          `last အမိန့်သည် /var/log/wtmp မှတ်တမ်းမှ User ဝင်ရောက်မှုများကို ဖတ်ပြသည်။ pts/0 သည် Pseudo Terminal Slave ဖြစ်ပြီး tty သည် တိုက်ရိုက် Console Terminal ဖြစ်သည်။`,
+          `SSH Public Key ကို Remote စက်၏ ~/.ssh/authorized_keys ထဲသို့ ထည့်သွင်းခြင်းဖြင့် Key အခြေပြု Login ဝင်နိုင်သည်။ Passphrase မထားပါက အလိုအလျောက် ဝင်ရောက်နိုင်သည်။`,
+          `GPG အတိုကောက် Option များ- --armor (-a)၊ --output (-o)၊ --recipient (-r)၊ --decrypt (-d)၊ --encrypt (-e)၊ --sign (-s)။`,
+          `--clearsign ဖြင့် စာသားမြင်ရသော လက်မှတ်ထိုးနိုင်ပြီး --export / --export-secret-keys ဖြင့် Key ထုတ်ယူခြင်း၊ --edit-key ဖြင့် မီနူးမှ စီမံခြင်းနှင့် Revoke လုပ်ထားသော Key ကို မျှဝေခြင်းတို့ ပြုလုပ်နိုင်သည်။`
+        ],
+        commands: [
+          { cmd: `last carol`, noteEn: `Show login history for user carol from /var/log/wtmp`, noteMm: `carol ၏ Login မှတ်တမ်းကို /var/log/wtmp မှ ကြည့်ရန်` },
+          { cmd: `gpg --export --armor > all.key`, noteEn: `Export all public GPG keys in ASCII armor format`, noteMm: `Public GPG Key အားလုံးကို all.key ဖိုင်သို့ ထုတ်ယူရန်` },
+          { cmd: `gpg --export-secret-keys --armor > all_private.key`, noteEn: `Export all private GPG keys to all_private.key`, noteMm: `Private GPG Key အားလုံးကို all_private.key သို့ ထုတ်ယူရန်` }
+        ],
+        paths: [`/var/log/wtmp`, `pts/0 vs tty`, `~/.ssh/authorized_keys`, `gpg --clearsign`, `gpg --edit-key`]
+      }
+    ];
+
+    const EXERCISES = [
+      {
+        id: `ex-dpkg`,
+        exam: `101`,
+        promptEn: `What is the command to install a local Debian package named package.deb using dpkg?`,
+        promptMm: `package.deb အမည်ရှိ Debian Package ဖိုင်ကို dpkg သုံး၍ မည်သည့်အမိန့်ဖြင့် ထည့်သွင်းမည်နည်း။`,
+        options: [
+          `dpkg -i package.deb`,
+          `dpkg -L package.deb`,
+          `apt-cache search package.deb`,
+          `apt-file list package.deb`
+        ],
+        correctIdx: 0,
+        explainEn: `Pass the -i (--install) parameter to dpkg: dpkg -i package.deb. dpkg -L lists installed files of a package.`,
+        explainMm: `dpkg တွင် -i parameter ထည့်၍ dpkg -i package.deb ဟု သုံးရသည်။ dpkg -L သည် ထည့်သွင်းပြီးသား ဖိုင်စာရင်းကို ကြည့်ရန် ဖြစ်သည်။`
+      },
+      {
+        id: `ex-umask`,
+        exam: `101`,
+        promptEn: `What would the default permissions for a newly created regular file be if umask is set to 027?`,
+        promptMm: `umask တန်ဖိုးကို 027 ဟု သတ်မှတ်ထားပါက အသစ်ဖန်တီးသော ပုံမှန်ဖိုင်တစ်ခု၏ Default Permission မှာ မည်သို့ ဖြစ်မည်နည်း။`,
+        options: [
+          `640 (-rw-r-----)`,
+          `750 (-rwxr-x---)`,
+          `644 (-rw-r--r--)`,
+          `600 (-rw-------)`
+        ],
+        correctIdx: 0,
+        explainEn: `Regular files start from base 666 (no execute bit by default). Subtracting/masking 027 removes group write (2) and all others permissions (7), yielding 640 (-rw-r-----).`,
+        explainMm: `ပုံမှန်ဖိုင်များသည် အခြေခံ 666 မှ စတင်ပြီး umask 027 ကို နုတ်/ဖယ်လိုက်သည့်အခါ Group write (2) နှင့် Others အားလုံး (7) ပျောက်သွားသဖြင့် 640 (-rw-r-----) ရရှိသည်။`
+      },
+      {
+        id: `ex-suid-S`,
+        exam: `101`,
+        promptEn: `A script test.sh has permissions -rwsr-xr-x. After running chmod u-x test.sh, ls -l shows -rwSr-xr-x. What does the uppercase S mean?`,
+        promptMm: `test.sh တွင် chmod u-x လုပ်ပြီးနောက် -rwSr-xr-x ဟု ပြသသည့်အခါ စာလုံးကြီး S ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။`,
+        options: [
+          `SUID bit is set, while the owner execute (x) permission is absent`,
+          `SGID bit is active on the parent directory`,
+          `Sticky bit is set for all users`,
+          `The file is a symbolic link`
+        ],
+        correctIdx: 0,
+        explainEn: `Lowercase s means SUID + execute (x). Because u-x removed the owner's execute bit, ls -l displays uppercase S to show SUID is set without owner execute.`,
+        explainMm: `စာလုံးသေး s သည် SUID နှင့် Execute နှစ်ခုလုံးပါဝင်ကြောင်း ပြပြီး Owner ၏ Execute (x) ကို ဖြုတ်လိုက်သည့်အခါ Execute မရှိဘဲ SUID ဖွင့်ထားကြောင်း ပြရန် စာလုံးကြီး S ဖြင့် ဖော်ပြသည်။`
+      },
+      {
+        id: `ex-localtime`,
+        exam: `102`,
+        promptEn: `To what file should the symbolic link /etc/localtime point in order to make Europe/Brussels the system default local time?`,
+        promptMm: `စနစ်၏ Default အချိန်ဇုန်ကို Europe/Brussels အဖြစ် သတ်မှတ်ရန် /etc/localtime သည် မည်သည့်ဖိုင်သို့ ညွှန်ပြရမည်နည်း။`,
+        options: [
+          `/usr/share/zoneinfo/Europe/Brussels`,
+          `/etc/timezone/Europe/Brussels`,
+          `/var/log/zoneinfo/Brussels`,
+          `/etc/locale.conf/Brussels`
+        ],
+        correctIdx: 0,
+        explainEn: `/etc/localtime should be a symbolic link pointing to /usr/share/zoneinfo/Europe/Brussels.`,
+        explainMm: `/etc/localtime သည် /usr/share/zoneinfo/Europe/Brussels ဖိုင်သို့ ညွှန်ပြသော Symbolic Link ဖြစ်ရမည်။`
+      },
+      {
+        id: `ex-iconv`,
+        exam: `102`,
+        promptEn: `Which iconv command converts a WINDOWS-1252 encoded file old.txt to a UTF-8 file named new.txt?`,
+        promptMm: `WINDOWS-1252 စာလုံးကုဒ်ဖြင့် ရှိသော old.txt ဖိုင်ကို UTF-8 ဖိုင် new.txt အဖြစ် မည်သည့် iconv အမိန့်ဖြင့် ပြောင်းလဲမည်နည်း။`,
+        options: [
+          `iconv -f WINDOWS-1252 -t UTF-8 -o new.txt old.txt`,
+          `iconv -t WINDOWS-1252 -f UTF-8 -o old.txt new.txt`,
+          `locale -f WINDOWS-1252 -t UTF-8 old.txt new.txt`,
+          `iconv --translit old.txt new.txt`
+        ],
+        correctIdx: 0,
+        explainEn: `-f specifies the source encoding (WINDOWS-1252), -t specifies the target encoding (UTF-8), and -o specifies the output file new.txt.`,
+        explainMm: `-f သည် မူလ Encoding (WINDOWS-1252)၊ -t သည် ပြောင်းလဲမည့် Encoding (UTF-8) နှင့် -o သည် ထွက်ရှိမည့် ဖိုင်အမည် new.txt ကို သတ်မှတ်ပေးသည်။`
+      },
+      {
+        id: `ex-mailq`,
+        exam: `102`,
+        promptEn: `Which command can the root user run to list undelivered mail messages originating on the local system, and which keystroke sends mail in interactive mail input mode?`,
+        promptMm: `စက်တွင်း၌ မပို့ရသေးသော အီးမေးလ်များကို ကြည့်ရန် မည်သည့်အမိန့်သုံးရမည်နည်း။ mail ရိုက်ထည့်ပြီး ပို့ရန် မည်သည့် Key နှိပ်ရမည်နည်း။`,
+        options: [
+          `mailq (or sendmail -bp) and Ctrl + D`,
+          `newaliases and Ctrl + C`,
+          `lpr -P and Ctrl + Z`,
+          `logger and Enter`
+        ],
+        correctIdx: 0,
+        explainEn: `mailq or sendmail -bp displays the local mail queue. In interactive mail input mode, pressing Ctrl + D closes input and dispatches the email.`,
+        explainMm: `mailq သို့မဟုတ် sendmail -bp ဖြင့် မပို့ရသေးသော စာရင်းကို ကြည့်နိုင်ပြီး mail ရိုက်ထည့်ပြီးနောက် Ctrl + D နှိပ်၍ ပေးပို့နိုင်သည်။`
+      },
+      {
+        id: `ex-subnet`,
+        exam: `102`,
+        promptEn: `Given IP 172.16.30.230 and netmask 255.255.255.224, what are the CIDR notation, network address, broadcast address, and usable host count?`,
+        promptMm: `IP 172.16.30.230 နှင့် Netmask 255.255.255.224 အတွက် CIDR၊ Network လိပ်စာ၊ Broadcast လိပ်စာနှင့် အသုံးပြုနိုင်သော Host အရေအတွက်မှာ အဘယ်နည်း။`,
+        options: [
+          `/27, Network 172.16.30.224, Broadcast 172.16.30.255, 30 hosts`,
+          `/26, Network 172.16.30.192, Broadcast 172.16.30.255, 62 hosts`,
+          `/28, Network 172.16.30.224, Broadcast 172.16.30.239, 14 hosts`,
+          `/24, Network 172.16.30.0, Broadcast 172.16.30.255, 254 hosts`
+        ],
+        correctIdx: 0,
+        explainEn: `255.255.255.224 has 27 network bits (/27) and a block size of 32 (256 - 224). 230 falls in 224..255, giving 32 - 2 = 30 usable host IPs.`,
+        explainMm: `255.255.255.224 သည် /27 ဖြစ်ပြီး Block size 32 (256 - 224) ရှိသည်။ 230 သည် 224–255 အတွင်း ကျရောက်သဖြင့် Network .224၊ Broadcast .255 နှင့် Host 30 ခု ရရှိသည်။`
+      },
+      {
+        id: `ex-gpg`,
+        exam: `102`,
+        promptEn: `Which GPG options create a cleartext signature and export all public keys to a file?`,
+        promptMm: `GPG တွင် စာသားမြင်ရသော Cleartext လက်မှတ်ထိုးရန်နှင့် Public Key အားလုံးကို ထုတ်ယူရန် မည်သည့် Option များ သုံးရမည်နည်း။`,
+        options: [
+          `--clearsign and --export`,
+          `--decrypt (-d) and --edit-key`,
+          `--armor (-a) and --recipient (-r)`,
+          `--sign (-s) and --export-secret-keys`
+        ],
+        correctIdx: 0,
+        explainEn: `gpg --clearsign produces a readable cleartext-signed message; gpg --export exports public keys (and --export-secret-keys exports private keys).`,
+        explainMm: `--clearsign သည် စာသားကို ဖတ်ရှုနိုင်လျက် လက်မှတ်ထိုးပေးပြီး --export သည် Public Key အားလုံးကို ထုတ်ယူပေးသည်။`
+      }
+    ];
+
+    const COMMAND_INDEX = [
+      { cmd: `dmesg`, exam: `101`, cat: `Boot & Packages`, en: `Display kernel boot ring-buffer messages`, mm: `Kernel boot မှတ်တမ်းများကို ကြည့်ရှုရန်` },
+      { cmd: `journalctl`, exam: `101`, cat: `Boot & Packages`, en: `Query systemd-journald boot & service logs`, mm: `systemd-journald မှတ်တမ်းများကို ရှာဖွေကြည့်ရှုရန်` },
+      { cmd: `ld.so / ld-linux.so`, exam: `101`, cat: `Boot & Packages`, en: `Dynamic linker loading shared libraries via /etc/ld.so.conf & LD_LIBRARY_PATH`, mm: `/etc/ld.so.conf နှင့် LD_LIBRARY_PATH မှ Shared Library များ ချိတ်ဆက်ပေးသူ` },
+      { cmd: `dpkg -i / dpkg -L`, exam: `101`, cat: `Boot & Packages`, en: `Install a .deb package (-i) or list installed package files (-L)`, mm: `.deb Package ထည့်သွင်းခြင်း (-i) နှင့် ပါဝင်သောဖိုင်များ ကြည့်ခြင်း (-L)` },
+      { cmd: `apt-cache search`, exam: `101`, cat: `Boot & Packages`, en: `Search local APT package cache`, mm: `စက်တွင်း APT cache အတွင်း Package ရှာဖွေရန်` },
+      { cmd: `apt-file update / search / list`, exam: `101`, cat: `Boot & Packages`, en: `Update file cache and query which package contains a file`, mm: `ဖိုင်တစ်ခု မည်သည့် Package တွင် ပါဝင်ကြောင်း ရှာဖွေရန်` },
+      { cmd: `touch`, exam: `101`, cat: `Files, Streams & Links`, en: `Create empty files or update modification timestamps`, mm: `ဖိုင်အလွတ်ဖန်တီးခြင်း သို့မဟုတ် Timestamp ပြင်ဆင်ခြင်း` },
+      { cmd: `find (-name / -regex / -size)`, exam: `101`, cat: `Files, Streams & Links`, en: `Search directory hierarchies by filename, regex, or size`, mm: `ဖိုင်အမည်၊ Regular Expression နှင့် အရွယ်အစားအလိုက် ရှာဖွေရန်` },
+      { cmd: `sed (-n / -e / /regex/d)`, exam: `101`, cat: `Files, Streams & Links`, en: `Stream editor for printing or deleting addressed lines`, mm: `စာသား Stream များမှ စာကြောင်းများ ရွေးထုတ်/ဖျက်ပစ်ရန်` },
+      { cmd: `screen / tmux`, exam: `101`, cat: `Files, Streams & Links`, en: `Terminal multiplexers keeping detached window sessions alive`, mm: `Terminal session များကို Detach လုပ်ထားလည်း ဆက်Run စေရန်` },
+      { cmd: `ps (-e -o --sort=-pcpu)`, exam: `101`, cat: `Files, Streams & Links`, en: `Inspect running processes, CPU/MEM, and NI niceness (-20 to 19)`, mm: `Process များနှင့် NI (Niceness -20 မှ 19) တို့ကို ကြည့်ရှုရန်` },
+      { cmd: `mount -t`, exam: `101`, cat: `Files, Streams & Links`, en: `List or mount filesystems filtered by filesystem type`, mm: `Filesystem အမျိုးအစားအလိုက် Mount စာရင်း ကြည့်ရှုရန်` },
+      { cmd: `chmod g+s / u-x`, exam: `101`, cat: `Files, Streams & Links`, en: `Set SGID on directories or modify SUID execute bits`, mm: `Directory SGID နှင့် SUID Execute ခွင့်ပြုချက်များ ပြင်ဆင်ရန်` },
+      { cmd: `ln -s`, exam: `101`, cat: `Files, Streams & Links`, en: `Create symbolic (soft) links across paths or partitions`, mm: `Symbolic (Soft) Link များ ဖန်တီးရန်` },
+      { cmd: `/var/tmp vs /run`, exam: `101`, cat: `Files, Streams & Links`, en: `/var/tmp persists across reboots; /run holds .pid files cleared on boot`, mm: `/var/tmp သည် Reboot ပြီးလည်းကျန်ပြီး /run သည် Boot တက်ချိန်တွင် ရှင်းလင်းသည်` },
+      { cmd: `env -i bash`, exam: `102`, cat: `Shell & Scripting`, en: `Start a minimal Bash shell clearing inherited environment variables`, mm: `Environment Variable များ ရှင်းလင်းထားသော Bash ဖွင့်ရန်` },
+      { cmd: `BASH_ENV`, exam: `102`, cat: `Shell & Scripting`, en: `Startup file variable read by non-interactive non-login scripts`, mm: `Non-interactive script များ ဖတ်ရှုသည့် Startup ဖိုင်ပြောင်းလဲကိန်း` },
+      { cmd: `let`, exam: `102`, cat: `Shell & Scripting`, en: `Evaluate shell arithmetic expressions and assign variables`, mm: `Shell အတွင်း ဂဏန်းသင်္ချာတွက်ချက်၍ Variable သတ်မှတ်ရန်` },
+      { cmd: `test (-nt / -ef / -z / -lt)`, exam: `102`, cat: `Shell & Scripting`, en: `Evaluate file timestamps, hardlinks, strings, and integer comparisons`, mm: `ဖိုင်၊ စာသားနှင့် ဂဏန်းနှိုင်းယှဉ်ချက်များ စစ်ဆေးရန်` },
+      { cmd: `/etc/passwd`, exam: `102`, cat: `Shell & Scripting`, en: `World-readable 7-field user account database`, mm: `အကွက် ၇ ခုပါဝင်သော User အကောင့်စာရင်းဖိုင်` },
+      { cmd: `usermod -L / -U & passwd -l / -u`, exam: `102`, cat: `Shell & Scripting`, en: `Lock or unlock local user accounts`, mm: `User အကောင့်များကို Lock ချခြင်းနှင့် ပြန်ဖွင့်ခြင်း` },
+      { cmd: `groupadd`, exam: `102`, cat: `Shell & Scripting`, en: `Create a new user group`, mm: `Group အသစ်ဖန်တီးရန်` },
+      { cmd: `crontab / /etc/cron.allow`, exam: `102`, cat: `Locale & System Services`, en: `Schedule recurring jobs and restrict user crontab access`, mm: `အချိန်မှန်အလုပ်များ စီမံခြင်းနှင့် Cron အသုံးပြုခွင့် ကန့်သတ်ခြင်း` },
+      { cmd: `/etc/localtime -> /usr/share/zoneinfo/`, exam: `102`, cat: `Locale & System Services`, en: `Symlink setting system time zone and DST rules`, mm: `စနစ်အချိန်ဇုန်နှင့် DST သတ်မှတ်ပေးသော Symbolic Link` },
+      { cmd: `LANG / LC_ALL / LC_*`, exam: `102`, cat: `Locale & System Services`, en: `Locale environment variables (LC_ALL overrides LANG and all LC_*)`, mm: `ဘာသာစကားနှင့် Format ကိန်းရှင်များ (LC_ALL သည် အားလုံးကို လွှမ်းမိုးသည်)` },
+      { cmd: `localectl / timedatectl / tzselect`, exam: `102`, cat: `Locale & System Services`, en: `Query and configure system locale and time zone settings`, mm: `စနစ် Locale နှင့် အချိန်ဇုန်များ စစ်ဆေးပြင်ဆင်ရန်` },
+      { cmd: `iconv (-f -t -o //TRANSLIT)`, exam: `102`, cat: `Locale & System Services`, en: `Convert text files between character encodings (e.g., WINDOWS-1252 to UTF-8)`, mm: `စာသားဖိုင် Encoding များ (ဥပမာ WINDOWS-1252 မှ UTF-8) ပြောင်းလဲရန်` },
+      { cmd: `rsyslogd / /etc/rsyslog.conf / logger`, exam: `102`, cat: `Locale & System Services`, en: `Filter and route system logs by <facility>.<priority> <action>`, mm: `System Log များကို Facility နှင့် Priority အလိုက် ခွဲဝေသိမ်းဆည်းရန်` },
+      { cmd: `mailq / sendmail -bp / ~/.forward`, exam: `102`, cat: `Locale & System Services`, en: `Inspect local mail queue and configure per-user mail forwarding`, mm: `စာတန်းစီအီးမေးလ် ကြည့်ရှုခြင်းနှင့် User mail forward သတ်မှတ်ခြင်း` },
+      { cmd: `lpr -P / -o`, exam: `102`, cat: `Locale & System Services`, en: `Submit CUPS print jobs to a named printer with layout options`, mm: `CUPS ပရင်တာသို့ Option များဖြင့် ပရင့်ထုတ်ရန်` },
+      { cmd: `ip / ifconfig (net-tools)`, exam: `102`, cat: `Networking & Security`, en: `Configure network interfaces (ip is modern; ifconfig is legacy)`, mm: `Network Interface များ ချိန်ညှိရန် (ip သည် ခေတ်သစ်၊ ifconfig သည် Legacy)` },
+      { cmd: `/etc/nsswitch.conf`, exam: `102`, cat: `Networking & Security`, en: `Configure name service switch resolver sources`, mm: `Resolver အချက်အလက် ရှာဖွေမှုအစီအစဉ် သတ်မှတ်ဖိုင်` },
+      { cmd: `/etc/resolv.conf & /etc/hosts`, exam: `102`, cat: `Networking & Security`, en: `Configure DNS nameservers and static local hostname mappings`, mm: `DNS Server နှင့် Local Hostname-IP ချိတ်ဆက်မှုဖိုင်များ` },
+      { cmd: `last / /var/log/wtmp`, exam: `102`, cat: `Networking & Security`, en: `Display login history and terminal types (pts vs. tty)`, mm: `Login မှတ်တမ်းနှင့် Terminal အမျိုးအစား (pts/tty) ကြည့်ရန်` },
+      { cmd: `~/.ssh/authorized_keys`, exam: `102`, cat: `Networking & Security`, en: `Store permitted SSH public keys for key-based remote login`, mm: `SSH Public Key များ သိမ်းဆည်းသည့် ဖိုင်` },
+      { cmd: `gpg -a -o -r -d -e -s`, exam: `102`, cat: `Networking & Security`, en: `Short flags for armor, output, recipient, decrypt, encrypt, sign`, mm: `GPG ဝှက်ခြင်း၊ ဖြည်ခြင်းနှင့် လက်မှတ်ထိုး Option အတိုကောက်များ` },
+      { cmd: `gpg --clearsign`, exam: `102`, cat: `Networking & Security`, en: `Create a human-readable cleartext signature`, mm: `စာသားမြင်ရသော Cleartext လက်မှတ်ထိုးရန်` },
+      { cmd: `gpg --export / --export-secret-keys`, exam: `102`, cat: `Networking & Security`, en: `Export public or private GPG keys; manage via --edit-key`, mm: `Public/Private GPG Key များ ထုတ်ယူရန်နှင့် --edit-key ဖြင့် စီမံရန်` }
+    ];
+
+    const STORAGE_KEY = `lpic1_bilingual_explorer_v2`;
+
+    let appState = {
+      theme: `light`,
+      langMode: `dual`,
+      examFilter: `all`,
+      searchQuery: ``,
+      activeModuleId: `101-2-boot`,
+      reviewedModules: [],
+      solvedExercises: {},
+      subnetIp: `172.16.30.230`,
+      subnetCidr: 27,
+      labUmask: `027`
+    };
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) { /* Ignore storage quota errors */ }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const btn = document.getElementById(`theme-toggle-btn`);
+      if (btn) {
+        btn.innerHTML = appState.theme === `dark`
+          ? `<i data-lucide="sun" width="16" height="16"></i>`
+          : `<i data-lucide="moon" width="16" height="16"></i>`;
+        refreshIcons();
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      saveAppState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    let toastTimer = null;
+    function showToast(message, variant) {
+      const banner = document.getElementById(`status-banner`);
+      if (!banner) return;
+      banner.className = `notice-strip toast-banner` + (variant ? ` ` + variant : ``);
+      banner.textContent = message;
+      banner.classList.remove(`hidden`);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        banner.classList.add(`hidden`);
+      }, 3200);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand(`copy`); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyCommandText(btnId, cmd) {
+      const btn = document.getElementById(btnId);
+      const markCopied = function() {
+        if (!btn) return;
+        const orig = btn.dataset.origHtml || btn.innerHTML;
+        btn.dataset.origHtml = orig;
+        btn.classList.add(`is-copied`);
+        btn.innerHTML = `<i data-lucide="check" width="13" height="13"></i><span>Copied!</span>`;
+        refreshIcons();
+        setTimeout(function() {
+          btn.classList.remove(`is-copied`);
+          btn.innerHTML = orig;
+          refreshIcons();
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(markCopied).catch(function() {
+          copyTextFallback(cmd);
+          markCopied();
+        });
+      } else {
+        copyTextFallback(cmd);
+        markCopied();
+      }
+    }
+
+    function copyTableCmd(btnId, cmd) {
+      const btn = document.getElementById(btnId);
+      const markCopied = function() {
+        if (!btn) return;
+        btn.classList.add(`is-copied`);
+        btn.innerHTML = `<i data-lucide="check" width="13" height="13"></i>`;
+        refreshIcons();
+        setTimeout(function() {
+          btn.classList.remove(`is-copied`);
+          btn.innerHTML = `<i data-lucide="copy" width="13" height="13"></i>`;
+          refreshIcons();
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(markCopied).catch(function() {
+          copyTextFallback(cmd);
+          markCopied();
+        });
+      } else {
+        copyTextFallback(cmd);
+        markCopied();
+      }
+    }
+
+    function getFilteredModules() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return MODULES.filter(function(m) {
+        if (appState.examFilter !== `all` && m.exam !== appState.examFilter) return false;
+        if (!q) return true;
+        const haystack = [
+          m.code, m.titleEn, m.titleMm, m.summaryEn, m.summaryMm,
+          m.pointsEn.join(` `), m.pointsMm.join(` `),
+          m.commands.map(function(c) { return c.cmd + ` ` + c.noteEn + ` ` + c.noteMm; }).join(` `),
+          m.paths.join(` `)
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function updateKpis() {
+      const revCount = appState.reviewedModules.length;
+      const revPct = Math.round((revCount / MODULES.length) * 100);
+      const kpiRev = document.getElementById(`kpi-reviewed`);
+      const kpiRevPct = document.getElementById(`kpi-reviewed-pct`);
+      const kpiRevBar = document.getElementById(`kpi-reviewed-bar`);
+      const kpiRevHint = document.getElementById(`kpi-reviewed-hint`);
+
+      if (kpiRev) kpiRev.textContent = revCount + ` / ` + MODULES.length;
+      if (kpiRevPct) kpiRevPct.textContent = revPct + `%`;
+      if (kpiRevBar) kpiRevBar.style.width = revPct + `%`;
+      if (kpiRevHint) {
+        kpiRevHint.textContent = revCount === MODULES.length
+          ? `All core LPIC-1 objectives reviewed`
+          : (MODULES.length - revCount) + ` objectives remaining`;
+      }
+
+      const solvedCount = Object.keys(appState.solvedExercises).filter(function(id) {
+        const ex = EXERCISES.find(function(e) { return e.id === id; });
+        return ex && appState.solvedExercises[id] === ex.correctIdx;
+      }).length;
+      const solvedPct = Math.round((solvedCount / EXERCISES.length) * 100);
+      const kpiSolved = document.getElementById(`kpi-solved`);
+      const kpiSolvedPct = document.getElementById(`kpi-solved-pct`);
+      const kpiSolvedBar = document.getElementById(`kpi-solved-bar`);
+
+      if (kpiSolved) kpiSolved.textContent = solvedCount + ` / ` + EXERCISES.length;
+      if (kpiSolvedPct) kpiSolvedPct.textContent = solvedPct + `%`;
+      if (kpiSolvedBar) kpiSolvedBar.style.width = solvedPct + `%`;
+
+      const kpiCmd = document.getElementById(`kpi-commands`);
+      if (kpiCmd) kpiCmd.textContent = String(COMMAND_INDEX.length);
+
+      const kpiLang = document.getElementById(`kpi-lang-mode`);
+      if (kpiLang) {
+        kpiLang.textContent = appState.langMode === `dual` ? `EN + MM`
+          : appState.langMode === `en` ? `EN Only` : `MM Focus`;
+      }
+    }
+
+    function renderExplorer() {
+      const listEl = document.getElementById(`module-list`);
+      const detailEl = document.getElementById(`module-detail`);
+      const splitEl = document.getElementById(`explorer-split`);
+      const emptyEl = document.getElementById(`explorer-empty`);
+      const countLabel = document.getElementById(`explorer-count-label`);
+      const navBadge = document.getElementById(`nav-badge-count`);
+
+      const filtered = getFilteredModules();
+      if (countLabel) countLabel.textContent = `Showing ` + filtered.length + ` of ` + MODULES.length + ` modules`;
+      if (navBadge) navBadge.textContent = filtered.length + (filtered.length === 1 ? ` module` : ` modules`);
+
+      if (filtered.length === 0) {
+        if (splitEl) splitEl.classList.add(`hidden`);
+        if (emptyEl) emptyEl.classList.remove(`hidden`);
+        refreshIcons();
+        return;
+      }
+      if (splitEl) splitEl.classList.remove(`hidden`);
+      if (emptyEl) emptyEl.classList.add(`hidden`);
+
+      let activeMod = filtered.find(function(m) { return m.id === appState.activeModuleId; });
+      if (!activeMod) {
+        activeMod = filtered[0];
+        appState.activeModuleId = activeMod.id;
+      }
+
+      if (listEl) {
+        listEl.innerHTML = filtered.map(function(m) {
+          const isActive = m.id === activeMod.id;
+          const isRev = appState.reviewedModules.indexOf(m.id) !== -1;
+          const examTagCls = m.exam === `101` ? `tag-101` : `tag-102`;
+          return `
+            <button type="button" class="module-item-btn${isActive ? ` is-active` : ``}" data-exam="${escapeHtml(m.exam)}" onclick="selectModule('${escapeHtml(m.id)}')">
+              <div class="module-item-top">
+                <span class="tag ${examTagCls}">Exam ${escapeHtml(m.exam)} · ${escapeHtml(m.code)}</span>
+                ${isRev ? `<span class="check-dot" title="Reviewed"><i data-lucide="check" width="12" height="12"></i></span>` : `<span class="label-mono">${escapeHtml(m.weight)}</span>`}
+              </div>
+              <div class="module-item-title">${escapeHtml(m.titleEn)}</div>
+              ${appState.langMode !== `en` ? `<div class="module-item-mm mm-text" lang="my">${escapeHtml(m.titleMm)}</div>` : ``}
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (detailEl) {
+        const isReviewed = appState.reviewedModules.indexOf(activeMod.id) !== -1;
+        const showEn = appState.langMode === `dual` || appState.langMode === `en`;
+        const showMm = appState.langMode === `dual` || appState.langMode === `mm`;
+        const examBadgeCls = activeMod.exam === `101` ? `tag-101` : `tag-102`;
+
+        const enBlock = showEn ? `
+          <div class="lang-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="label-mono">English Reference</span>
+              <span class="tag tag-101">EN</span>
+            </div>
+            <p><strong>${escapeHtml(activeMod.summaryEn)}</strong></p>
+            <ul class="fact-list">
+              ${activeMod.pointsEn.map(function(pt) { return `<li>${escapeHtml(pt)}</li>`; }).join(``)}
+            </ul>
+          </div>
+        ` : ``;
+
+        const mmBlock = showMm ? `
+          <div class="lang-card lang-mm" lang="my">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="label-mono">Myanmar Explanation · <span class="mm-text">မြန်မာဘာသာ</span></span>
+              <span class="tag tag-102">MM</span>
+            </div>
+            <p class="mm-text"><strong>${escapeHtml(activeMod.summaryMm)}</strong></p>
+            <ul class="fact-list mm-text">
+              ${activeMod.pointsMm.map(function(pt) { return `<li>${escapeHtml(pt)}</li>`; }).join(``)}
+            </ul>
+          </div>
+        ` : ``;
+
+        const cmdsHtml = activeMod.commands.map(function(c, idx) {
+          const btnId = `copy-cmd-` + activeMod.id + `-` + idx;
+          return `
+            <div class="code-card">
+              <div class="code-card-bar">
+                <span class="code-card-label">
+                  <i data-lucide="terminal" width="13" height="13"></i>
+                  <span>shell · snippet ${idx + 1}</span>
+                </span>
+                <button type="button" id="${escapeHtml(btnId)}" class="copy-chip" onclick="copyCommandText('${escapeHtml(btnId)}', '${escapeHtml(c.cmd)}')">
+                  <i data-lucide="copy" width="12" height="12"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <div class="code-card-body">$ ${escapeHtml(c.cmd)}</div>
+              <div class="code-card-notes">
+                ${showEn ? `<div class="helper-text">${escapeHtml(c.noteEn)}</div>` : ``}
+                ${showMm ? `<div class="helper-text mm-text" lang="my">${escapeHtml(c.noteMm)}</div>` : ``}
+              </div>
+            </div>
+          `;
+        }).join(``);
+
+        detailEl.innerHTML = `
+          <div class="detail-header">
+            <div style="display: grid; gap: 0.35rem;">
+              <div class="btn-row">
+                <span class="tag ${examBadgeCls}">Exam ${escapeHtml(activeMod.exam)}-500</span>
+                <span class="tag">Objective ${escapeHtml(activeMod.code)}</span>
+                <span class="tag">${escapeHtml(activeMod.weight)}</span>
+              </div>
+              <h3 class="section-title" style="margin-top: 0.25rem;">${escapeHtml(activeMod.titleEn)}</h3>
+              ${showMm ? `<div class="subhead-title mm-text" lang="my" style="color: var(--text-secondary); font-weight: 500;">${escapeHtml(activeMod.titleMm)}</div>` : ``}
+            </div>
+            <button type="button" class="btn ${isReviewed ? `btn-secondary` : `btn-primary`}" onclick="toggleReviewed('${escapeHtml(activeMod.id)}')">
+              <i data-lucide="${isReviewed ? `check-circle-2` : `circle`}" width="16" height="16"></i>
+              <span>${isReviewed ? `Reviewed — Undo` : `Mark Objective Reviewed`}</span>
+            </button>
+          </div>
+
+          <div class="bilingual-grid" style="${(!showEn || !showMm) ? `grid-template-columns: 1fr;` : ``}">
+            ${enBlock}
+            ${mmBlock}
+          </div>
+
+          <div style="display: grid; gap: 0.5rem;">
+            <span class="label-mono">Key Terms, Files &amp; Utilities</span>
+            <div class="btn-row">
+              ${activeMod.paths.map(function(p) { return `<code class="inline-code">${escapeHtml(p)}</code>`; }).join(``)}
+            </div>
+          </div>
+
+          <div style="display: grid; gap: 0.6rem;">
+            <span class="label-mono">Essential CLI Commands (${activeMod.commands.length})</span>
+            <div class="code-card-list">
+              ${cmdsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      refreshIcons();
+    }
+
+    function selectModule(id) {
+      appState.activeModuleId = id;
+      renderExplorer();
+      saveAppState();
+    }
+
+    function toggleReviewed(id) {
+      const idx = appState.reviewedModules.indexOf(id);
+      if (idx === -1) appState.reviewedModules.push(id);
+      else appState.reviewedModules.splice(idx, 1);
+      updateKpis();
+      renderExplorer();
+      saveAppState();
+    }
+
+    function setExamFilter(exam) {
+      appState.examFilter = exam;
+      document.querySelectorAll(`[data-exam]`).forEach(function(b) {
+        if (b.classList.contains(`pill-tab`)) {
+          b.classList.toggle(`is-active`, b.dataset.exam === exam);
+        }
+      });
+      renderExplorer();
+      saveAppState();
+    }
+
+    function setLanguageMode(mode) {
+      appState.langMode = mode;
+      updateKpis();
+      renderExplorer();
+      updateSubnetLab();
+      updateLocaleLab();
+      updatePermLab();
+      renderExercises();
+      saveAppState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) clearBtn.classList.toggle(`hidden`, !val.trim());
+      renderExplorer();
+      renderCommandTable();
+    }
+
+    function clearSearchOnly() {
+      const input = document.getElementById(`search-input`);
+      if (input) {
+        input.value = ``;
+        input.focus();
+      }
+      handleSearchInput(``);
+    }
+
+    function clearFilters() {
+      appState.searchQuery = ``;
+      appState.examFilter = `all`;
+      const input = document.getElementById(`search-input`);
+      if (input) input.value = ``;
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) clearBtn.classList.add(`hidden`);
+      setExamFilter(`all`);
+      renderCommandTable();
+    }
+
+    /* Lab A: IPv4 Subnet Calculator */
+    function parseIpv4(ipStr) {
+      const parts = String(ipStr).trim().split(`.`);
+      if (parts.length !== 4) return null;
+      let num = 0;
+      for (let i = 0; i < 4; i++) {
+        if (!/^\d+$/.test(parts[i])) return null;
+        const octet = Number(parts[i]);
+        if (octet < 0 || octet > 255) return null;
+        num = ((num << 8) | octet) >>> 0;
+      }
+      return num;
+    }
+
+    function intToIpv4(num) {
+      return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join(`.`);
+    }
+
+    function loadSubnetPreset(ip, cidr) {
+      const ipEl = document.getElementById(`subnet-ip`);
+      const cidrEl = document.getElementById(`subnet-cidr`);
+      if (ipEl) ipEl.value = ip;
+      if (cidrEl) cidrEl.value = String(cidr);
+      updateSubnetLab();
+    }
+
+    function updateSubnetLab() {
+      const ipEl = document.getElementById(`subnet-ip`);
+      const cidrEl = document.getElementById(`subnet-cidr`);
+      const errEl = document.getElementById(`subnet-error`);
+      const resEl = document.getElementById(`subnet-results`);
+      const noteEl = document.getElementById(`subnet-bilingual-note`);
+      if (!ipEl || !cidrEl || !resEl) return;
+
+      const ipInt = parseIpv4(ipEl.value);
+      const cidr = Number(cidrEl.value);
+
+      if (ipInt === null) {
+        if (errEl) {
+          errEl.textContent = `Invalid IPv4 address: enter 4 dot-separated octets between 0 and 255 (e.g., 172.16.30.230).`;
+          errEl.classList.remove(`hidden`);
+        }
+        return;
+      }
+      if (errEl) errEl.classList.add(`hidden`);
+
+      appState.subnetIp = ipEl.value.trim();
+      appState.subnetCidr = cidr;
+      saveAppState();
+
+      const maskInt = (cidr === 0 ? 0 : (0xffffffff << (32 - cidr))) >>> 0;
+      const netInt = (ipInt & maskInt) >>> 0;
+      const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+      const totalAddrs = Math.pow(2, 32 - cidr);
+      const usableHosts = cidr >= 31 ? 0 : totalAddrs - 2;
+      const firstHost = usableHosts > 0 ? intToIpv4((netInt + 1) >>> 0) : `N/A`;
+      const lastHost = usableHosts > 0 ? intToIpv4((bcastInt - 1) >>> 0) : `N/A`;
+
+      resEl.innerHTML = `
+        <div class="mini-stat">
+          <span class="label-mono">CIDR &amp; Netmask</span>
+          <span class="mini-stat-val">/${cidr} · ${intToIpv4(maskInt)}</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label-mono">Network Address</span>
+          <span class="mini-stat-val">${intToIpv4(netInt)}</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label-mono">Broadcast Address</span>
+          <span class="mini-stat-val">${intToIpv4(bcastInt)}</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label-mono">Usable Host IPs</span>
+          <span class="mini-stat-val">${usableHosts} (${firstHost} – ${lastHost})</span>
+        </div>
+      `;
+
+      if (noteEl) {
+        const showEn = appState.langMode !== `mm`;
+        const showMm = appState.langMode !== `en`;
+        noteEl.innerHTML = `
+          ${showEn ? `<p class="helper-text"><strong>EN:</strong> A /${cidr} mask reserves ${32 - cidr} host bits (${totalAddrs} total addresses minus 2 for network &amp; broadcast = ${usableHosts} usable hosts).</p>` : ``}
+          ${showMm ? `<p class="helper-text mm-text" lang="my"><strong>MM:</strong> /${cidr} Subnet တွင် Host Bit ${32 - cidr} ခု ကျန်ရှိသဖြင့် စုစုပေါင်းလိပ်စာ ${totalAddrs} ခုမှ Network နှင့် Broadcast ၂ ခုနုတ်လျှင် Host ${usableHosts} ခု အသုံးပြုနိုင်သည်။</p>` : ``}
+        `;
+      }
+    }
+
+    /* Lab B: Locale, TZ & iconv Simulator */
+    function updateLocaleLab() {
+      const langEl = document.getElementById(`lab-lang`);
+      const lcallEl = document.getElementById(`lab-lcall`);
+      const tzEl = document.getElementById(`lab-tz`);
+      const iconvEl = document.getElementById(`lab-iconv`);
+      const termEl = document.getElementById(`locale-terminal`);
+      const noteEl = document.getElementById(`locale-bilingual-note`);
+      if (!langEl || !lcallEl || !tzEl || !iconvEl || !termEl) return;
+
+      const lang = langEl.value;
+      const lcall = lcallEl.value;
+      const tz = tzEl.value;
+      const iconvPreset = iconvEl.value;
+      const effectiveLocale = lcall || lang;
+
+      let dateOut = `Mon Oct 21 10:45:21 -03 2019`;
+      if (effectiveLocale === `pt_BR.UTF-8`) dateOut = `seg out 21 10:45:21 -03 2019`;
+      else if (effectiveLocale === `de_DE.UTF-8`) dateOut = `Mo 21. Okt 10:45:21 CEST 2019`;
+
+      const tzTag = tz === `Africa/Cairo` ? `EET (+02)`
+        : tz === `America/Sao_Paulo` ? `(-03)`
+        : tz === `Europe/Brussels` ? `CET (+01)`
+        : tz === `Pacific/Auckland` ? `NZDT (+13)`
+        : `MMT (+06:30)`;
+
+      const usesComma = effectiveLocale === `pt_BR.UTF-8` || effectiveLocale === `de_DE.UTF-8`;
+      const uptimeSample = usesComma ? `load average: 0,18, 0,24, 0,19` : `load average: 0.18, 0.24, 0.19`;
+
+      const iconvCmd = iconvPreset === `win1252`
+        ? `iconv -f WINDOWS-1252 -t UTF-8 -o new.txt old.txt`
+        : `iconv -f UTF-8 -t ASCII//TRANSLIT -o ascii.txt readme.txt`;
+
+      const lcallLine = lcall
+        ? `<span class="t-prompt">$</span> export LC_ALL=${escapeHtml(lcall)}`
+        : `<span class="t-comment"># LC_ALL is unset (inheriting LANG)</span>`;
+
+      termEl.innerHTML = [
+        `<span class="t-prompt">$</span> export LANG=${escapeHtml(lang)}`,
+        lcallLine,
+        `<span class="t-prompt">$</span> env TZ='${escapeHtml(tz)}' date`,
+        `<span class="t-out">${escapeHtml(dateOut)}</span>   <span class="t-comment"># Zone: ${escapeHtml(tz)} ${escapeHtml(tzTag)}</span>`,
+        `<span class="t-prompt">$</span> uptime`,
+        `<span class="t-out"> 15:45:21 up 4 days,  2:11,  1 user,  ${escapeHtml(uptimeSample)}</span>`,
+        `<span class="t-prompt">$</span> ${escapeHtml(iconvCmd)}`
+      ].join(`\n`);
+
+      if (noteEl) {
+        const showEn = appState.langMode !== `mm`;
+        const showMm = appState.langMode !== `en`;
+        const overrideTextEn = lcall
+          ? `LC_ALL=${lcall} overrides LANG=${lang} and every other LC_* variable.`
+          : `With LC_ALL unset, LANG=${lang} sets decimal format (${usesComma ? `comma` : `dot`}) and date language.`;
+        const overrideTextMm = lcall
+          ? `LC_ALL=${lcall} သတ်မှတ်ထားသဖြင့် LANG=${lang} နှင့် အခြား LC_* အားလုံးကို လွှမ်းမိုးအစားထိုးသွားသည်။`
+          : `LC_ALL မသတ်မှတ်ထားသဖြင့် LANG=${lang} အတိုင်း နေ့စွဲဘာသာစကားနှင့် ဒသမသင်္ကေတ (${usesComma ? `ကော်မာ` : `အစက်`}) ကို ပြသသည်။`;
+
+        noteEl.innerHTML = `
+          ${showEn ? `<p class="helper-text"><strong>EN:</strong> ${escapeHtml(overrideTextEn)} Symlink target: <code class="inline-code">/usr/share/zoneinfo/${escapeHtml(tz)}</code>.</p>` : ``}
+          ${showMm ? `<p class="helper-text mm-text" lang="my"><strong>MM:</strong> ${escapeHtml(overrideTextMm)} <code class="inline-code">/etc/localtime</code> သည် <code class="inline-code">/usr/share/zoneinfo/${escapeHtml(tz)}</code> သို့ ညွှန်ပြမည်။</p>` : ``}
+        `;
+      }
+    }
+
+    /* Lab C: Permissions, umask & Special Bits */
+    function modeToSymbolic(octalStr) {
+      const map = [`---`, `--x`, `-w-`, `-wx`, `r--`, `r-x`, `rw-`, `rwx`];
+      return octalStr.split(``).map(function(d) { return map[Number(d)] || `---`; }).join(``);
+    }
+
+    function updatePermLab() {
+      const umaskEl = document.getElementById(`lab-umask`);
+      const specEl = document.getElementById(`lab-special`);
+      const resEl = document.getElementById(`perm-results`);
+      const noteEl = document.getElementById(`perm-bilingual-note`);
+      if (!umaskEl || !specEl || !resEl) return;
+
+      const umaskStr = umaskEl.value;
+      appState.labUmask = umaskStr;
+      saveAppState();
+
+      const uDigits = umaskStr.split(``).map(Number);
+      const fileOct = [6, 6, 6].map(function(b, i) { return (b & (~uDigits[i] & 7)); }).join(``);
+      const dirOct = [7, 7, 7].map(function(b, i) { return (b & (~uDigits[i] & 7)); }).join(``);
+
+      const spec = specEl.value;
+      let specMode = `-rwSr-xr-x`;
+      let specLabel = `SUID without owner x`;
+      if (spec === `suid-x`) {
+        specMode = `-rwsr-xr-x`;
+        specLabel = `SUID with owner x`;
+      } else if (spec === `sgid-dir`) {
+        specMode = `drwxr-sr-x`;
+        specLabel = `Directory SGID`;
+      }
+
+      resEl.innerHTML = `
+        <div class="mini-stat">
+          <span class="label-mono">New File (Base 666)</span>
+          <span class="mini-stat-val">${fileOct} (-${modeToSymbolic(fileOct)})</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label-mono">New Dir (Base 777)</span>
+          <span class="mini-stat-val">${dirOct} (d${modeToSymbolic(dirOct)})</span>
+        </div>
+        <div class="mini-stat">
+          <span class="label-mono">${escapeHtml(specLabel)}</span>
+          <span class="mini-stat-val">${escapeHtml(specMode)}</span>
+        </div>
+      `;
+
+      if (noteEl) {
+        const showEn = appState.langMode !== `mm`;
+        const showMm = appState.langMode !== `en`;
+        const enMsg = spec === `suid-no-x`
+          ? `Uppercase S in -rwSr-xr-x means SUID is enabled, but chmod u-x removed the owner execute bit.`
+          : spec === `suid-x`
+          ? `Lowercase s in -rwsr-xr-x means both SUID and owner execute permission are active.`
+          : `SGID (chmod g+s) on a directory causes new files inside it to inherit the directory group.`;
+        const mmMsg = spec === `suid-no-x`
+          ? `-rwSr-xr-x ရှိ စာလုံးကြီး S သည် Execute ခွင့်ပြုချက် (u-x) မရှိဘဲ SUID ဖွင့်ထားကြောင်း ဖော်ပြသည်။`
+          : spec === `suid-x`
+          ? `-rwsr-xr-x ရှိ စာလုံးသေး s သည် SUID နှင့် Owner execute နှစ်ခုလုံး ဖွင့်ထားကြောင်း ပြသည်။`
+          : `Directory ပေါ်တွင် chmod g+s ထည့်ထားပါက အတွင်းရှိ ဖိုင်အသစ်များသည် ထို Directory ၏ Group ကို ဆက်ခံရရှိသည်။`;
+
+        noteEl.innerHTML = `
+          ${showEn ? `<p class="helper-text"><strong>EN:</strong> ${escapeHtml(enMsg)}</p>` : ``}
+          ${showMm ? `<p class="helper-text mm-text" lang="my"><strong>MM:</strong> ${escapeHtml(mmMsg)}</p>` : ``}
+        `;
+      }
+    }
+
+    /* Section 3: Guided Practice Exercises */
+    function renderExercises() {
+      const grid = document.getElementById(`quiz-grid`);
+      const summary = document.getElementById(`practice-summary`);
+      if (!grid) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let correctTotal = 0;
+      const showEn = appState.langMode !== `mm`;
+      const showMm = appState.langMode !== `en`;
+
+      grid.innerHTML = EXERCISES.map(function(ex, idx) {
+        const chosen = appState.solvedExercises[ex.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === ex.correctIdx;
+        if (isCorrect) correctTotal++;
+        const examCls = ex.exam === `101` ? `tag-101` : `tag-102`;
+
+        const optionsHtml = ex.options.map(function(opt, oIdx) {
+          let cls = `option-btn`;
+          let badge = ``;
+          if (hasAnswered) {
+            if (oIdx === ex.correctIdx) {
+              cls += ` is-correct`;
+              badge = `<span class="tag tag-positive">Correct</span>`;
+            } else if (oIdx === chosen) {
+              cls += ` is-wrong`;
+              badge = `<span class="tag tag-error">Selected</span>`;
+            }
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerExercise('${escapeHtml(ex.id)}', ${oIdx})">
+              <span class="option-left">
+                <span class="option-letter">${letters[oIdx] || oIdx + 1}</span>
+                <span>${escapeHtml(opt)}</span>
+              </span>
+              ${badge}
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered ? `
+          <div class="notice-strip ${isCorrect ? `is-success` : `is-error`}">
+            <span class="notice-head" style="color: var(--${isCorrect ? `positive` : `error`});">
+              <i data-lucide="${isCorrect ? `check-circle-2` : `alert-circle`}" width="14" height="14"></i>
+              <span>${isCorrect ? `Verified Answer` : `Review Explanation`}</span>
+            </span>
+            ${showEn ? `<p style="margin: 0; font-size: 0.86rem;">${escapeHtml(ex.explainEn)}</p>` : ``}
+            ${showMm ? `<p class="mm-text" lang="my" style="margin: 0; font-size: 0.86rem;">${escapeHtml(ex.explainMm)}</p>` : ``}
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-card${isCorrect ? ` is-solved` : ``}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span class="tag ${examCls}">Exercise ${idx + 1} · Exam ${escapeHtml(ex.exam)}</span>
+              ${isCorrect ? `<span class="tag tag-positive">Solved</span>` : `<span class="tag">Practice</span>`}
+            </div>
+            ${showEn ? `<div style="font-weight: 600; font-size: 0.94rem;">${escapeHtml(ex.promptEn)}</div>` : ``}
+            ${showMm ? `<div class="mm-text" lang="my" style="color: var(--text-secondary); font-size: 0.88rem;">${escapeHtml(ex.promptMm)}</div>` : ``}
+            <div class="option-list">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      if (summary) {
+        summary.textContent = correctTotal + ` of ` + EXERCISES.length + ` answered correctly`;
+      }
+      updateKpis();
+      refreshIcons();
+    }
+
+    function answerExercise(exId, optIdx) {
+      appState.solvedExercises[exId] = optIdx;
+      renderExercises();
+      saveAppState();
+    }
+
+    /* Section 4: Command & File Path Table */
+    function renderCommandTable() {
+      const tbody = document.getElementById(`command-table-body`);
+      const filterEl = document.getElementById(`table-filter`);
+      if (!tbody) return;
+
+      const catFilter = filterEl ? filterEl.value : `all`;
+      const q = appState.searchQuery.trim().toLowerCase();
+
+      const rows = COMMAND_INDEX.filter(function(item) {
+        if (catFilter !== `all` && item.cat !== catFilter) return false;
+        if (!q) return true;
+        return (item.cmd + ` ` + item.cat + ` ` + item.en + ` ` + item.mm).toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="padding: 1.75rem; color: var(--text-secondary); text-align: center;">
+              No commands or paths match the current search and category filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(item, idx) {
+        const examCls = item.exam === `101` ? `tag-101` : `tag-102`;
+        const copyId = `tbl-copy-` + idx;
+        return `
+          <tr>
+            <td>
+              <div class="cmd-cell">
+                <code class="inline-code">${escapeHtml(item.cmd)}</code>
+                <button type="button" id="${escapeHtml(copyId)}" class="table-copy-btn" title="Copy command" aria-label="Copy ${escapeHtml(item.cmd)}" onclick="copyTableCmd('${escapeHtml(copyId)}', '${escapeHtml(item.cmd)}')">
+                  <i data-lucide="copy" width="13" height="13"></i>
+                </button>
+              </div>
+            </td>
+            <td><span class="tag ${examCls}">${escapeHtml(item.exam)}</span></td>
+            <td class="helper-text" style="white-space: nowrap;">${escapeHtml(item.cat)}</td>
+            <td>${escapeHtml(item.en)}</td>
+            <td class="mm-text" lang="my">${escapeHtml(item.mm)}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    /* Export & Two-Step Reset */
+    function exportProgress() {
+      const lines = [
+        `LPIC-1 (101-500 & 102-500) Bilingual Study Progress`,
+        `===================================================`,
+        `Reviewed Objectives (${appState.reviewedModules.length}/${MODULES.length}):`,
+        appState.reviewedModules.length ? appState.reviewedModules.join(`, `) : `None yet`,
+        ``,
+        `Solved Exercises:`,
+        ...EXERCISES.map(function(ex) {
+          const solved = appState.solvedExercises[ex.id] === ex.correctIdx ? `SOLVED` : `PENDING`;
+          return `- [${solved}] ${ex.promptEn}`;
+        }),
+        ``,
+        `Bilingual Command Quick Reference:`,
+        ...COMMAND_INDEX.map(function(c) {
+          return `* ${c.cmd} (${c.exam}) — ${c.en} | ${c.mm}`;
+        })
+      ];
+      const text = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `lpic1-bilingual-study-notes.txt`
+        });
+      } else {
+        const blob = new Blob([text], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `lpic1-bilingual-study-notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      showToast(`Study notes exported (lpic1-bilingual-study-notes.txt).`, `is-success`);
+    }
+
+    function handleResetProgress(btn) {
+      const labelSpan = btn.querySelector(`span`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (labelSpan) labelSpan.textContent = `Confirm reset?`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (labelSpan) labelSpan.textContent = `Reset`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      if (labelSpan) labelSpan.textContent = `Reset`;
+      appState.reviewedModules = [];
+      appState.solvedExercises = {};
+      appState.activeModuleId = `101-2-boot`;
+      appState.examFilter = `all`;
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) clearBtn.classList.add(`hidden`);
+      setExamFilter(`all`);
+      updateKpis();
+      renderExplorer();
+      renderExercises();
+      renderCommandTable();
+      saveAppState();
+      showToast(`All objective checkmarks and exercise answers have been reset.`, ``);
+    }
+
+    async function initApp() {
+      let loaded = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) loaded = JSON.parse(raw);
+      } catch (e) { /* Ignore */ }
+
+      if (!loaded && window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          loaded = await window.notebookAppApi.getAppState();
+        } catch (e) { /* Ignore */ }
+      }
+
+      if (loaded && typeof loaded === `object`) {
+        if (loaded.theme) appState.theme = loaded.theme;
+        if (loaded.langMode) appState.langMode = loaded.langMode;
+        if (loaded.examFilter) appState.examFilter = loaded.examFilter;
+        if (loaded.activeModuleId) appState.activeModuleId = loaded.activeModuleId;
+        if (Array.isArray(loaded.reviewedModules)) appState.reviewedModules = loaded.reviewedModules;
+        if (loaded.solvedExercises && typeof loaded.solvedExercises === `object`) appState.solvedExercises = loaded.solvedExercises;
+        if (loaded.subnetIp) appState.subnetIp = loaded.subnetIp;
+        if (loaded.subnetCidr) appState.subnetCidr = loaded.subnetCidr;
+        if (loaded.labUmask) appState.labUmask = loaded.labUmask;
+      }
+
+      applyTheme(appState.theme);
+
+      const langSelect = document.getElementById(`lang-mode-select`);
+      if (langSelect) langSelect.value = appState.langMode;
+
+      const ipEl = document.getElementById(`subnet-ip`);
+      if (ipEl) ipEl.value = appState.subnetIp;
+      const cidrEl = document.getElementById(`subnet-cidr`);
+      if (cidrEl) cidrEl.value = String(appState.subnetCidr);
+      const umaskEl = document.getElementById(`lab-umask`);
+      if (umaskEl) umaskEl.value = appState.labUmask;
+
+      setExamFilter(appState.examFilter);
+      updateKpis();
+      renderExplorer();
+      updateSubnetLab();
+      updateLocaleLab();
+      updatePermLab();
+      renderExercises();
+      renderCommandTable();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
