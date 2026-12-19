@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LPIC-1 v5.0 (101-500 &amp; 102-500) Interactive Study Hub</title>
+  <title>LPIC-1 v5.0 (101-500 &amp; 102-500) Bilingual Study Hub | EN + မြန်မာ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <script>
     tailwind.config = {
@@ -15,16 +15,14 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans Myanmar', 'system-ui', 'sans-serif'],
+            mm: ['Noto Sans Myanmar', 'Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           },
           colors: {
             canvas: '#0b1120',
-            card: '#131c31',
+            surface: '#111a2e',
             borderc: '#1e293b',
-            emeraldA: '#10b981',
-            cyanA: '#06b6d4',
-            amberA: '#f59e0b',
           }
         }
       }
@@ -36,6 +34,10 @@
       color: #e2e8f0;
       overflow-x: hidden;
     }
+    .mm-text {
+      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+      line-height: 1.75;
+    }
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0b1120; }
@@ -44,7 +46,7 @@
 
     .code-inline {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85em;
+      font-size: 0.84em;
       background: #0f172a;
       color: #22d3ee;
       border: 1px solid #1e293b;
@@ -52,973 +54,641 @@
       border-radius: 0.25rem;
     }
     .glass-card {
-      background: #131c31;
+      background: #111a2e;
       border: 1px solid #1e293b;
-      border-radius: 0.75rem;
+      border-radius: 0.875rem;
     }
-    .terminal-cursor {
-      display: inline-block;
-      width: 8px;
-      height: 1.1em;
-      background: #10b981;
-      vertical-align: text-bottom;
-      animation: blink 1s step-end infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
     .accordion-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.25s ease-out;
+      transition: max-height 0.28s ease-out;
     }
     .accordion-content.open {
-      max-height: 1000px;
+      max-height: 1200px;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Mobile Top Header -->
-  <header class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-[#0b1120]/95 backdrop-blur border-b border-[#1e293b]">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-        <i data-lucide="terminal" class="w-4 h-4"></i>
-      </div>
-      <div>
-        <div class="font-bold text-sm text-white leading-tight">LPIC-1 v5.0 Hub</div>
-        <div class="text-[11px] font-mono text-slate-400">101-500 &amp; 102-500</div>
-      </div>
-    </div>
-    <button id="mobile-menu-btn" onclick="toggleSidebar()" class="p-2 rounded-lg bg-[#131c31] border border-[#1e293b] text-slate-300 hover:text-white" aria-label="Toggle Menu">
-      <i data-lucide="menu" class="w-5 h-5"></i>
-    </button>
-  </header>
-
   <!-- Sidebar Backdrop (Mobile) -->
   <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
 
   <!-- Sidebar Navigation -->
-  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 bg-[#0d1424] border-r border-[#1e293b] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-80 shrink-0 bg-[#0d1526] border-r border-[#1e293b] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
     <!-- Brand -->
-    <div class="p-5 border-b border-[#1e293b] flex items-center justify-between">
+    <div class="p-4 border-b border-[#1e293b] flex items-center justify-between">
       <button onclick="navigate('dashboard')" class="flex items-center gap-3 text-left group">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
           <i data-lucide="terminal" class="w-5 h-5"></i>
         </div>
         <div>
           <div class="font-bold text-base text-white tracking-tight">LPIC-1 v5.0</div>
-          <div class="text-[11px] font-mono text-emerald-400">Interactive Study Hub</div>
+          <div class="text-[11px] font-mono text-emerald-400">EN + မြန်မာ Study Hub</div>
         </div>
       </button>
-      <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 text-slate-400 hover:text-white">
+      <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 text-slate-400 hover:text-white" aria-label="Close menu">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
-    <!-- Progress Tracker -->
-    <div class="p-4 border-b border-[#1e293b] bg-[#0b1120]/50 space-y-3">
-      <div class="flex items-center justify-between text-xs">
-        <span class="font-mono uppercase tracking-wider text-slate-400">Overall Progress</span>
-        <span id="sb-overall-pct" class="font-mono font-semibold text-emerald-400">0%</span>
-      </div>
-      <div class="h-1.5 w-full bg-[#1e293b] rounded-full overflow-hidden">
-        <div id="sb-overall-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-300" style="width: 0%"></div>
-      </div>
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <div class="p-2 rounded-md bg-[#131c31] border border-[#1e293b]">
-          <div class="text-[10px] font-mono text-cyan-400">EXAM 101</div>
-          <div id="sb-101-pct" class="text-sm font-bold font-mono text-white">0%</div>
-        </div>
-        <div class="p-2 rounded-md bg-[#131c31] border border-[#1e293b]">
-          <div class="text-[10px] font-mono text-amber-400">EXAM 102</div>
-          <div id="sb-102-pct" class="text-sm font-bold font-mono text-white">0%</div>
-        </div>
-      </div>
-      <div class="text-[11px] text-slate-400 flex items-center justify-between">
-        <span>Completed Lessons</span>
-        <span id="sb-completed-count" class="font-mono text-slate-200">0 / 0</span>
+    <!-- Sidebar Search -->
+    <div class="p-3 border-b border-[#1e293b]">
+      <div class="relative">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input id="sb-search" type="text" oninput="renderSidebarTopics()" placeholder="Find topic / ခေါင်းစဉ် ရှာရန်..." class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#0b1120] border border-[#1e293b] focus:border-cyan-500 text-xs text-white focus:outline-none">
       </div>
     </div>
 
-    <!-- Nav Links -->
+    <!-- Progress Tracker -->
+    <div class="p-4 border-b border-[#1e293b] bg-[#0b1120]/50 space-y-2.5">
+      <div class="flex items-center justify-between text-xs">
+        <span id="sb-progress-label" class="font-mono uppercase tracking-wider text-slate-400">Progress</span>
+        <span id="sb-overall-pct" class="font-mono font-semibold text-emerald-400">0%</span>
+      </div>
+      <div class="h-1.5 w-full bg-[#1e293b] rounded-full overflow-hidden">
+        <div id="sb-overall-bar" class="h-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-0.5">
+        <div class="p-2 rounded-lg bg-[#111a2e] border border-[#1e293b]">
+          <div class="text-[10px] font-mono text-cyan-400">101-500</div>
+          <div id="sb-101-pct" class="text-sm font-bold font-mono text-white">0%</div>
+        </div>
+        <div class="p-2 rounded-lg bg-[#111a2e] border border-[#1e293b]">
+          <div class="text-[10px] font-mono text-amber-400">102-500</div>
+          <div id="sb-102-pct" class="text-sm font-bold font-mono text-white">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Nav Links -->
     <nav class="flex-1 overflow-y-auto p-3 space-y-1">
-      <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#131c31] hover:text-white transition-colors">
-        <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i>
-        <span>Dashboard Overview</span>
+      <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#111a2e] hover:text-white transition-colors">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="nav-label-dashboard" class="truncate">Dashboard</span>
       </button>
-      <button onclick="navigate('terminal')" data-nav="terminal" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#131c31] hover:text-white transition-colors">
-        <i data-lucide="terminal-square" class="w-4 h-4 text-cyan-400"></i>
-        <span>Terminal Sandbox</span>
+      <button onclick="navigate('terminal')" data-nav="terminal" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#111a2e] hover:text-white transition-colors">
+        <i data-lucide="terminal-square" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+        <span id="nav-label-terminal" class="truncate">Terminal Sandbox</span>
       </button>
-      <button onclick="navigate('cheatsheet')" data-nav="cheatsheet" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#131c31] hover:text-white transition-colors">
-        <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i>
-        <span>Command Cheat Sheet</span>
+      <button onclick="navigate('cheatsheet')" data-nav="cheatsheet" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#111a2e] hover:text-white transition-colors">
+        <i data-lucide="book-open" class="w-4 h-4 text-sky-400 shrink-0"></i>
+        <span id="nav-label-cheatsheet" class="truncate">Command Cheat Sheet</span>
       </button>
-      <button onclick="navigate('quiz')" data-nav="quiz" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#131c31] hover:text-white transition-colors">
-        <i data-lucide="help-circle" class="w-4 h-4 text-amber-400"></i>
-        <span>Practice Quiz Engine</span>
+      <button onclick="navigate('quiz')" data-nav="quiz" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#111a2e] hover:text-white transition-colors">
+        <i data-lucide="help-circle" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="nav-label-quiz" class="truncate">Practice Quiz</span>
       </button>
 
-      <div class="pt-4 pb-1 px-3 text-[10px] font-mono uppercase tracking-wider text-slate-500">Exam 101 Topics</div>
-      <div id="sb-topics-101" class="space-y-0.5"></div>
+      <!-- Collapsible Exam 101 Accordion -->
+      <div class="pt-3">
+        <button onclick="toggleNavGroup('101')" class="w-full flex items-center justify-between px-3 py-1.5 rounded-md text-[11px] font-mono uppercase tracking-wider text-cyan-400 hover:bg-[#111a2e]">
+          <span>Exam 101-500 (101–104)</span>
+          <i id="chev-101" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+        </button>
+        <div id="sb-topics-101" class="mt-1 space-y-0.5"></div>
+      </div>
 
-      <div class="pt-4 pb-1 px-3 text-[10px] font-mono uppercase tracking-wider text-slate-500">Exam 102 Topics</div>
-      <div id="sb-topics-102" class="space-y-0.5"></div>
+      <!-- Collapsible Exam 102 Accordion -->
+      <div class="pt-3">
+        <button onclick="toggleNavGroup('102')" class="w-full flex items-center justify-between px-3 py-1.5 rounded-md text-[11px] font-mono uppercase tracking-wider text-amber-400 hover:bg-[#111a2e]">
+          <span>Exam 102-500 (105–110)</span>
+          <i id="chev-102" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+        </button>
+        <div id="sb-topics-102" class="mt-1 space-y-0.5"></div>
+      </div>
     </nav>
 
     <!-- Footer Reset -->
     <div class="p-3 border-t border-[#1e293b]">
       <button id="reset-btn" onclick="handleReset(this)" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-mono text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-colors">
         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-        <span>Reset Progress</span>
+        <span id="reset-label">Reset Progress</span>
       </button>
     </div>
   </aside>
 
-  <!-- Main Content Area -->
-  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
-    <!-- Toast Container -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg bg-[#131c31] border border-emerald-500/40 text-emerald-300 text-xs font-mono shadow-xl flex items-center gap-2"></div>
-
-    <!-- View: Dashboard -->
-    <section id="view-dashboard" class="space-y-8">
-      <!-- Hero Banner -->
-      <div class="relative overflow-hidden glass-card p-6 sm:p-8 border-emerald-500/20">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-500 to-amber-500"></div>
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Official LPIC-1 Version 5.0 · Exams 101-500 &amp; 102-500</span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Linux System Administration <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Study Hub</span>
-            </h1>
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-              Master BIOS/UEFI, systemd, Debian &amp; RPM packages, GNU/Unix streams, filesystems, Bash scripting, networking, and security with structured lessons, an interactive Bash sandbox, searchable cheat sheets, and practice quizzes.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2.5 shrink-0">
-            <button onclick="navigate('terminal')" class="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0b1120] font-semibold text-sm flex items-center gap-2 transition-colors shadow-lg shadow-emerald-500/15">
-              <i data-lucide="terminal" class="w-4 h-4"></i>
-              <span>Terminal Sandbox</span>
-            </button>
-            <button onclick="navigate('cheatsheet')" class="px-4 py-2.5 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-cyan-300 font-medium text-sm flex items-center gap-2 border border-cyan-500/30 transition-colors">
-              <i data-lucide="book-open" class="w-4 h-4"></i>
-              <span>Command Reference</span>
-            </button>
-            <button onclick="navigate('quiz')" class="px-4 py-2.5 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-amber-300 font-medium text-sm flex items-center gap-2 border border-amber-500/30 transition-colors">
-              <i data-lucide="help-circle" class="w-4 h-4"></i>
-              <span>Practice Quizzes</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Exam Progress Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="glass-card p-5 border-t-2 border-t-cyan-500 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Exam 101-500</span>
-              <h2 class="text-lg font-bold text-white">Topics 101 – 104</h2>
-            </div>
-            <span id="dash-101-pct" class="text-2xl font-mono font-bold text-cyan-400">0%</span>
-          </div>
-          <div class="h-2 w-full bg-[#0b1120] rounded-full overflow-hidden border border-[#1e293b]">
-            <div id="dash-101-bar" class="h-full bg-cyan-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div id="dash-101-meta" class="text-xs text-slate-400 font-mono">0 of 0 objectives completed</div>
-        </div>
-
-        <div class="glass-card p-5 border-t-2 border-t-amber-500 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-mono text-amber-400 uppercase tracking-wider">Exam 102-500</span>
-              <h2 class="text-lg font-bold text-white">Topics 105 – 110</h2>
-            </div>
-            <span id="dash-102-pct" class="text-2xl font-mono font-bold text-amber-400">0%</span>
-          </div>
-          <div class="h-2 w-full bg-[#0b1120] rounded-full overflow-hidden border border-[#1e293b]">
-            <div id="dash-102-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div id="dash-102-meta" class="text-xs text-slate-400 font-mono">0 of 0 objectives completed</div>
-        </div>
-      </div>
-
-      <!-- Topic Grid -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h2 class="text-xl font-bold text-white flex items-center gap-2">
-            <i data-lucide="layers" class="w-5 h-5 text-emerald-400"></i>
-            <span>All 10 Official LPIC-1 Topics</span>
-          </h2>
-          <div class="flex gap-2">
-            <button onclick="filterDashTopics('all')" class="dash-filter px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" data-filter="all">All (10)</button>
-            <button onclick="filterDashTopics('101')" class="dash-filter px-3 py-1 rounded-md text-xs font-mono bg-[#131c31] text-slate-400 border border-[#1e293b] hover:text-white" data-filter="101">Exam 101 (4)</button>
-            <button onclick="filterDashTopics('102')" class="dash-filter px-3 py-1 rounded-md text-xs font-mono bg-[#131c31] text-slate-400 border border-[#1e293b] hover:text-white" data-filter="102">Exam 102 (6)</button>
-          </div>
-        </div>
-        <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- View: Interactive Lesson Viewer -->
-    <section id="view-lesson" class="hidden space-y-6">
-      <div class="flex items-center justify-between flex-wrap gap-3">
-        <button onclick="navigate('dashboard')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span>Back to Dashboard</span>
+  <!-- Right Column: Sticky Top Bar + Main Content -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Glassmorphic Sticky Top Bar with Language Switcher -->
+    <header class="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3 bg-[#0b1120]/85 backdrop-blur-md border-b border-[#1e293b]">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-[#111a2e] border border-[#1e293b] text-slate-300 hover:text-white" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <div id="lesson-nav-btns" class="flex items-center gap-2"></div>
-      </div>
-      <div id="lesson-container" class="space-y-6"></div>
-    </section>
-
-    <!-- View: Interactive Terminal Simulator -->
-    <section id="view-terminal" class="hidden space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 class="text-2xl font-bold text-white flex items-center gap-2">
-            <i data-lucide="terminal-square" class="w-6 h-6 text-emerald-400"></i>
-            <span>Interactive Linux Terminal Sandbox</span>
-          </h1>
-          <p class="text-sm text-slate-400 mt-1">Simulated Debian Bash environment. Use <code class="code-inline">Up/Down</code> arrows for history or type <code class="code-inline">help</code> to list supported LPIC-1 commands.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="runQuickCmd('help')" class="px-3 py-1.5 rounded-md bg-[#131c31] border border-[#1e293b] hover:border-cyan-500/50 text-xs font-mono text-cyan-300">help</button>
-          <button onclick="runQuickCmd('lspci -s 01:00.0 -k')" class="px-3 py-1.5 rounded-md bg-[#131c31] border border-[#1e293b] hover:border-cyan-500/50 text-xs font-mono text-cyan-300">lspci -k</button>
-          <button onclick="runQuickCmd('systemctl get-default')" class="px-3 py-1.5 rounded-md bg-[#131c31] border border-[#1e293b] hover:border-cyan-500/50 text-xs font-mono text-cyan-300">systemctl</button>
-          <button onclick="runQuickCmd('clear')" class="px-3 py-1.5 rounded-md bg-[#131c31] border border-[#1e293b] hover:border-rose-500/50 text-xs font-mono text-rose-300">clear</button>
+        <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="topbar-subtitle">Official LPIC-1 v5.0 · 101-500 &amp; 102-500</span>
         </div>
       </div>
 
-      <div class="rounded-xl overflow-hidden border border-[#1e293b] shadow-2xl bg-[#070b14]">
-        <div class="px-4 py-2.5 bg-[#131c31] border-b border-[#1e293b] flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+      <!-- Dual Language Switcher -->
+      <div class="inline-flex items-center p-1 rounded-xl bg-[#111a2e] border border-[#1e293b]" role="group" aria-label="Language Switcher">
+        <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all">EN</button>
+        <button onclick="setLanguage('mm')" data-lang="mm" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold mm-text transition-all">မြန်မာ</button>
+        <button onclick="setLanguage('dual')" data-lang="dual" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold mm-text transition-all">EN + မြန်မာ</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+      <!-- Toast Notification -->
+      <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg bg-[#111a2e] border border-emerald-500/40 text-emerald-300 text-xs font-mono shadow-xl flex items-center gap-2"></div>
+
+      <!-- View: Dashboard -->
+      <section id="view-dashboard" class="space-y-8">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden glass-card p-6 sm:p-8 border-emerald-500/20">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-500 via-amber-500 to-violet-500"></div>
+          <div id="hero-content" class="flex flex-col lg:flex-row lg:items-center justify-between gap-6"></div>
+        </div>
+
+        <!-- Exam Track Progress Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="glass-card p-5 border-t-2 border-t-cyan-500 bg-gradient-to-br from-[#111a2e] to-cyan-950/20 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Exam 101-500</span>
+                <h2 id="track-101-title" class="text-lg font-bold text-white">Topics 101 – 104</h2>
+              </div>
+              <span id="dash-101-pct" class="text-2xl font-mono font-bold text-cyan-400">0%</span>
+            </div>
+            <div class="h-2 w-full bg-[#0b1120] rounded-full overflow-hidden border border-[#1e293b]">
+              <div id="dash-101-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="dash-101-meta" class="text-xs text-slate-400 font-mono">0 / 0</div>
           </div>
-          <span class="text-xs font-mono text-slate-400">user2@debian: ~ (bash)</span>
-          <span class="text-[11px] font-mono text-emerald-400">● live</span>
-        </div>
-        <div id="term-output" onclick="document.getElementById('term-input').focus()" class="p-4 h-[460px] overflow-y-auto font-mono text-xs sm:text-sm leading-relaxed space-y-2 cursor-text">
-          <div class="text-emerald-400">Welcome to LPIC-1 v5.0 Interactive Bash Sandbox (GNU/Linux x86_64)</div>
-          <div class="text-slate-400">Type <span class="text-cyan-300">help</span> to see all supported LPIC-1 commands.</div>
-        </div>
-        <form id="term-form" onsubmit="handleTerminalSubmit(event)" class="px-4 py-3 bg-[#0b1120] border-t border-[#1e293b] flex items-center gap-2 font-mono text-xs sm:text-sm">
-          <span class="text-emerald-400 shrink-0 font-semibold">user2@debian:~$</span>
-          <input id="term-input" type="text" autocomplete="off" spellcheck="false" class="w-full bg-transparent text-slate-100 focus:outline-none caret-emerald-400" placeholder="Enter command (e.g. lspci, lsusb -t, ldd /usr/bin/git)...">
-        </form>
-      </div>
-    </section>
 
-    <!-- View: Command Cheat Sheet -->
-    <section id="view-cheatsheet" class="hidden space-y-5">
-      <div>
-        <h1 class="text-2xl font-bold text-white flex items-center gap-2">
-          <i data-lucide="book-open" class="w-6 h-6 text-cyan-400"></i>
-          <span>Command Cheat Sheet &amp; Searchable Reference</span>
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">Filter official LPIC-1 v5.0 commands, flags, and configuration files across Exam 101 and Exam 102.</p>
-      </div>
-
-      <div class="glass-card p-4 flex flex-col sm:flex-row gap-3">
-        <div class="relative flex-1">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="cs-search" type="text" oninput="renderCheatsheet()" placeholder="Search command, flag, or description (e.g. modprobe, grub, zypper, BASH_ENV)..." class="w-full pl-9 pr-4 py-2 rounded-lg bg-[#0b1120] border border-[#1e293b] focus:border-cyan-500 text-sm text-white focus:outline-none">
+          <div class="glass-card p-5 border-t-2 border-t-amber-500 bg-gradient-to-br from-[#111a2e] to-violet-950/20 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-mono text-amber-400 uppercase tracking-wider">Exam 102-500</span>
+                <h2 id="track-102-title" class="text-lg font-bold text-white">Topics 105 – 110</h2>
+              </div>
+              <span id="dash-102-pct" class="text-2xl font-mono font-bold text-amber-400">0%</span>
+            </div>
+            <div class="h-2 w-full bg-[#0b1120] rounded-full overflow-hidden border border-[#1e293b]">
+              <div id="dash-102-bar" class="h-full bg-gradient-to-r from-amber-500 to-violet-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="dash-102-meta" class="text-xs text-slate-400 font-mono">0 / 0</div>
+          </div>
         </div>
-        <select id="cs-exam-filter" onchange="renderCheatsheet()" class="px-3 py-2 rounded-lg bg-[#0b1120] border border-[#1e293b] text-sm text-white focus:outline-none focus:border-cyan-500">
-          <option value="all">All Exams</option>
-          <option value="101">Exam 101 (101–104)</option>
-          <option value="102">Exam 102 (105–110)</option>
-        </select>
-      </div>
 
-      <div class="glass-card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-[#0b1120] border-b border-[#1e293b] text-xs font-mono uppercase text-slate-400">
-              <tr>
-                <th class="px-4 py-3">Command / File</th>
-                <th class="px-4 py-3">Syntax / Flags</th>
-                <th class="px-4 py-3">Topic</th>
-                <th class="px-4 py-3">Description</th>
-              </tr>
-            </thead>
-            <tbody id="cs-tbody" class="divide-y divide-[#1e293b]"></tbody>
-          </table>
+        <!-- Topic Roadmap Header & Filter Tabs -->
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 id="roadmap-heading" class="text-xl font-bold text-white flex items-center gap-2"></h2>
+            <div id="dash-filters" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- View: Practice Quiz Engine -->
-    <section id="view-quiz" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 class="text-2xl font-bold text-white flex items-center gap-2">
-            <i data-lucide="help-circle" class="w-6 h-6 text-amber-400"></i>
-            <span>Interactive Practice Quiz Engine</span>
-          </h1>
-          <p class="text-sm text-slate-400 mt-1">Multiple-choice questions derived directly from LPIC-1 v5.0 objectives and guided exercises.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <select id="quiz-filter" onchange="resetQuizSession()" class="px-3 py-2 rounded-lg bg-[#131c31] border border-[#1e293b] text-sm text-white focus:outline-none focus:border-amber-500">
-            <option value="all">All Topics</option>
-            <option value="101">Exam 101 Only</option>
-            <option value="102">Exam 102 Only</option>
-          </select>
-          <button onclick="resetQuizSession()" class="px-3 py-2 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-sm text-slate-200 flex items-center gap-1.5 border border-[#334155]">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>Retry</span>
+      <!-- View: Interactive Lesson Viewer -->
+      <section id="view-lesson" class="hidden space-y-6">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <button onclick="navigate('dashboard')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span id="back-to-dash-label">Back to Dashboard</span>
           </button>
+          <div id="lesson-nav-btns" class="flex items-center gap-2"></div>
         </div>
-      </div>
+        <div id="lesson-container" class="space-y-6"></div>
+      </section>
 
-      <!-- Score Bar -->
-      <div class="glass-card p-4 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4 text-sm font-mono">
-          <span class="text-slate-400">Score: <strong id="quiz-score" class="text-emerald-400">0 / 0</strong></span>
-          <span class="text-slate-400">Answered: <strong id="quiz-answered" class="text-cyan-400">0 / 0</strong></span>
+      <!-- View: Interactive Terminal Simulator -->
+      <section id="view-terminal" class="hidden space-y-5">
+        <div id="term-header" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+        <div class="rounded-xl overflow-hidden border border-[#1e293b] shadow-2xl bg-[#070b14]">
+          <div class="px-4 py-2.5 bg-[#111a2e] border-b border-[#1e293b] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">learner@lpic1-host: ~ (bash)</span>
+            <span class="text-[11px] font-mono text-emerald-400">● live</span>
+          </div>
+          <div id="term-output" onclick="document.getElementById('term-input').focus()" class="p-4 h-[440px] overflow-y-auto font-mono text-xs sm:text-sm leading-relaxed space-y-2 cursor-text">
+            <div class="text-emerald-400">Welcome to LPIC-1 v5.0 Interactive Bash Sandbox (GNU/Linux x86_64)</div>
+            <div class="text-slate-400">Type <span class="text-cyan-300">help</span> to view supported commands · <span class="mm-text text-amber-300">help ဟု ရိုက်၍ စမ်းသပ်နိုင်သော Command များကို ကြည့်ပါ</span></div>
+          </div>
+          <form onsubmit="handleTerminalSubmit(event)" class="px-4 py-3 bg-[#0b1120] border-t border-[#1e293b] flex items-center gap-2 font-mono text-xs sm:text-sm">
+            <span class="text-emerald-400 shrink-0 font-semibold">learner@lpic1:~$</span>
+            <input id="term-input" type="text" autocomplete="off" spellcheck="false" class="w-full bg-transparent text-slate-100 focus:outline-none caret-emerald-400" placeholder="Try: uname -a, df -h, free -h, ps aux, ip addr, help...">
+          </form>
         </div>
-        <div id="quiz-pct" class="text-sm font-mono font-bold text-amber-400">0%</div>
-      </div>
+      </section>
 
-      <div id="quiz-container" class="space-y-4"></div>
-    </section>
-  </main>
+      <!-- View: Command Cheat Sheet -->
+      <section id="view-cheatsheet" class="hidden space-y-5">
+        <div id="cs-header"></div>
+        <div class="glass-card p-4 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="cs-search" type="text" oninput="renderCheatsheet()" placeholder="Search command, flag, or Myanmar/English description..." class="w-full pl-9 pr-4 py-2 rounded-lg bg-[#0b1120] border border-[#1e293b] focus:border-cyan-500 text-sm text-white focus:outline-none">
+          </div>
+          <select id="cs-exam-filter" onchange="renderCheatsheet()" class="px-3 py-2 rounded-lg bg-[#0b1120] border border-[#1e293b] text-sm text-white focus:outline-none focus:border-cyan-500">
+            <option value="all">All Exams / အားလုံး</option>
+            <option value="101">Exam 101-500</option>
+            <option value="102">Exam 102-500</option>
+          </select>
+        </div>
+        <div class="glass-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-[#0b1120] border-b border-[#1e293b] text-xs font-mono uppercase text-slate-400">
+                <tr>
+                  <th class="px-4 py-3">Command</th>
+                  <th class="px-4 py-3">Flags</th>
+                  <th class="px-4 py-3">Topic</th>
+                  <th class="px-4 py-3">Description / ရှင်းလင်းချက်</th>
+                  <th class="px-4 py-3 text-right">Copy</th>
+                </tr>
+              </thead>
+              <tbody id="cs-tbody" class="divide-y divide-[#1e293b]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Practice Quiz Engine -->
+      <section id="view-quiz" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div id="quiz-header"></div>
+          <div class="flex items-center gap-2">
+            <select id="quiz-filter" onchange="resetQuizSession()" class="px-3 py-2 rounded-lg bg-[#111a2e] border border-[#1e293b] text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="all">All Topics / အားလုံး</option>
+              <option value="101">Exam 101-500</option>
+              <option value="102">Exam 102-500</option>
+            </select>
+            <button onclick="resetQuizSession()" class="px-3 py-2 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-sm text-slate-200 flex items-center gap-1.5 border border-[#334155]">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Retry</span>
+            </button>
+          </div>
+        </div>
+        <div class="glass-card p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-4 text-sm font-mono">
+            <span class="text-slate-400">Score: <strong id="quiz-score" class="text-emerald-400">0 / 0</strong></span>
+            <span class="text-slate-400">Answered: <strong id="quiz-answered" class="text-cyan-400">0 / 0</strong></span>
+            <span id="quiz-pct" class="font-bold text-amber-400">0%</span>
+          </div>
+          <div class="h-1.5 w-full bg-[#0b1120] rounded-full overflow-hidden">
+            <div id="quiz-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div id="quiz-container" class="space-y-4"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
     /* =====================================================================
-       LPIC-1 Version 5.0 Complete Curriculum Data
+       Bilingual Data & Helper Functions
     ===================================================================== */
+    const STORAGE_KEY = 'lpic1_v5_bilingual_hub_v1';
+    let state = {
+      lang: 'dual', // 'en' | 'mm' | 'dual'
+      completed: [],
+      activeView: 'dashboard',
+      activeLessonId: '101.1',
+      dashFilter: 'all', // 'all' | '101' | '102' | 'inprogress' | 'completed'
+      openGroups: { '101': true, '102': true }
+    };
+
+    function t(en, mm, opts = {}) {
+      const cls = opts.mmClass || 'text-slate-300/90 text-[0.9em] mm-text';
+      if (state.lang === 'en') return en;
+      if (state.lang === 'mm') return `<span class="mm-text">${mm}</span>`;
+      if (opts.inline) return `${en} <span class="text-slate-400 mm-text">(${mm})</span>`;
+      return `<div>${en}</div><div class="${cls}">${mm}</div>`;
+    }
+
+    function tPlain(en, mm) {
+      if (state.lang === 'en') return en;
+      if (state.lang === 'mm') return mm;
+      return `${en} / ${mm}`;
+    }
+
     const TOPICS = [
-      { id: '101', exam: '101', title: 'System Architecture' },
-      { id: '102', exam: '101', title: 'Linux Installation & Package Management' },
-      { id: '103', exam: '101', title: 'GNU and Unix Commands' },
-      { id: '104', exam: '101', title: 'Devices, Linux Filesystems, FHS' },
-      { id: '105', exam: '102', title: 'Shells and Shell Scripting' },
-      { id: '106', exam: '102', title: 'User Interfaces and Desktops' },
-      { id: '107', exam: '102', title: 'Administrative Tasks' },
-      { id: '108', exam: '102', title: 'Essential System Services' },
-      { id: '109', exam: '102', title: 'Networking Fundamentals' },
-      { id: '110', exam: '102', title: 'Security' }
+      { id: '101', exam: '101', icon: '🖥️', titleEn: 'System Architecture', titleMm: 'စနစ်ဗိသုကာ', descEn: 'Hardware, BIOS/UEFI boot, systemd & runlevels', descMm: 'Hardware စစ်ဆေးခြင်း၊ BIOS/UEFI Boot နှင့် systemd စနစ်များ' },
+      { id: '102', exam: '101', icon: '📦', titleEn: 'Linux Installation & Package Management', titleMm: 'Linux ထည့်သွင်းခြင်းနှင့် ပက်ကေ့ချ် စီမံခန့်ခွဲမှု', descEn: 'Disk layout, GRUB 2, shared libs, APT, RPM, VM basics', descMm: 'Disk Layout၊ GRUB 2၊ Shared Library၊ APT/RPM နှင့် VM' },
+      { id: '103', exam: '101', icon: '⌨️', titleEn: 'GNU and Unix Commands', titleMm: 'GNU နှင့် Unix Command များ', descEn: 'CLI, text filters, streams, processes, regex, vi/vim', descMm: 'CLI၊ Text Filter၊ Redirect၊ Process၊ Regex နှင့် vi/vim' },
+      { id: '104', exam: '101', icon: '💾', titleEn: 'Devices, Linux Filesystems, FHS', titleMm: 'Device များ၊ Filesystem များနှင့် FHS', descEn: 'Partitions, fsck, mounting, permissions, links & FHS', descMm: 'Partition၊ fsck၊ Mount၊ Permission၊ Link နှင့် FHS' },
+      { id: '105', exam: '102', icon: '🐚', titleEn: 'Shells and Shell Scripting', titleMm: 'Shell နှင့် Shell Scripting', descEn: 'Shell startup files, env vars, aliases & Bash scripts', descMm: 'Startup File များ၊ Environment Variable နှင့် Bash Script' },
+      { id: '106', exam: '102', icon: '🎨', titleEn: 'User Interfaces and Desktops', titleMm: 'User Interface နှင့် Desktop များ', descEn: 'X11, Wayland, GNOME/KDE/Xfce & accessibility', descMm: 'X11၊ Wayland၊ Desktop Environment နှင့် Accessibility' },
+      { id: '107', exam: '102', icon: '👥', titleEn: 'Administrative Tasks', titleMm: 'စီမံခန့်ခွဲရေး လုပ်ငန်းများ', descEn: 'Users, groups, cron/at scheduling & localization', descMm: 'User/Group စီမံခန့်ခွဲမှု၊ cron/at နှင့် Locale သတ်မှတ်ခြင်း' },
+      { id: '108', exam: '102', icon: '⚙️', titleEn: 'Essential System Services', titleMm: 'အရေးပါသော System Service များ', descEn: 'System time/NTP, logging, MTA email & CUPS printing', descMm: 'အချိန်/NTP၊ Logging၊ Email (MTA) နှင့် Printing (CUPS)' },
+      { id: '109', exam: '102', icon: '🌐', titleEn: 'Networking Fundamentals', titleMm: 'ကွန်ရက် အခြေခံသဘောတရားများ', descEn: 'IPv4/IPv6, CIDR, persistent config, DNS & ss/ping', descMm: 'IP/CIDR၊ Network Config၊ DNS နှင့် Troubleshooting' },
+      { id: '110', exam: '102', icon: '🔐', titleEn: 'Security', titleMm: 'လုံခြုံရေး', descEn: 'sudo, SUID/SGID audits, host security, SSH & GnuPG', descMm: 'sudo၊ Host Security၊ OpenSSH နှင့် GnuPG Encryption' }
     ];
 
     const LESSONS = [
-      /* ---------------- TOPIC 101 ---------------- */
       {
         id: '101.1', topic: '101', exam: '101', weight: 2,
-        title: 'Determine and configure hardware settings',
-        knowledge: [
-          'Enable and disable integrated peripherals in firmware (BIOS/UEFI).',
-          'Differentiate between types of mass storage devices (SATA/SCSI, NVMe, MMC).',
-          'Determine hardware resources for devices via /proc and /sys.',
-          'Tools and utilities to list hardware information (lspci, lsusb, lsmod).',
-          'Understand udev, hotplug/coldplug devices, and kernel module loading.'
-        ],
-        files: ['lspci', 'lsusb', 'lsmod', 'modprobe', 'modinfo', '/etc/modprobe.d/', '/proc/cpuinfo', '/proc/interrupts', '/proc/ioports', '/proc/dma', '/sys', '/dev', 'udev'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">Hardware Discovery Commands</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="p-3.5 rounded-lg bg-[#0b1120] border border-[#1e293b]">
-                <div class="font-mono text-cyan-400 font-semibold text-sm">lspci [-s | -v | -k]</div>
-                <p class="text-xs text-slate-300 mt-1">Lists PCI/PCIe devices. Use <code class="code-inline">-s 04:02.0</code> to select a slot, <code class="code-inline">-v</code> for verbose details, and <code class="code-inline">-k</code> to show kernel drivers in use.</p>
-              </div>
-              <div class="p-3.5 rounded-lg bg-[#0b1120] border border-[#1e293b]">
-                <div class="font-mono text-cyan-400 font-semibold text-sm">lsusb [-v | -d | -t | -s]</div>
-                <p class="text-xs text-slate-300 mt-1">Lists USB buses and devices. <code class="code-inline">-t</code> prints the device hierarchy tree, <code class="code-inline">-d [vendor]:[product]</code> filters by ID, <code class="code-inline">-s bus:dev</code> selects a specific port.</p>
-              </div>
-              <div class="p-3.5 rounded-lg bg-[#0b1120] border border-[#1e293b]">
-                <div class="font-mono text-cyan-400 font-semibold text-sm">lsmod / modprobe / modinfo</div>
-                <p class="text-xs text-slate-300 mt-1"><code class="code-inline">lsmod</code> lists loaded kernel modules. <code class="code-inline">modprobe -r</code> safely unloads a module and unused dependencies. <code class="code-inline">modinfo -p</code> displays module parameters.</p>
-              </div>
-              <div class="p-3.5 rounded-lg bg-[#0b1120] border border-[#1e293b]">
-                <div class="font-mono text-cyan-400 font-semibold text-sm">/etc/modprobe.d/blacklist.conf</div>
-                <p class="text-xs text-slate-300 mt-1">Prevent automatic loading of conflicting kernel modules using <code class="code-inline">blacklist &lt;module_name&gt;</code>.</p>
-              </div>
-            </div>
-            <h3 class="text-lg font-bold text-white pt-2">Virtual Filesystems &amp; Block Device Naming</h3>
-            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-              <li><code class="code-inline">/proc/cpuinfo</code>, <code class="code-inline">/proc/interrupts</code> (IRQs), <code class="code-inline">/proc/ioports</code> (I/O ports), <code class="code-inline">/proc/dma</code> (DMA channels).</li>
-              <li><code class="code-inline">/sys</code> (sysfs) exposes kernel objects, buses, and attributes used by <code class="code-inline">udev</code> to populate <code class="code-inline">/dev</code> dynamically.</li>
-              <li>Block devices: SATA/SCSI/USB (<code class="code-inline">/dev/sda1</code>), NVMe SSD (<code class="code-inline">/dev/nvme0n1p1</code>), SD/eMMC (<code class="code-inline">/dev/mmcblk0p1</code>).</li>
-            </ul>
-          </div>
-        `,
+        titleEn: 'Determine and configure hardware settings',
+        titleMm: 'Hardware ဆက်တင်များ စစ်ဆေးခြင်းနှင့် ပြင်ဆင်သတ်မှတ်ခြင်း',
+        summaryEn: 'Inspect PCI/USB devices, kernel modules, /proc & /sys virtual filesystems, and block device naming (SATA, NVMe, MMC).',
+        summaryMm: 'PCI/USB Device များ၊ Kernel Module များ၊ /proc နှင့် /sys Virtual Filesystem များနှင့် Storage အမည်ပေးပုံကို လေ့လာပါ။',
+        files: ['lspci', 'lsusb', 'lsmod', 'modprobe', 'modinfo', '/proc/cpuinfo', '/proc/interrupts', '/sys', 'udev'],
+        table: {
+          headers: ['Command', 'Purpose (EN)', 'ရည်ရွယ်ချက် (မြန်မာ)'],
+          rows: [
+            ['lspci -s 01:00.0 -k', 'Show PCI device and active kernel driver', 'PCI device နှင့် လက်ရှိသုံးနေသော Kernel Driver ပြရန်'],
+            ['lsusb -t', 'Display USB devices as a bus hierarchy tree', 'USB device များကို အကိုင်းအခက် (Tree) ပုံစံဖြင့် ပြရန်'],
+            ['lsmod / modprobe -r', 'List loaded modules / safely unload module', 'Load လုပ်ထားသော Module ကြည့်ရန် / ဖယ်ရှားရန်'],
+            ['/etc/modprobe.d/blacklist.conf', 'Block conflicting kernel modules at boot', 'Boot တက်ချိန်တွင် မလိုလားသော Module မတင်စေရန် ပိတ်ရန်']
+          ]
+        },
         snippets: [
-          { label: 'Inspect GPU driver in use', cmd: 'lspci -s 01:00.0 -k' },
-          { label: 'View USB device tree', cmd: 'lsusb -t' },
-          { label: 'Remove a kernel module and check parameters', cmd: 'modinfo -p e1000e && sudo modprobe -r e1000e' }
+          { labelEn: 'Check GPU kernel driver', labelMm: 'GPU Driver စစ်ဆေးရန်', cmd: 'lspci -s 01:00.0 -k' },
+          { labelEn: 'List USB tree', labelMm: 'USB Tree ကြည့်ရန်', cmd: 'lsusb -t' }
         ],
         exercises: [
-          { q: 'Which file in /etc/modprobe.d/ is commonly used to prevent a kernel module from loading automatically at boot?', a: '/etc/modprobe.d/blacklist.conf with the line: blacklist <module_name>.' },
-          { q: 'What is the naming convention for the first partition on the first NVMe SSD in Linux?', a: '/dev/nvme0n1p1 (controller 0, namespace 1, partition 1).' }
+          { qEn: 'Which file in /etc/modprobe.d/ prevents a module from auto-loading at boot?', qMm: 'Boot တက်ချိန် Module အလိုအလျောက် မတင်စေရန် မည်သည့် File ကို သုံးသနည်း?', aEn: '/etc/modprobe.d/blacklist.conf with: blacklist <module_name>', aMm: '/etc/modprobe.d/blacklist.conf ထဲတွင် blacklist <module_name> ဟု ထည့်ပါ။' }
         ]
       },
       {
         id: '101.2', topic: '101', exam: '101', weight: 3,
-        title: 'Boot the system',
-        knowledge: [
-          'Provide common commands to the boot loader and options to the kernel at boot time.',
-          'Demonstrate knowledge of the boot sequence from BIOS/UEFI to boot completion.',
-          'Understand SysVinit and systemd.',
-          'Awareness of Upstart.',
-          'Check boot events in log files.'
-        ],
-        files: ['dmesg', 'journalctl', '/proc/cmdline', 'initramfs', 'BIOS / UEFI', 'ESP', 'Secure Boot'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">BIOS vs UEFI Boot Sequence</h3>
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono">
-                  <tr><th class="px-3 py-2">Feature</th><th class="px-3 py-2 text-cyan-400">BIOS (Legacy)</th><th class="px-3 py-2 text-emerald-400">UEFI</th></tr>
-                </thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300">
-                  <tr><td class="px-3 py-2 font-medium">Boot Chain</td><td class="px-3 py-2">POST → MBR (440 bytes) → Bootloader</td><td class="px-3 py-2">NVRAM → ESP (FAT12/16/32) → EFI app</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">Partition Table</td><td class="px-3 py-2">MBR (max 2 TiB, 4 primary)</td><td class="px-3 py-2">GPT (supports &gt; 2 TiB, 128+ partitions)</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">Security</td><td class="px-3 py-2">No signature check</td><td class="px-3 py-2">Secure Boot verifies EFI binaries</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h3 class="text-lg font-bold text-white pt-2">Common Kernel Parameters (<code class="code-inline">/proc/cmdline</code>)</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">acpi=off</code> — Disable ACPI power management</div>
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">init=/bin/bash</code> — Boot directly into a root shell</div>
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">systemd.unit=</code> — Override default systemd target</div>
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">mem=</code> / <code class="code-inline">maxcpus=</code> — Limit RAM or CPU cores</div>
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">quiet</code> — Suppress most kernel boot messages</div>
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">root=</code> / <code class="code-inline">ro</code> / <code class="code-inline">rw</code> — Root device &amp; mount mode</div>
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">vga=ask</code> — Prompt for console video mode</div>
-              <div class="p-2.5 rounded bg-[#0b1120] border border-[#1e293b]"><code class="code-inline">initramfs</code> — Temporary rootfs for early drivers</div>
-            </div>
-          </div>
-        `,
+        titleEn: 'Boot the system',
+        titleMm: 'စနစ်အား Boot တင်ခြင်း (Boot Sequence)',
+        summaryEn: 'Understand BIOS vs UEFI boot chains, MBR vs GPT, kernel parameters in /proc/cmdline, and inspecting boot logs with dmesg & journalctl.',
+        summaryMm: 'BIOS နှင့် UEFI ကွာခြားချက်၊ MBR နှင့် GPT၊ Kernel Parameter များနှင့် dmesg/journalctl Log စစ်ဆေးနည်း။',
+        files: ['BIOS', 'UEFI', 'ESP', 'MBR', 'GPT', 'dmesg', 'journalctl', '/proc/cmdline'],
+        table: {
+          headers: ['Feature', 'MBR (Legacy BIOS)', 'GPT (UEFI)'],
+          rows: [
+            ['Max Disk Size', '2 TiB (4 primary partitions)', '> 2 TiB (128+ partitions)'],
+            ['Boot Area', 'First 440 bytes (MBR)', 'ESP (FAT12/16/32 at /boot/efi)'],
+            ['Security / လုံခြုံရေး', 'No binary verification', 'Secure Boot signature check']
+          ]
+        },
         snippets: [
-          { label: 'Inspect kernel ring buffer (human-readable)', cmd: 'dmesg -H' },
-          { label: 'List recorded boots and inspect current boot', cmd: 'journalctl --list-boots && journalctl -b 0' },
-          { label: 'Clear kernel ring buffer', cmd: 'sudo dmesg --clear' }
+          { labelEn: 'View human-readable kernel boot log', labelMm: 'Kernel Boot Log ဖတ်ရန်', cmd: 'dmesg -H' },
+          { labelEn: 'List boots & view current boot', labelMm: 'Boot စာရင်းနှင့် လက်ရှိ Boot ကြည့်ရန်', cmd: 'journalctl --list-boots && journalctl -b 0' }
         ],
         exercises: [
-          { q: 'Which virtual file reveals the exact kernel parameters passed to the currently running Linux kernel?', a: '/proc/cmdline' },
-          { q: 'How do you inspect logs from the immediately previous boot using journalctl?', a: 'journalctl -b -1' }
+          { qEn: 'Which virtual file shows the parameters passed to the running kernel?', qMm: 'လက်ရှိ run နေသော Kernel သို့ ပေးလိုက်သည့် Parameter များကို မည်သည့် File တွင် ကြည့်နိုင်သနည်း?', aEn: '/proc/cmdline', aMm: '/proc/cmdline တွင် ကြည့်နိုင်ပါသည်။' }
         ]
       },
       {
         id: '101.3', topic: '101', exam: '101', weight: 3,
-        title: 'Change runlevels / boot targets and shutdown or reboot system',
-        knowledge: [
-          'Set the default runlevel or boot target.',
-          'Change between runlevels / boot targets including single-user mode.',
-          'Shutdown and reboot from the command line.',
-          'Alert users before switching runlevels or other major system events.',
-          'Properly terminate processes.'
-        ],
-        files: ['/etc/inittab', '/etc/init.d/', '/etc/rc*.d/', 'runlevel', 'telinit', 'systemctl', 'initctl', 'shutdown', 'wall', 'acpid', '/etc/shutdown.allow'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">SysVinit Runlevels vs systemd Targets</h3>
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono">
-                  <tr><th class="px-3 py-2">Runlevel</th><th class="px-3 py-2">systemd Target</th><th class="px-3 py-2">Purpose</th></tr>
-                </thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300">
-                  <tr><td class="px-3 py-2 font-mono">0</td><td class="px-3 py-2 font-mono text-cyan-300">poweroff.target</td><td class="px-3 py-2">Halt / Shutdown</td></tr>
-                  <tr><td class="px-3 py-2 font-mono">1</td><td class="px-3 py-2 font-mono text-cyan-300">rescue.target</td><td class="px-3 py-2">Single-user / Rescue mode</td></tr>
-                  <tr><td class="px-3 py-2 font-mono">2, 3, 4</td><td class="px-3 py-2 font-mono text-cyan-300">multi-user.target</td><td class="px-3 py-2">Multi-user, text mode (networking)</td></tr>
-                  <tr><td class="px-3 py-2 font-mono">5</td><td class="px-3 py-2 font-mono text-cyan-300">graphical.target</td><td class="px-3 py-2">Multi-user with GUI</td></tr>
-                  <tr><td class="px-3 py-2 font-mono">6</td><td class="px-3 py-2 font-mono text-cyan-300">reboot.target</td><td class="px-3 py-2">Reboot system</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="text-sm text-slate-300"><strong>7 systemd Unit Types:</strong> <code class="code-inline">service</code>, <code class="code-inline">socket</code>, <code class="code-inline">device</code>, <code class="code-inline">mount</code>, <code class="code-inline">automount</code>, <code class="code-inline">target</code>, <code class="code-inline">snapshot</code>.</p>
-            <p class="text-sm text-slate-300"><strong>Upstart:</strong> Legacy Ubuntu/RHEL6 manager controlled via <code class="code-inline">initctl list</code>, <code class="code-inline">initctl start/status/stop</code>. Power events are handled by <code class="code-inline">acpid</code>.</p>
-          </div>
-        `,
+        titleEn: 'Change runlevels / boot targets and shutdown',
+        titleMm: 'Runlevel / Boot Target ပြောင်းလဲခြင်းနှင့် Shutdown',
+        summaryEn: 'Map SysVinit runlevels (0–6) to systemd targets and gracefully reboot or power off systems.',
+        summaryMm: 'SysVinit Runlevel (0–6) နှင့် systemd Target တွဲဖက်မှုများနှင့် စနစ်ပိတ်/ပြန်ဖွင့်နည်း။',
+        files: ['runlevel', 'telinit', 'systemctl', 'shutdown', 'wall', '/etc/inittab'],
+        table: {
+          headers: ['Runlevel', 'systemd Target', 'Meaning / အဓိပ္ပာယ်'],
+          rows: [
+            ['0', 'poweroff.target', 'Halt / Shutdown (စနစ်ပိတ်ရန်)'],
+            ['1', 'rescue.target', 'Single-user mode (Rescue မုဒ်)'],
+            ['2, 3, 4', 'multi-user.target', 'Multi-user CLI mode (Command Line မုဒ်)'],
+            ['5', 'graphical.target', 'Multi-user GUI mode (Desktop မုဒ်)'],
+            ['6', 'reboot.target', 'Reboot (ပြန်လည်စတင်ရန်)']
+          ]
+        },
         snippets: [
-          { label: 'Set default systemd boot target & switch immediately', cmd: 'sudo systemctl set-default multi-user.target && sudo systemctl isolate rescue.target' },
-          { label: 'Manage systemd service units', cmd: 'systemctl status sshd.service && sudo systemctl enable --now sshd.service' },
-          { label: 'Schedule shutdown with message and cancel', cmd: 'sudo shutdown -h +10 "System maintenance" && sudo shutdown -c' }
+          { labelEn: 'Set default target to CLI', labelMm: 'Default Target ကို CLI သို့ ပြောင်းရန်', cmd: 'sudo systemctl set-default multi-user.target' }
         ],
-        exercises: [
-          { q: 'Which SysVinit command reloads /etc/inittab without rebooting?', a: 'telinit q (or telinit Q).' },
-          { q: 'Which file restricts which non-root users can run shutdown -a?', a: '/etc/shutdown.allow' }
-        ]
+        exercises: []
       },
-      /* ---------------- TOPIC 102 ---------------- */
       {
         id: '102.1', topic: '102', exam: '101', weight: 2,
-        title: 'Design hard disk layout',
-        knowledge: [
-          'Allocate filesystems and swap space to separate partitions or disks.',
-          'Tailor the design to the intended use of the system.',
-          'Ensure the /boot partition conforms to hardware architecture requirements for booting.',
-          'Knowledge of basic features of LVM.'
-        ],
-        files: ['/boot', '/boot/efi', '/var', '/home', 'swap', 'PV', 'VG', 'LV', 'PE/LE'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">Key Partitions &amp; EFI System Partition (ESP)</h3>
-            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-              <li><code class="code-inline">/</code> (root) — Core OS; separate <code class="code-inline">/var</code> (logs/spool) and <code class="code-inline">/home</code> (user data) to prevent filling root.</li>
-              <li><code class="code-inline">/boot</code> — Holds kernel &amp; initramfs (~300MB–1GB; on legacy BIOS placed before cylinder 1024).</li>
-              <li><strong>ESP (EFI System Partition):</strong> Mounted at <code class="code-inline">/boot/efi</code>, FAT32, GUID <code class="code-inline">C12A7328-F81F-11D2-BA4B-00A0C93EC93B</code> (MBR type <code class="code-inline">0xEF</code>).</li>
-              <li><strong>LVM (Logical Volume Manager):</strong> Physical Volumes (PV) → Volume Group (VG) → Logical Volumes (LV at <code class="code-inline">/dev/VGNAME/LVNAME</code>). Default Physical/Logical Extent (PE/LE) size is <strong>4 MB</strong>.</li>
-            </ul>
-            <h3 class="text-lg font-bold text-white pt-2">Recommended Swap Space</h3>
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono"><tr><th class="px-3 py-2">System RAM</th><th class="px-3 py-2">No Hibernation</th><th class="px-3 py-2">With Hibernation</th></tr></thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300">
-                  <tr><td class="px-3 py-2">&le; 2 GB</td><td class="px-3 py-2">2x RAM</td><td class="px-3 py-2">3x RAM</td></tr>
-                  <tr><td class="px-3 py-2">2 GB – 8 GB</td><td class="px-3 py-2">= RAM</td><td class="px-3 py-2">2x RAM</td></tr>
-                  <tr><td class="px-3 py-2">&gt; 8 GB – 64 GB</td><td class="px-3 py-2">0.5x RAM (min 4 GB)</td><td class="px-3 py-2">1.5x RAM</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `,
-        snippets: [
-          { label: 'Display block devices and mountpoints', cmd: 'lsblk -f' }
-        ],
-        exercises: [
-          { q: 'What is the default size of an LVM Physical Extent (PE)?', a: '4 MB (4 MiB).' }
-        ]
+        titleEn: 'Design hard disk layout',
+        titleMm: 'Hard Disk Layout ဒီဇိုင်းဆွဲခြင်း',
+        summaryEn: 'Separate /, /boot, /boot/efi, /var, /home, and swap partitions; understand LVM (PV, VG, LV, 4 MB PE).',
+        summaryMm: '/, /boot, /boot/efi, /var, /home နှင့် Swap Partition ခွဲဝေပုံနှင့် LVM အခြေခံ။',
+        files: ['/boot', '/boot/efi', '/var', '/home', 'swap', 'LVM', 'PV/VG/LV'],
+        snippets: [{ labelEn: 'List block devices & filesystems', labelMm: 'Block device နှင့် Filesystem ကြည့်ရန်', cmd: 'lsblk -f' }],
+        exercises: []
       },
       {
         id: '102.2', topic: '102', exam: '101', weight: 2,
-        title: 'Install a boot manager',
-        knowledge: [
-          'Providing alternative boot locations and backup boot options.',
-          'Install and configure a boot loader such as GRUB Legacy and GRUB 2.',
-          'Interact with the boot loader.'
-        ],
-        files: ['/etc/default/grub', '/boot/grub/grub.cfg', '/etc/grub.d/40_custom', 'grub-install', 'update-grub', 'grub-mkconfig', '/boot/grub/menu.lst'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">GRUB 2 vs GRUB Legacy</h3>
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono"><tr><th class="px-3 py-2">Attribute</th><th class="px-3 py-2 text-emerald-400">GRUB 2</th><th class="px-3 py-2 text-amber-400">GRUB Legacy</th></tr></thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300">
-                  <tr><td class="px-3 py-2 font-medium">Main Config</td><td class="px-3 py-2 font-mono">/boot/grub/grub.cfg (generated)</td><td class="px-3 py-2 font-mono">/boot/grub/menu.lst</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">User Config</td><td class="px-3 py-2 font-mono">/etc/default/grub &amp; /etc/grub.d/40_custom</td><td class="px-3 py-2">Edit menu.lst directly</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">Partition #</td><td class="px-3 py-2 font-mono">(hd0,1) — 1-indexed</td><td class="px-3 py-2 font-mono">(hd0,0) — 0-indexed</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">Recovery</td><td class="px-3 py-2 font-mono">set prefix=...; insmod normal; insmod linux</td><td class="px-3 py-2 font-mono">find /boot/grub/stage1; setup (hd0)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `,
-        snippets: [
-          { label: 'Install GRUB 2 and regenerate configuration', cmd: 'sudo grub-install --boot-directory=/boot /dev/sda && sudo grub-mkconfig -o /boot/grub/grub.cfg' },
-          { label: 'Debian shortcut to rebuild grub.cfg', cmd: 'sudo update-grub' }
-        ],
-        exercises: [
-          { q: 'In GRUB 2, how is the first partition on the first hard drive represented?', a: '(hd0,1) — drives start at 0, partitions start at 1.' }
-        ]
+        titleEn: 'Install a boot manager (GRUB 2)',
+        titleMm: 'Boot Manager (GRUB 2) ထည့်သွင်းခြင်း',
+        summaryEn: 'Configure /etc/default/grub and regenerate /boot/grub/grub.cfg with grub-mkconfig or update-grub.',
+        summaryMm: '/etc/default/grub ပြင်ဆင်ပြီး grub-mkconfig / update-grub ဖြင့် grub.cfg ပြန်ထုတ်ခြင်း။',
+        files: ['/etc/default/grub', '/boot/grub/grub.cfg', 'grub-install', 'grub-mkconfig', 'update-grub'],
+        snippets: [{ labelEn: 'Rebuild GRUB 2 config', labelMm: 'GRUB 2 Config ပြန်တည်ဆောက်ရန်', cmd: 'sudo grub-mkconfig -o /boot/grub/grub.cfg' }],
+        exercises: []
       },
       {
         id: '102.3', topic: '102', exam: '101', weight: 1,
-        title: 'Manage shared libraries',
-        knowledge: [
-          'Identify shared libraries.',
-          'Identify the typical locations of system libraries.',
-          'Load shared libraries.'
-        ],
-        files: ['ldd', 'ldconfig', '/etc/ld.so.conf', '/etc/ld.so.conf.d/', '/etc/ld.so.cache', 'LD_LIBRARY_PATH', 'objdump'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">Static (.a) vs Shared (.so) Libraries</h3>
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono"><tr><th class="px-3 py-2">Type</th><th class="px-3 py-2">Extension</th><th class="px-3 py-2">Characteristics</th></tr></thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300">
-                  <tr><td class="px-3 py-2 font-medium">Static</td><td class="px-3 py-2 font-mono">.a</td><td class="px-3 py-2">Compiled directly into binary; larger size, no runtime dependency</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">Shared (Dynamic)</td><td class="px-3 py-2 font-mono">.so</td><td class="px-3 py-2">Loaded at runtime by <code class="code-inline">ld.so</code> using soname; smaller binaries, shared updates</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="text-sm text-slate-300">Configure custom paths in <code class="code-inline">/etc/ld.so.conf</code> or <code class="code-inline">/etc/ld.so.conf.d/*.conf</code>, then run <code class="code-inline">ldconfig</code> to rebuild <code class="code-inline">/etc/ld.so.cache</code>. For temporary overrides, set <code class="code-inline">LD_LIBRARY_PATH</code>.</p>
-          </div>
-        `,
-        snippets: [
-          { label: 'Inspect shared library dependencies of git', cmd: 'ldd /usr/bin/git' },
-          { label: 'Find unused direct dependencies', cmd: 'ldd -u /usr/bin/git' },
-          { label: 'Rebuild and print library cache', cmd: 'sudo ldconfig -v && ldconfig -p | head' }
-        ],
-        exercises: [
-          { q: 'Which command updates /etc/ld.so.cache after adding a directory to /etc/ld.so.conf.d/?', a: 'ldconfig (run as root).' }
-        ]
+        titleEn: 'Manage shared libraries',
+        titleMm: 'Shared Library များ စီမံခန့်ခွဲခြင်း',
+        summaryEn: 'Inspect dynamic (.so) dependencies with ldd and refresh /etc/ld.so.cache with ldconfig.',
+        summaryMm: 'ldd ဖြင့် .so Library မှီခိုမှုများ စစ်ဆေးပြီး ldconfig ဖြင့် Cache ပြန်လည် update လုပ်ခြင်း။',
+        files: ['ldd', 'ldconfig', '/etc/ld.so.conf', '/etc/ld.so.cache', 'LD_LIBRARY_PATH'],
+        snippets: [{ labelEn: 'Show shared libraries for git', labelMm: 'git ၏ Shared Library များ ကြည့်ရန်', cmd: 'ldd /usr/bin/git' }],
+        exercises: []
       },
       {
         id: '102.4', topic: '102', exam: '101', weight: 3,
-        title: 'Use Debian package management',
-        knowledge: [
-          'Install, upgrade and uninstall Debian binary packages.',
-          'Find packages containing specific files or libraries.',
-          'Obtain package information like version, content, dependencies, integrity, and installation status.'
-        ],
-        files: ['dpkg', 'dpkg-query', 'dpkg-reconfigure', 'apt-get', 'apt-cache', 'apt-file', '/etc/apt/sources.list'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">Essential Debian Package Commands</h3>
-            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
-              <li><code class="code-inline">dpkg</code>: <code class="code-inline">-i</code> install, <code class="code-inline">-r</code> remove, <code class="code-inline">-P</code> purge, <code class="code-inline">-I</code> archive info, <code class="code-inline">-L</code> list installed files, <code class="code-inline">--get-selections</code>.</li>
-              <li><code class="code-inline">dpkg-query -S /path/to/file</code>: Identify which installed package owns a file.</li>
-              <li><code class="code-inline">dpkg-reconfigure &lt;pkg&gt;</code>: Re-run package debconf configuration wizard.</li>
-              <li><code class="code-inline">apt-get</code>: <code class="code-inline">update</code>, <code class="code-inline">install</code>, <code class="code-inline">install -f</code> (fix broken deps), <code class="code-inline">remove</code>, <code class="code-inline">purge</code>, <code class="code-inline">upgrade</code>, <code class="code-inline">clean</code>.</li>
-              <li><code class="code-inline">apt-cache</code>: <code class="code-inline">search</code>, <code class="code-inline">show</code>. Repositories live in <code class="code-inline">/etc/apt/sources.list</code> and <code class="code-inline">sources.list.d/</code>.</li>
-              <li><code class="code-inline">apt-file</code>: <code class="code-inline">update</code>, <code class="code-inline">list &lt;pkg&gt;</code>, <code class="code-inline">search &lt;file&gt;</code> (works even for uninstalled packages).</li>
-            </ul>
-          </div>
-        `,
-        snippets: [
-          { label: 'Install local .deb and fix dependencies', cmd: 'sudo dpkg -i pkg.deb && sudo apt-get install -f' },
-          { label: 'Find package owning a binary', cmd: 'dpkg-query -S /usr/bin/unrar-nonfree' }
-        ],
-        exercises: [
-          { q: 'What is the difference between apt-get remove and apt-get purge?', a: 'remove uninstalls the package binaries while keeping config files; purge also deletes configuration files.' }
-        ]
+        titleEn: 'Use Debian package management',
+        titleMm: 'Debian Package စီမံခန့်ခွဲမှု (dpkg & APT)',
+        summaryEn: 'Install, remove, purge, and query .deb packages using dpkg, apt-get, apt-cache, and apt-file.',
+        summaryMm: 'dpkg, apt-get, apt-cache, apt-file တို့ဖြင့် Debian (.deb) ပက်ကေ့ချ်များ ထည့်သွင်း/ဖယ်ရှား/ရှာဖွေခြင်း။',
+        files: ['dpkg', 'dpkg-query', 'apt-get', 'apt-cache', 'apt-file', '/etc/apt/sources.list'],
+        table: {
+          headers: ['Task / လုပ်ဆောင်ချက်', 'Debian (dpkg / apt)', 'RHEL / Fedora (rpm / dnf)'],
+          rows: [
+            ['Install local file', 'dpkg -i pkg.deb', 'rpm -ivh pkg.rpm'],
+            ['Remove / ဖယ်ရှားရန်', 'apt-get remove pkg', 'dnf remove pkg'],
+            ['Purge configs', 'apt-get purge pkg', '— (manually remove)'],
+            ['Find file owner', 'dpkg-query -S /path', 'rpm -qf /path'],
+            ['Update repo index', 'apt-get update', 'dnf check-update']
+          ]
+        },
+        snippets: [{ labelEn: 'Install local deb & fix deps', labelMm: 'Local .deb ထည့်ပြီး dependency ပြင်ရန်', cmd: 'sudo dpkg -i app.deb && sudo apt-get install -f' }],
+        exercises: []
       },
       {
         id: '102.5', topic: '102', exam: '101', weight: 3,
-        title: 'Use RPM and YUM package management',
-        knowledge: [
-          'Install, re-install, upgrade and remove packages using RPM, YUM, DNF, and Zypper.',
-          'Obtain information on RPM packages.',
-          'Determine which package provides a specific file.'
-        ],
-        files: ['rpm', 'yum', 'dnf', 'zypper', 'yum-config-manager', '/etc/yum.repos.d/'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">Debian vs RPM / YUM / DNF / Zypper Comparison</h3>
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono"><tr><th class="px-3 py-2">Task</th><th class="px-3 py-2">APT (Debian)</th><th class="px-3 py-2">YUM / DNF (RHEL/Fedora)</th><th class="px-3 py-2">Zypper (openSUSE)</th></tr></thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300 font-mono">
-                  <tr><td class="px-3 py-2 font-sans font-medium">Install</td><td class="px-3 py-2">apt-get install</td><td class="px-3 py-2">yum/dnf install</td><td class="px-3 py-2">zypper in</td></tr>
-                  <tr><td class="px-3 py-2 font-sans font-medium">Remove</td><td class="px-3 py-2">apt-get remove</td><td class="px-3 py-2">yum/dnf remove</td><td class="px-3 py-2">zypper rm</td></tr>
-                  <tr><td class="px-3 py-2 font-sans font-medium">Search</td><td class="px-3 py-2">apt-cache search</td><td class="px-3 py-2">yum/dnf search</td><td class="px-3 py-2">zypper se -i/-u</td></tr>
-                  <tr><td class="px-3 py-2 font-sans font-medium">Find file owner</td><td class="px-3 py-2">apt-file search</td><td class="px-3 py-2">dnf provides / yum whatprovides</td><td class="px-3 py-2">zypper se --provides</td></tr>
-                  <tr><td class="px-3 py-2 font-sans font-medium">Update repos</td><td class="px-3 py-2">apt-get update</td><td class="px-3 py-2">dnf/yum check-update</td><td class="px-3 py-2">zypper refresh</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="text-xs text-slate-300"><strong>RPM Flags:</strong> <code class="code-inline">-i</code> install, <code class="code-inline">-U</code> upgrade, <code class="code-inline">-F</code> freshen, <code class="code-inline">-ivh</code> verbose+hash, <code class="code-inline">-e</code> erase, <code class="code-inline">-qa</code> list all, <code class="code-inline">-qi</code> info, <code class="code-inline">-ql</code> list files, <code class="code-inline">-qip/-qlp</code> query uninstalled .rpm file, <code class="code-inline">-qf</code> find owning package.</p>
-          </div>
-        `,
-        snippets: [
-          { label: 'Query which RPM owns a file', cmd: 'rpm -qf /usr/bin/unzip' },
-          { label: 'List files inside a DNF package', cmd: 'dnf repoquery -l unzip' }
-        ],
-        exercises: [
-          { q: 'Which RPM flag upgrades a package only if an older version is already installed?', a: 'rpm -F (freshen).' }
-        ]
+        titleEn: 'Use RPM, YUM, DNF and Zypper',
+        titleMm: 'RPM, YUM, DNF နှင့် Zypper အသုံးပြုခြင်း',
+        summaryEn: 'Manage Red Hat and SUSE packages with rpm (-ivh, -U, -F, -qf), dnf/yum, and zypper.',
+        summaryMm: 'Red Hat နှင့် SUSE စနစ်များတွင် rpm, dnf, yum, zypper အသုံးပြု၍ Package စီမံခြင်း။',
+        files: ['rpm', 'yum', 'dnf', 'zypper', '/etc/yum.repos.d/'],
+        snippets: [{ labelEn: 'Query owning RPM', labelMm: 'File ပိုင်ဆိုင်သော RPM ရှာရန်', cmd: 'rpm -qf /usr/bin/unzip' }],
+        exercises: []
       },
       {
         id: '102.6', topic: '102', exam: '101', weight: 1,
-        title: 'Linux as a virtualization guest',
-        knowledge: [
-          'Understand the general concept of virtual machines and containers.',
-          'Understand common elements of virtual machines in an IaaS cloud.',
-          'Aware of the implications of cloning a VM (D-Bus machine ID, SSH host keys).'
-        ],
-        files: ['Xen', 'KVM', 'QEMU', 'libvirt', 'Virtio', 'qcow2', 'dbus-uuidgen', '/etc/machine-id', 'cloud-init', 'cgroups'],
-        content: `
-          <div class="space-y-4">
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono"><tr><th class="px-3 py-2">Hypervisor / Format</th><th class="px-3 py-2">Type / Notes</th></tr></thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300">
-                  <tr><td class="px-3 py-2 font-medium">Xen</td><td class="px-3 py-2">Type-1 bare-metal hypervisor</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">KVM</td><td class="px-3 py-2">Type-1/2 Linux kernel hypervisor (+ libvirt, QEMU, Virtio)</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">VirtualBox</td><td class="px-3 py-2">Type-2 hosted hypervisor</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">COW (qcow2) vs RAW</td><td class="px-3 py-2">qcow2 supports thin provisioning &amp; snapshots; RAW is pre-allocated &amp; faster</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
-              <li>Virtualization modes: Full (VT-x/AMD-V), Paravirtualized, and Hybrid.</li>
-              <li>Cloning hygiene: Regenerate D-Bus machine ID (<code class="code-inline">dbus-uuidgen --ensure</code>, <code class="code-inline">/etc/machine-id</code>) and SSH host keys.</li>
-              <li>Cloud-init uses YAML starting with <code class="code-inline">#cloud-config</code>. SSH keys require <code class="code-inline">0600</code> (private) and <code class="code-inline">0644</code> (public).</li>
-              <li>Containers isolate processes on the host kernel using namespaces and <code class="code-inline">cgroups</code>.</li>
-            </ul>
-          </div>
-        `,
-        snippets: [
-          { label: 'View and ensure D-Bus machine ID', cmd: 'dbus-uuidgen --get && sudo dbus-uuidgen --ensure' }
-        ],
-        exercises: [
-          { q: 'What header line must appear at the top of a cloud-init YAML user-data file?', a: '#cloud-config' }
-        ]
+        titleEn: 'Linux as a virtualization guest',
+        titleMm: 'Virtualization Guest အဖြစ် Linux',
+        summaryEn: 'Understand KVM, Xen, qcow2 vs raw, cloud-init (#cloud-config), and regenerating /etc/machine-id when cloning VMs.',
+        summaryMm: 'KVM, Xen, qcow2/raw, cloud-init နှင့် VM Clone လုပ်ရာတွင် Machine ID ပြန်ထုတ်ခြင်း။',
+        files: ['KVM', 'Xen', 'qcow2', 'dbus-uuidgen', '/etc/machine-id', 'cloud-init'],
+        snippets: [{ labelEn: 'Check D-Bus machine ID', labelMm: 'D-Bus Machine ID စစ်ရန်', cmd: 'dbus-uuidgen --get' }],
+        exercises: []
       },
-      /* ---------------- TOPIC 103 & 104 ---------------- */
-      {
-        id: '103.1', topic: '103', exam: '101', weight: 4, title: 'Work on the command line',
-        knowledge: ['Interact with shells and commands using bash.', 'Use command history, quoting, escaping, and environment variables.'],
-        files: ['bash', 'echo', 'env', 'export', 'man', 'uname', 'history'],
-        content: `<p class="text-sm text-slate-300">Execute internal and external commands, navigate history (<code class="code-inline">Ctrl+R</code>), and inspect manuals via <code class="code-inline">man</code>. Use single quotes to prevent expansion and double quotes to allow variable expansion.</p>`,
-        snippets: [{ label: 'Print OS name', cmd: 'uname -o' }], exercises: []
-      },
-      {
-        id: '103.2', topic: '103', exam: '101', weight: 2, title: 'Process text streams using filters',
-        knowledge: ['Send text files and output streams through text utility filters (cat, cut, head, tail, sort, uniq, wc, tr, sed).'],
-        files: ['cat', 'cut', 'head', 'tail', 'sort', 'uniq', 'wc', 'tr', 'sed'],
-        content: `<p class="text-sm text-slate-300">Chain Unix filters with pipes (<code class="code-inline">|</code>) to transform text streams without altering source files.</p>`,
-        snippets: [{ label: 'Count unique sorted lines', cmd: 'sort file.txt | uniq -c | sort -nr' }], exercises: []
-      },
-      {
-        id: '103.3', topic: '103', exam: '101', weight: 4, title: 'Perform basic file management',
-        knowledge: ['Copy, move, remove files and directories, use globbing, and manage archives (tar, gzip, bzip2, xz).'],
-        files: ['cp', 'mv', 'rm', 'mkdir', 'tar', 'gzip', 'bzip2', 'xz', 'find'],
-        content: `<p class="text-sm text-slate-300">Use <code class="code-inline">tar -czvf</code> for gzip archives, <code class="code-inline">tar -cjvf</code> for bzip2, and <code class="code-inline">find</code> for recursive searches.</p>`,
-        snippets: [{ label: 'Create gzipped tar archive', cmd: 'tar -czvf backup.tar.gz /etc/nginx' }], exercises: []
-      },
-      {
-        id: '103.4', topic: '103', exam: '101', weight: 4, title: 'Use streams, pipes and redirects',
-        knowledge: ['Redirect stdin (0), stdout (1), stderr (2), and use tee and xargs.'],
-        files: ['>', '>>', '2>', '2>&1', '|', 'tee', 'xargs'],
-        content: `<p class="text-sm text-slate-300">Redirect both stdout and stderr using <code class="code-inline">&gt; out.log 2&gt;&amp;1</code> or <code class="code-inline">&amp;&gt;</code>.</p>`,
-        snippets: [{ label: 'Split output to file and screen', cmd: 'dmesg | tee boot.log | head -n 20' }], exercises: []
-      },
-      {
-        id: '103.5', topic: '103', exam: '101', weight: 4, title: 'Create, monitor and kill processes',
-        knowledge: ['Manage foreground/background jobs, send signals with kill/pkill, and use screen/tmux.'],
-        files: ['ps', 'top', 'free', 'kill', 'bg', 'fg', 'jobs', 'screen', 'tmux'],
-        content: `<p class="text-sm text-slate-300">Keep detached shell sessions running with <code class="code-inline">tmux</code> or <code class="code-inline">screen</code>. Send <code class="code-inline">SIGTERM (15)</code> before resorting to <code class="code-inline">SIGKILL (9)</code>.</p>`,
-        snippets: [{ label: 'List tmux sessions', cmd: 'tmux ls' }], exercises: []
-      },
-      {
-        id: '103.6', topic: '103', exam: '101', weight: 2, title: 'Modify process execution priorities',
-        knowledge: ['Run programs with nice (-20 to 19) and adjust running processes with renice.'],
-        files: ['nice', 'renice', 'ps -l'],
-        content: `<p class="text-sm text-slate-300">Lower nice values mean higher priority (-20 highest, 19 lowest). Only root can decrease a nice value.</p>`,
-        snippets: [{ label: 'Launch command at lower priority', cmd: 'nice -n 10 tar -czf archive.tar.gz /var/log' }], exercises: []
-      },
-      {
-        id: '103.7', topic: '103', exam: '101', weight: 3, title: 'Search text files using regular expressions',
-        knowledge: ['Use basic and extended regex with grep, egrep, fgrep, and sed.'],
-        files: ['grep', 'egrep', 'fgrep', 'sed'],
-        content: `<p class="text-sm text-slate-300">Use <code class="code-inline">grep -E</code> for extended regular expressions (quantifiers <code class="code-inline">+</code>, <code class="code-inline">?</code>, <code class="code-inline">|</code> without escaping).</p>`,
-        snippets: [{ label: 'Ignore comment and blank lines', cmd: 'grep -Ev "^(#|$)" /etc/ssh/sshd_config' }], exercises: []
-      },
-      {
-        id: '103.8', topic: '103', exam: '101', weight: 3, title: 'Basic file editing',
-        knowledge: ['Navigate, edit, save, and quit files using vi/vim.'],
-        files: ['vi', 'vim', ':wq', ':q!', 'dd', 'yy', 'p'],
-        content: `<p class="text-sm text-slate-300">Switch between Normal mode (<code class="code-inline">Esc</code>), Insert mode (<code class="code-inline">i</code>), and Command-line mode (<code class="code-inline">:</code>).</p>`,
-        snippets: [], exercises: []
-      },
-      {
-        id: '104.1', topic: '104', exam: '101', weight: 2, title: 'Create partitions and filesystems',
-        knowledge: ['Use fdisk, gdisk, parted, mkfs, and mkswap.'],
-        files: ['fdisk', 'gdisk', 'parted', 'mkfs.ext4', 'mkswap'],
-        content: `<p class="text-sm text-slate-300">Use <code class="code-inline">gdisk</code> for GPT disks and <code class="code-inline">fdisk</code> for MBR disks.</p>`,
-        snippets: [], exercises: []
-      },
-      {
-        id: '104.2', topic: '104', exam: '101', weight: 2, title: 'Maintain the integrity of filesystems',
-        knowledge: ['Monitor free space/inodes (df, du) and repair filesystems (fsck).'],
-        files: ['df -h', 'df -i', 'du -sh', 'fsck', 'xfs_repair'],
-        content: `<p class="text-sm text-slate-300">Always unmount a filesystem before running <code class="code-inline">fsck</code> to avoid corruption.</p>`,
-        snippets: [], exercises: []
-      },
-      {
-        id: '104.3', topic: '104', exam: '101', weight: 3, title: 'Control mounting and unmounting of filesystems',
-        knowledge: ['Mount filesystems manually and configure persistent mounts in /etc/fstab.'],
-        files: ['mount', 'umount', '/etc/fstab', 'blkid'],
-        content: `<p class="text-sm text-slate-300">Prefer UUIDs from <code class="code-inline">blkid</code> in <code class="code-inline">/etc/fstab</code> for persistent mounts.</p>`,
-        snippets: [], exercises: []
-      },
-      {
-        id: '104.5', topic: '104', exam: '101', weight: 3, title: 'Manage file permissions and ownership',
-        knowledge: ['Manage rwx, SUID, SGID, Sticky Bit, umask, chmod, chown, and chgrp.'],
-        files: ['chmod', 'chown', 'chgrp', 'umask'],
-        content: `<p class="text-sm text-slate-300">Special bits: SUID (4000), SGID (2000), Sticky Bit (1000). Files default to 666 minus umask; directories to 777 minus umask.</p>`,
-        snippets: [], exercises: []
-      },
-      {
-        id: '104.6', topic: '104', exam: '101', weight: 2, title: 'Create and change hard and symbolic links',
-        knowledge: ['Create hard links (ln) and symbolic links (ln -s) and understand inodes.'],
-        files: ['ln', 'ln -s', 'ls -li'],
-        content: `<p class="text-sm text-slate-300">Hard links share the same inode and cannot cross filesystems. Soft links point to a path and can span partitions.</p>`,
-        snippets: [], exercises: []
-      },
-      {
-        id: '104.7', topic: '104', exam: '101', weight: 2, title: 'Find system files and place files in the correct location',
-        knowledge: ['Understand the Filesystem Hierarchy Standard (FHS) and locate binaries/manuals (which, whereis, locate).'],
-        files: ['/etc', '/var', '/run', '/usr', 'which', 'whereis', 'locate'],
-        content: `<p class="text-sm text-slate-300"><code class="code-inline">/run</code> stores runtime PID files cleared on boot; <code class="code-inline">/var/tmp</code> persists across reboots.</p>`,
-        snippets: [], exercises: []
-      },
-      /* ---------------- TOPIC 105 (DEEP DIVE) ---------------- */
+      { id: '103.1', topic: '103', exam: '101', weight: 4, titleEn: 'Work on the command line', titleMm: 'Command Line တွင် အလုပ်လုပ်ခြင်း', summaryEn: 'Use bash history, quoting, environment variables, and man pages.', summaryMm: 'Bash history, quoting, environment variable နှင့် man page များ အသုံးပြုနည်း။', files: ['bash', 'echo', 'env', 'man', 'uname'], snippets: [], exercises: [] },
+      { id: '103.2', topic: '103', exam: '101', weight: 2, titleEn: 'Process text streams using filters', titleMm: 'Filter များဖြင့် Text Stream ပြုပြင်ခြင်း', summaryEn: 'Transform text with cat, cut, head, tail, sort, uniq, wc, tr, and sed.', summaryMm: 'cat, cut, head, tail, sort, uniq, wc, tr, sed တို့ဖြင့် စာသားများ စစ်ထုတ်ပြုပြင်ခြင်း။', files: ['cat', 'cut', 'sort', 'uniq', 'wc', 'sed'], snippets: [], exercises: [] },
+      { id: '103.3', topic: '103', exam: '101', weight: 4, titleEn: 'Perform basic file management', titleMm: 'အခြေခံ File စီမံခန့်ခွဲမှု', summaryEn: 'Manage files, globbing, find, and compressed archives (tar, gzip, bzip2, xz).', summaryMm: 'File/Directory ကူးပြောင်းခြင်း၊ find နှင့် tar/gzip/bzip2/xz ချုံ့ခြင်း။', files: ['cp', 'mv', 'rm', 'tar', 'gzip', 'find'], snippets: [], exercises: [] },
+      { id: '103.4', topic: '103', exam: '101', weight: 4, titleEn: 'Use streams, pipes and redirects', titleMm: 'Stream, Pipe နှင့် Redirect များ', summaryEn: 'Redirect stdin(0), stdout(1), stderr(2) and chain commands with |, tee, xargs.', summaryMm: 'stdin(0), stdout(1), stderr(2) Redirect ပြုလုပ်ခြင်းနှင့် |, tee, xargs အသုံးပြုခြင်း။', files: ['>', '>>', '2>', '2>&1', '|', 'tee', 'xargs'], snippets: [], exercises: [] },
+      { id: '103.5', topic: '103', exam: '101', weight: 4, titleEn: 'Create, monitor and kill processes', titleMm: 'Process များ စောင့်ကြည့်ခြင်းနှင့် ပိတ်ခြင်း', summaryEn: 'Monitor with ps/top/free, control jobs, send signals, and use tmux/screen.', summaryMm: 'ps/top/free ဖြင့် စောင့်ကြည့်ခြင်း၊ kill signal ပို့ခြင်းနှင့် tmux/screen သုံးခြင်း။', files: ['ps', 'top', 'free', 'kill', 'tmux', 'screen'], snippets: [], exercises: [] },
+      { id: '103.6', topic: '103', exam: '101', weight: 2, titleEn: 'Modify process execution priorities', titleMm: 'Process ဦးစားပေးအဆင့် ပြောင်းလဲခြင်း', summaryEn: 'Set priority from -20 (highest) to 19 (lowest) using nice and renice.', summaryMm: 'nice နှင့် renice ဖြင့် Process ဦးစားပေးအဆင့် (-20 မှ 19) သတ်မှတ်ခြင်း။', files: ['nice', 'renice'], snippets: [], exercises: [] },
+      { id: '103.7', topic: '103', exam: '101', weight: 3, titleEn: 'Search text files using regex', titleMm: 'Regular Expression ဖြင့် စာသားရှာဖွေခြင်း', summaryEn: 'Match patterns using grep, grep -E (egrep), fgrep, and sed.', summaryMm: 'grep, egrep, fgrep နှင့် sed တို့ဖြင့် ပုံစံတူစာသား ရှာဖွေခြင်း။', files: ['grep', 'egrep', 'fgrep', 'sed'], snippets: [], exercises: [] },
+      { id: '103.8', topic: '103', exam: '101', weight: 3, titleEn: 'Basic file editing (vi/vim)', titleMm: 'အခြေခံ File တည်းဖြတ်ခြင်း (vi/vim)', summaryEn: 'Navigate Normal/Insert/Command modes, save (:wq), quit (:q!), yank/paste.', summaryMm: 'vi/vim မုဒ်များ၊ သိမ်းဆည်းခြင်း (:wq)၊ ထွက်ခြင်း (:q!) နှင့် ကူးယူခြင်း။', files: ['vi', 'vim', ':wq', ':q!'], snippets: [], exercises: [] },
+      { id: '104.1', topic: '104', exam: '101', weight: 2, titleEn: 'Create partitions and filesystems', titleMm: 'Partition နှင့် Filesystem ဖန်တီးခြင်း', summaryEn: 'Use fdisk (MBR), gdisk (GPT), parted, mkfs.ext4, and mkswap.', summaryMm: 'fdisk, gdisk, parted, mkfs.ext4 နှင့် mkswap အသုံးပြုခြင်း။', files: ['fdisk', 'gdisk', 'parted', 'mkfs.ext4', 'mkswap'], snippets: [], exercises: [] },
+      { id: '104.2', topic: '104', exam: '101', weight: 2, titleEn: 'Maintain filesystem integrity', titleMm: 'Filesystem ကြံ့ခိုင်မှု ထိန်းသိမ်းခြင်း', summaryEn: 'Monitor disk space/inodes (df -h, df -i, du -sh) and repair with fsck.', summaryMm: 'df -h, df -i, du -sh ဖြင့် နေရာလွတ်စစ်ဆေးခြင်းနှင့် fsck ဖြင့် ပြင်ဆင်ခြင်း။', files: ['df', 'du', 'fsck', 'xfs_repair'], snippets: [], exercises: [] },
+      { id: '104.3', topic: '104', exam: '101', weight: 3, titleEn: 'Control mounting and unmounting', titleMm: 'Mount / Unmount ထိန်းချုပ်ခြင်း', summaryEn: 'Mount filesystems manually and persist via UUID in /etc/fstab.', summaryMm: 'mount/umount ပြုလုပ်ခြင်းနှင့် /etc/fstab တွင် UUID ဖြင့် အမြဲတမ်းချိတ်ဆက်ခြင်း။', files: ['mount', 'umount', '/etc/fstab', 'blkid'], snippets: [], exercises: [] },
+      { id: '104.5', topic: '104', exam: '101', weight: 3, titleEn: 'Manage file permissions and ownership', titleMm: 'File Permission နှင့် ပိုင်ဆိုင်မှု စီမံခြင်း', summaryEn: 'Apply rwx, SUID(4000), SGID(2000), Sticky(1000), umask, chmod, chown.', summaryMm: 'rwx, SUID/SGID/Sticky bit, umask, chmod, chown အသုံးပြုနည်း။', files: ['chmod', 'chown', 'chgrp', 'umask'], snippets: [], exercises: [] },
+      { id: '104.6', topic: '104', exam: '101', weight: 2, titleEn: 'Create hard and symbolic links', titleMm: 'Hard Link နှင့် Symbolic Link ဖန်တီးခြင်း', summaryEn: 'Hard links share an inode; symbolic links (ln -s) point to paths across filesystems.', summaryMm: 'Hard link သည် inode တူညီပြီး Symbolic link (ln -s) သည် path ကိုသာ ညွှန်ပြသည်။', files: ['ln', 'ln -s', 'ls -li'], snippets: [], exercises: [] },
+      { id: '104.7', topic: '104', exam: '101', weight: 2, titleEn: 'Find system files & FHS', titleMm: 'System File ရှာဖွေခြင်းနှင့် FHS', summaryEn: 'Understand /etc, /var, /run, /usr layout and locate tools with which, whereis, locate.', summaryMm: 'FHS ဖွဲ့စည်းပုံ (/etc, /var, /run, /usr) နှင့် which, whereis, locate အသုံးပြုနည်း။', files: ['/etc', '/var', '/run', 'which', 'whereis', 'locate'], snippets: [], exercises: [] },
       {
         id: '105.1', topic: '105', exam: '102', weight: 4,
-        title: 'Customize and use the shell environment',
-        knowledge: [
-          'Interactive vs Non-Interactive and Login vs Non-Login shells.',
-          'Shell startup files, sourcing, and /etc/skel.',
-          'Local vs Environment variables, aliases, functions, and special built-in variables.'
-        ],
-        files: ['/etc/profile', '/etc/profile.d/*', '~/.bash_profile', '~/.bash_login', '~/.profile', '~/.bash_logout', '/etc/bash.bashrc', '~/.bashrc', 'BASH_ENV', '/etc/skel'],
-        content: `
-          <div class="space-y-4">
-            <h3 class="text-lg font-bold text-white">Shell Types &amp; Startup Files</h3>
-            <div class="overflow-x-auto rounded-lg border border-[#1e293b]">
-              <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0b1120] text-slate-400 font-mono"><tr><th class="px-3 py-2">Shell Type</th><th class="px-3 py-2">Check / Trigger</th><th class="px-3 py-2">Files Read</th></tr></thead>
-                <tbody class="divide-y divide-[#1e293b] text-slate-300">
-                  <tr><td class="px-3 py-2 font-medium">Interactive Login</td><td class="px-3 py-2 font-mono">echo $0 → -bash</td><td class="px-3 py-2 font-mono">/etc/profile, /etc/profile.d/*, ~/.bash_profile (or ~/.bash_login or ~/.profile), ~/.bash_logout</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">Interactive Non-Login</td><td class="px-3 py-2 font-mono">echo $0 → bash</td><td class="px-3 py-2 font-mono">/etc/bash.bashrc, ~/.bashrc</td></tr>
-                  <tr><td class="px-3 py-2 font-medium">Non-Interactive Non-Login</td><td class="px-3 py-2">Shell script execution</td><td class="px-3 py-2 font-mono">File in $BASH_ENV</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h3 class="text-lg font-bold text-white pt-2">Variables, Aliases &amp; Special Parameters</h3>
-            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1">
-              <li><strong>Local vs Environment:</strong> <code class="code-inline">set</code> (all), <code class="code-inline">readonly</code>, <code class="code-inline">unset</code>, <code class="code-inline">export</code> / <code class="code-inline">declare -x</code>, <code class="code-inline">env -i</code> (clean env), <code class="code-inline">printenv</code>.</li>
-              <li><strong>Common Env Vars:</strong> <code class="code-inline">DISPLAY</code>, <code class="code-inline">HISTCONTROL</code>, <code class="code-inline">HISTSIZE</code>, <code class="code-inline">HISTFILESIZE</code>, <code class="code-inline">HISTFILE</code>, <code class="code-inline">HOME</code>, <code class="code-inline">HOSTNAME</code>, <code class="code-inline">HOSTTYPE</code>, <code class="code-inline">LANG</code>, <code class="code-inline">LD_LIBRARY_PATH</code>, <code class="code-inline">MAIL</code>, <code class="code-inline">MAILCHECK</code>, <code class="code-inline">PATH</code>, <code class="code-inline">PS1–PS4</code>, <code class="code-inline">SHELL</code>, <code class="code-inline">USER</code>.</li>
-              <li><strong>Special Built-ins:</strong> <code class="code-inline">$?</code> (exit status), <code class="code-inline">$$</code> (PID), <code class="code-inline">$!</code> (last bg PID), <code class="code-inline">$0–$9</code> (args), <code class="code-inline">$#</code> (arg count), <code class="code-inline">$@</code> / <code class="code-inline">$*</code> (all args), <code class="code-inline">$_</code> (last arg).</li>
-              <li><strong>Aliases:</strong> Use <code class="code-inline">alias</code> / <code class="code-inline">unalias</code>. Bypass an alias once with a leading backslash (<code class="code-inline">\\ls</code>).</li>
-            </ul>
-          </div>
-        `,
-        snippets: [
-          { label: 'Reload .bashrc into current shell', cmd: 'source ~/.bashrc' },
-          { label: 'Launch clean environment shell', cmd: 'env -i bash' }
-        ],
+        titleEn: 'Customize and use the shell environment',
+        titleMm: 'Shell Environment ပြင်ဆင်အသုံးပြုခြင်း',
+        summaryEn: 'Master login vs non-login startup files, /etc/skel, export, env -i, BASH_ENV, aliases, and special variables ($?, $$, $#, $@).',
+        summaryMm: 'Login/Non-login Startup File များ၊ /etc/skel၊ Environment Variable၊ Alias နှင့် Special Variable ($?, $$, $#) များ။',
+        files: ['/etc/profile', '~/.bash_profile', '~/.bashrc', 'BASH_ENV', '/etc/skel', 'export', 'alias'],
+        snippets: [{ labelEn: 'Reload ~/.bashrc', labelMm: '~/.bashrc ပြန်လည်ဖတ်ရန်', cmd: 'source ~/.bashrc' }],
         exercises: [
-          { q: 'What does echo $0 output in an interactive login Bash shell?', a: '-bash (the leading hyphen indicates a login shell).' },
-          { q: 'Which directory contains template files copied into every newly created user home directory?', a: '/etc/skel' }
+          { qEn: 'What does echo $0 return inside an interactive login Bash shell?', qMm: 'Interactive Login Bash Shell တွင် echo $0 ရိုက်ပါက မည်သို့ ပြမည်နည်း?', aEn: '-bash (leading hyphen means login shell).', aMm: '-bash ဟု ပြပါမည် (ရှေ့က - သည် Login shell ကို ပြသည်)။' }
         ]
       },
       {
         id: '105.2', topic: '105', exam: '102', weight: 4,
-        title: 'Customize or write simple scripts',
-        knowledge: [
-          'Use standard sh/bash syntax, shebang (#!/bin/bash), chmod +x, exec vs subshell.',
-          'Command substitution, arrays, arithmetic, conditionals (if/else/fi, test / [ ]), and formatted output.'
-        ],
-        files: ['#!/bin/bash', 'chmod +x', 'read', 'expr', 'test', '[ ]', 'echo -e', 'printf'],
-        content: `
-          <div class="space-y-4">
-            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1.5">
-              <li><strong>Input &amp; Substitution:</strong> <code class="code-inline">read -p "Name: "</code>, <code class="code-inline">read -s</code> (silent password). Command substitution: <code class="code-inline">$(cmd)</code> or backticks. String length: <code class="code-inline">\${#VAR}</code>.</li>
-              <li><strong>Arrays &amp; Math:</strong> <code class="code-inline">declare -a ARR</code>, access <code class="code-inline">\${ARR[0]}</code>, length <code class="code-inline">\${#ARR[@]}</code>. Arithmetic: <code class="code-inline">$((a + b))</code> or <code class="code-inline">expr</code>.</li>
-              <li><strong>Conditionals:</strong> <code class="code-inline">&amp;&amp;</code> (AND), <code class="code-inline">||</code> (OR), <code class="code-inline">if [ cond ]; then ... else ... fi</code>.</li>
-              <li><strong>File Test Operators:</strong> <code class="code-inline">-a/-e</code> exists, <code class="code-inline">-d</code> dir, <code class="code-inline">-f</code> regular file, <code class="code-inline">-h/-L</code> symlink, <code class="code-inline">-r/-w/-x</code> permissions, <code class="code-inline">-s</code> non-empty, <code class="code-inline">-S</code> socket, <code class="code-inline">-b/-c</code> block/char, <code class="code-inline">-u/-g/-k</code> SUID/SGID/sticky, <code class="code-inline">-O/-G</code> owner/group, <code class="code-inline">-nt/-ot/-ef</code> newer/older/hardlink.</li>
-              <li><strong>String &amp; Output:</strong> <code class="code-inline">-z</code> empty, <code class="code-inline">-n</code> non-empty, <code class="code-inline">=</code>, <code class="code-inline">!=</code>. Formatted output: <code class="code-inline">echo -e</code> and <code class="code-inline">printf "%s: %d\\n"</code>.</li>
-            </ul>
-          </div>
-        `,
-        snippets: [
-          { label: 'Example test conditional in bash', cmd: 'if [ -f /etc/passwd ] && [ -r /etc/passwd ]; then echo "Readable"; fi' }
-        ],
-        exercises: [
-          { q: 'What is the difference between exec ./script.sh and ./script.sh?', a: 'exec replaces the current shell process with the script; ./script.sh runs the script in a child subshell.' }
-        ]
+        titleEn: 'Customize or write simple scripts',
+        titleMm: 'ရိုးရှင်းသော Bash Script များ ရေးသားခြင်း',
+        summaryEn: 'Use #!/bin/bash, chmod +x, read, command substitution $(...), arrays, arithmetic $((...)), and test/[ ] conditionals.',
+        summaryMm: '#!/bin/bash, chmod +x, read, $(...), Array, Arithmetic နှင့် if/test/[ ] စစ်ဆေးချက်များ။',
+        files: ['#!/bin/bash', 'chmod +x', 'read', 'test', '[ ]', 'printf'],
+        snippets: [{ labelEn: 'Check if /etc/passwd is readable', labelMm: '/etc/passwd ဖတ်နိုင်မနိုင် စစ်ရန်', cmd: 'if [ -r /etc/passwd ]; then echo "Readable"; fi' }],
+        exercises: []
       },
-      /* ---------------- TOPICS 106–110 ---------------- */
-      { id: '106.1', topic: '106', exam: '102', weight: 2, title: 'Install and configure X11', knowledge: ['Understand X11 architecture, xorg.conf, DISPLAY variable, and xhost.'], files: ['X11', 'xorg.conf', 'DISPLAY', 'xhost', 'xdpyinfo'], content: `<p class="text-sm text-slate-300">X11 provides the graphical rendering server. Remote X apps target the <code class="code-inline">DISPLAY</code> environment variable.</p>`, snippets: [], exercises: [] },
-      { id: '106.2', topic: '106', exam: '102', weight: 1, title: 'Graphical desktops', knowledge: ['Awareness of GNOME, KDE, Xfce, and Wayland.'], files: ['GNOME', 'KDE', 'Xfce', 'Wayland'], content: `<p class="text-sm text-slate-300">Modern desktops combine a window manager, panel, and display server (X11 or Wayland).</p>`, snippets: [], exercises: [] },
-      { id: '106.3', topic: '106', exam: '102', weight: 1, title: 'Accessibility', knowledge: ['Keyboard accessibility (Sticky/Slow/Bounce Keys), Orca screen reader, Braille displays.'], files: ['Orca', 'Sticky Keys', 'High Contrast'], content: `<p class="text-sm text-slate-300">Linux desktop environments include assistive technologies for visual and motor accessibility.</p>`, snippets: [], exercises: [] },
-      { id: '107.1', topic: '107', exam: '102', weight: 5, title: 'Manage user and group accounts', knowledge: ['useradd, usermod, userdel, groupadd, passwd, /etc/passwd, /etc/shadow, /etc/group.'], files: ['useradd', 'usermod', 'passwd', '/etc/passwd', '/etc/shadow'], content: `<p class="text-sm text-slate-300"><code class="code-inline">/etc/passwd</code> has 7 colon-separated fields. Passwords are stored hashed in <code class="code-inline">/etc/shadow</code>.</p>`, snippets: [], exercises: [] },
-      { id: '107.2', topic: '107', exam: '102', weight: 4, title: 'Automate system administration tasks by scheduling jobs', knowledge: ['cron, crontab, /etc/cron.allow, at, and systemd timers.'], files: ['crontab', 'at', 'atq', '/etc/cron.allow', 'systemd-timer'], content: `<p class="text-sm text-slate-300">Use <code class="code-inline">crontab -e</code> for recurring jobs and <code class="code-inline">at</code> for one-time tasks.</p>`, snippets: [], exercises: [] },
-      { id: '107.3', topic: '107', exam: '102', weight: 3, title: 'Localisation and internationalisation', knowledge: ['TZ, /etc/localtime, LANG, LC_ALL, locale, iconv, UTF-8.'], files: ['/etc/localtime', '/usr/share/zoneinfo/', 'localectl', 'iconv'], content: `<p class="text-sm text-slate-300"><code class="code-inline">LC_ALL</code> overrides <code class="code-inline">LANG</code> and all individual <code class="code-inline">LC_*</code> variables. Convert text encodings with <code class="code-inline">iconv</code>.</p>`, snippets: [], exercises: [] },
-      { id: '108.1', topic: '108', exam: '102', weight: 3, title: 'Maintain system time', knowledge: ['date, hwclock, timedatectl, NTP, chrony.'], files: ['date', 'hwclock', 'timedatectl', 'chronyc'], content: `<p class="text-sm text-slate-300">Sync system clocks with NTP/chrony and persist hardware clock in UTC.</p>`, snippets: [], exercises: [] },
-      { id: '108.2', topic: '108', exam: '102', weight: 4, title: 'System logging', knowledge: ['rsyslogd, logger, logrotate, systemd-journald, journalctl.'], files: ['/etc/rsyslog.conf', 'logger', 'logrotate', 'journalctl'], content: `<p class="text-sm text-slate-300">rsyslog rules follow <code class="code-inline">facility.priority action</code>.</p>`, snippets: [], exercises: [] },
-      { id: '108.3', topic: '108', exam: '102', weight: 3, title: 'Mail Transfer Agent (MTA) basics', knowledge: ['mailq, /etc/aliases, newaliases, ~/.forward.'], files: ['mailq', '/etc/aliases', 'newaliases', '~/.forward'], content: `<p class="text-sm text-slate-300">Run <code class="code-inline">newaliases</code> after editing <code class="code-inline">/etc/aliases</code>.</p>`, snippets: [], exercises: [] },
-      { id: '108.4', topic: '108', exam: '102', weight: 2, title: 'Manage printers and printing', knowledge: ['CUPS, lpr, lpq, lprm, lpstat.'], files: ['lpr', 'lpq', 'lprm', 'CUPS'], content: `<p class="text-sm text-slate-300">Submit jobs via <code class="code-inline">lpr -P PRINTER file</code> and inspect queues with <code class="code-inline">lpq</code>.</p>`, snippets: [], exercises: [] },
-      { id: '109.1', topic: '109', exam: '102', weight: 4, title: 'Fundamentals of internet protocols', knowledge: ['IPv4/IPv6, CIDR subnetting, TCP/UDP ports, ICMP.'], files: ['TCP', 'UDP', 'ICMP', 'CIDR'], content: `<p class="text-sm text-slate-300">Know well-known ports (SSH 22, HTTP 80, HTTPS 443, DNS 53, SMTP 25).</p>`, snippets: [], exercises: [] },
-      { id: '109.2', topic: '109', exam: '102', weight: 4, title: 'Persistent network configuration', knowledge: ['ip, NetworkManager (nmcli), /etc/hostname, /etc/hosts.'], files: ['ip', 'nmcli', '/etc/hostname', '/etc/hosts'], content: `<p class="text-sm text-slate-300">Manage interfaces with <code class="code-inline">ip addr</code> and <code class="code-inline">ip route</code>.</p>`, snippets: [], exercises: [] },
-      { id: '109.3', topic: '109', exam: '102', weight: 4, title: 'Basic network troubleshooting', knowledge: ['ping, traceroute, tracepath, ss, netstat, ip.'], files: ['ping', 'traceroute', 'ss', 'netstat'], content: `<p class="text-sm text-slate-300">Use <code class="code-inline">ss -tulnp</code> to inspect listening TCP/UDP sockets.</p>`, snippets: [], exercises: [] },
-      { id: '109.4', topic: '109', exam: '102', weight: 2, title: 'Configure client side DNS', knowledge: ['/etc/resolv.conf, /etc/nsswitch.conf, dig, host, getent.'], files: ['/etc/resolv.conf', '/etc/nsswitch.conf', 'dig', 'host'], content: `<p class="text-sm text-slate-300">Query DNS records using <code class="code-inline">dig</code> and <code class="code-inline">host</code>.</p>`, snippets: [], exercises: [] },
-      { id: '110.1', topic: '110', exam: '102', weight: 3, title: 'Perform security administration tasks', knowledge: ['find SUID/SGID, sudo, /etc/sudoers, ulimit, last, w.'], files: ['sudo', 'visudo', 'ulimit', 'last'], content: `<p class="text-sm text-slate-300">Always edit <code class="code-inline">/etc/sudoers</code> with <code class="code-inline">visudo</code> to validate syntax.</p>`, snippets: [], exercises: [] },
-      { id: '110.2', topic: '110', exam: '102', weight: 3, title: 'Setup host security', knowledge: ['/etc/shadow, /etc/nologin, TCP Wrappers, systemd sockets.'], files: ['/etc/nologin', '/etc/hosts.allow', '/etc/hosts.deny'], content: `<p class="text-sm text-slate-300">Disable unused network services and audit open ports regularly.</p>`, snippets: [], exercises: [] },
-      { id: '110.3', topic: '110', exam: '102', weight: 4, title: 'Securing data with encryption', knowledge: ['OpenSSH (ssh, scp, ssh-keygen, ssh-agent), GnuPG (gpg).'], files: ['ssh-keygen', 'authorized_keys', 'gpg'], content: `<p class="text-sm text-slate-300">Use <code class="code-inline">gpg --encrypt</code>, <code class="code-inline">--decrypt</code>, <code class="code-inline">--clearsign</code>, and <code class="code-inline">--export</code>.</p>`, snippets: [], exercises: [] }
+      { id: '106.1', topic: '106', exam: '102', weight: 2, titleEn: 'Install and configure X11', titleMm: 'X11 ထည့်သွင်းပြင်ဆင်ခြင်း', summaryEn: 'Configure X11 display server, DISPLAY variable, xorg.conf, and xhost.', summaryMm: 'X11 display server၊ DISPLAY variable၊ xorg.conf နှင့် xhost အသုံးပြုခြင်း။', files: ['X11', 'DISPLAY', 'xhost', 'xorg.conf'], snippets: [], exercises: [] },
+      { id: '106.2', topic: '106', exam: '102', weight: 1, titleEn: 'Graphical desktops', titleMm: 'Graphical Desktop များ', summaryEn: 'Awareness of GNOME, KDE Plasma, Xfce, and Wayland.', summaryMm: 'GNOME, KDE Plasma, Xfce နှင့် Wayland တို့၏ အခြေခံသဘောတရား။', files: ['GNOME', 'KDE', 'Xfce', 'Wayland'], snippets: [], exercises: [] },
+      { id: '106.3', topic: '106', exam: '102', weight: 1, titleEn: 'Accessibility', titleMm: 'Accessibility (အသုံးပြုနိုင်စွမ်း)', summaryEn: 'Sticky/Slow Keys, Orca screen reader, and Braille displays.', summaryMm: 'Sticky/Slow Keys၊ Orca screen reader နှင့် Braille display များ။', files: ['Orca', 'Sticky Keys'], snippets: [], exercises: [] },
+      { id: '107.1', topic: '107', exam: '102', weight: 5, titleEn: 'Manage user and group accounts', titleMm: 'User နှင့် Group အကောင့် စီမံခန့်ခွဲခြင်း', summaryEn: 'Use useradd, usermod, userdel, groupadd, passwd and manage /etc/passwd & /etc/shadow.', summaryMm: 'useradd, usermod, groupadd, passwd နှင့် /etc/passwd, /etc/shadow ဖိုင်များ။', files: ['useradd', 'usermod', 'passwd', '/etc/passwd', '/etc/shadow'], snippets: [], exercises: [] },
+      { id: '107.2', topic: '107', exam: '102', weight: 4, titleEn: 'Automate tasks (cron, at, timers)', titleMm: 'အလုပ်များ အလိုအလျောက် စီစဉ်ခြင်း (cron, at)', summaryEn: 'Schedule recurring jobs with crontab and one-time jobs with at/systemd timers.', summaryMm: 'crontab ဖြင့် အကြိမ်ကြိမ်နှင့် at ဖြင့် တစ်ကြိမ်သာ run မည့် အလုပ်များ သတ်မှတ်ခြင်း။', files: ['crontab', 'at', 'atq', '/etc/cron.allow'], snippets: [], exercises: [] },
+      { id: '107.3', topic: '107', exam: '102', weight: 3, titleEn: 'Localisation & internationalisation', titleMm: 'ဘာသာစကားနှင့် ဒေသဆိုင်ရာ ဆက်တင်များ', summaryEn: 'Configure TZ, /etc/localtime, LANG, LC_ALL, and convert encodings with iconv.', summaryMm: 'TZ, LANG, LC_ALL သတ်မှတ်ခြင်းနှင့် iconv ဖြင့် Encoding ပြောင်းလဲခြင်း။', files: ['localectl', 'LANG', 'LC_ALL', 'iconv'], snippets: [], exercises: [] },
+      { id: '108.1', topic: '108', exam: '102', weight: 3, titleEn: 'Maintain system time', titleMm: 'System အချိန် ထိန်းသိမ်းခြင်း', summaryEn: 'Use date, hwclock, timedatectl, NTP, and chrony.', summaryMm: 'date, hwclock, timedatectl, NTP နှင့် chrony ဖြင့် အချိန်ချိန်ညှိခြင်း။', files: ['date', 'hwclock', 'timedatectl', 'chronyc'], snippets: [], exercises: [] },
+      { id: '108.2', topic: '108', exam: '102', weight: 4, titleEn: 'System logging', titleMm: 'System Log စီမံခန့်ခွဲခြင်း', summaryEn: 'Manage rsyslogd, logger, logrotate, and systemd-journald (journalctl).', summaryMm: 'rsyslogd, logger, logrotate နှင့် journalctl အသုံးပြုခြင်း။', files: ['/etc/rsyslog.conf', 'logger', 'logrotate', 'journalctl'], snippets: [], exercises: [] },
+      { id: '108.3', topic: '108', exam: '102', weight: 3, titleEn: 'Mail Transfer Agent (MTA) basics', titleMm: 'Mail Transfer Agent (MTA) အခြေခံ', summaryEn: 'Use mailq, /etc/aliases, newaliases, and ~/.forward.', summaryMm: 'mailq, /etc/aliases, newaliases နှင့် ~/.forward အသုံးပြုနည်း။', files: ['mailq', '/etc/aliases', 'newaliases'], snippets: [], exercises: [] },
+      { id: '108.4', topic: '108', exam: '102', weight: 2, titleEn: 'Manage printers and printing', titleMm: 'Printer နှင့် Printing စီမံခန့်ခွဲခြင်း', summaryEn: 'Control CUPS print jobs with lpr, lpq, lprm, and lpstat.', summaryMm: 'CUPS စနစ်တွင် lpr, lpq, lprm, lpstat တို့ဖြင့် Print Queue စီမံခြင်း။', files: ['CUPS', 'lpr', 'lpq', 'lprm'], snippets: [], exercises: [] },
+      { id: '109.1', topic: '109', exam: '102', weight: 4, titleEn: 'Fundamentals of internet protocols', titleMm: 'Internet Protocol အခြေခံများ', summaryEn: 'IPv4/IPv6 addressing, CIDR subnetting, TCP/UDP ports, and ICMP.', summaryMm: 'IPv4/IPv6, CIDR subnetting, TCP/UDP port များနှင့် ICMP။', files: ['IPv4', 'IPv6', 'TCP', 'UDP', 'ICMP'], snippets: [], exercises: [] },
+      { id: '109.2', topic: '109', exam: '102', weight: 4, titleEn: 'Persistent network configuration', titleMm: 'အမြဲတမ်း Network ဆက်တင်သတ်မှတ်ခြင်း', summaryEn: 'Configure interfaces with ip, nmcli, /etc/hostname, and /etc/hosts.', summaryMm: 'ip, nmcli, /etc/hostname နှင့် /etc/hosts တို့ဖြင့် Network ချိတ်ဆက်ခြင်း။', files: ['ip', 'nmcli', '/etc/hostname', '/etc/hosts'], snippets: [], exercises: [] },
+      { id: '109.3', topic: '109', exam: '102', weight: 4, titleEn: 'Basic network troubleshooting', titleMm: 'အခြေခံ Network ပြဿနာ ဖြေရှင်းခြင်း', summaryEn: 'Diagnose connectivity using ping, traceroute, tracepath, ss, and netstat.', summaryMm: 'ping, traceroute, ss, netstat တို့ဖြင့် ကွန်ရက်ချိတ်ဆက်မှု စစ်ဆေးခြင်း။', files: ['ping', 'traceroute', 'ss', 'netstat'], snippets: [], exercises: [] },
+      { id: '109.4', topic: '109', exam: '102', weight: 2, titleEn: 'Configure client side DNS', titleMm: 'Client Side DNS ပြင်ဆင်ခြင်း', summaryEn: 'Manage /etc/resolv.conf, /etc/nsswitch.conf, and query with dig & host.', summaryMm: '/etc/resolv.conf, /etc/nsswitch.conf, dig နှင့် host အသုံးပြုခြင်း။', files: ['/etc/resolv.conf', '/etc/nsswitch.conf', 'dig', 'host'], snippets: [], exercises: [] },
+      { id: '110.1', topic: '110', exam: '102', weight: 3, titleEn: 'Security administration tasks', titleMm: 'လုံခြုံရေး စီမံခန့်ခွဲမှု လုပ်ငန်းများ', summaryEn: 'Audit SUID/SGID files, configure sudo via visudo, ulimit, last, w.', summaryMm: 'SUID/SGID စစ်ဆေးခြင်း၊ visudo ဖြင့် sudo သတ်မှတ်ခြင်းနှင့် ulimit။', files: ['sudo', 'visudo', 'ulimit', 'last'], snippets: [], exercises: [] },
+      { id: '110.2', topic: '110', exam: '102', weight: 3, titleEn: 'Setup host security', titleMm: 'Host လုံခြုံရေး တည်ဆောက်ခြင်း', summaryEn: 'Manage /etc/shadow, /etc/nologin, TCP Wrappers, and disable unused services.', summaryMm: '/etc/shadow, /etc/nologin, TCP Wrappers နှင့် မလိုအပ်သော Service များ ပိတ်ခြင်း။', files: ['/etc/nologin', '/etc/hosts.allow', '/etc/hosts.deny'], snippets: [], exercises: [] },
+      { id: '110.3', topic: '110', exam: '102', weight: 4, titleEn: 'Securing data with encryption', titleMm: 'Encryption ဖြင့် Data လုံခြုံအောင် ထားခြင်း', summaryEn: 'Use OpenSSH keys (ssh-keygen, ssh-agent) and GnuPG (gpg) signing/encryption.', summaryMm: 'OpenSSH Key များနှင့် GnuPG (gpg) Encryption/Signing အသုံးပြုခြင်း။', files: ['ssh-keygen', 'authorized_keys', 'gpg'], snippets: [], exercises: [] }
     ];
 
     const CHEATSHEET = [
-      { cmd: 'lspci', flags: '-s, -v, -k', topic: '101.1', exam: '101', desc: 'List PCI/PCIe devices and loaded kernel drivers' },
-      { cmd: 'lsusb', flags: '-v, -d, -t, -s', topic: '101.1', exam: '101', desc: 'List USB buses, devices, and tree hierarchy' },
-      { cmd: 'lsmod / modprobe', flags: '-r, modinfo -p', topic: '101.1', exam: '101', desc: 'List, load, remove, and inspect kernel modules' },
-      { cmd: 'dmesg', flags: '--clear, -H', topic: '101.2', exam: '101', desc: 'Display or clear kernel boot ring buffer' },
-      { cmd: 'journalctl', flags: '-b 0, -b -1, --list-boots, -D', topic: '101.2', exam: '101', desc: 'Query systemd boot and service logs' },
-      { cmd: 'systemctl', flags: 'start/stop/enable/isolate/set-default', topic: '101.3', exam: '101', desc: 'Control systemd units and boot targets' },
-      { cmd: 'shutdown', flags: '-c, -h, -r, time', topic: '101.3', exam: '101', desc: 'Halt, power off, or reboot system safely' },
-      { cmd: 'grub-mkconfig', flags: '-o /boot/grub/grub.cfg', topic: '102.2', exam: '101', desc: 'Generate GRUB 2 config from /etc/default/grub' },
-      { cmd: 'ldd / ldconfig', flags: '-u, -v, -p', topic: '102.3', exam: '101', desc: 'Inspect shared libraries and rebuild /etc/ld.so.cache' },
-      { cmd: 'dpkg', flags: '-i, -r, -P, -I, -L, --get-selections', topic: '102.4', exam: '101', desc: 'Low-level Debian package management' },
-      { cmd: 'apt-get / apt-file', flags: 'update, install -f, search, list', topic: '102.4', exam: '101', desc: 'Manage Debian packages and search package files' },
-      { cmd: 'rpm', flags: '-i, -U, -F, -ivh, -e, -qa, -qi, -ql, -qf', topic: '102.5', exam: '101', desc: 'Low-level RPM package management' },
-      { cmd: 'dnf / yum', flags: 'search, install, upgrade, provides, repolist', topic: '102.5', exam: '101', desc: 'RHEL/Fedora package manager' },
-      { cmd: 'zypper', flags: 'refresh, se, in, rm, info, repos', topic: '102.5', exam: '101', desc: 'openSUSE/SLES package manager' },
-      { cmd: 'dbus-uuidgen', flags: '--ensure, --get', topic: '102.6', exam: '101', desc: 'Generate or display D-Bus machine ID' },
-      { cmd: 'env / export', flags: '-i, declare -x, printenv', topic: '105.1', exam: '102', desc: 'Inspect or run commands in a clean environment' },
-      { cmd: 'BASH_ENV', flags: '~/.bashrc, ~/.profile, /etc/skel', topic: '105.1', exam: '102', desc: 'Startup file read by non-interactive Bash scripts' },
-      { cmd: 'test / [ ]', flags: '-f, -d, -r, -z, -n, -nt, -ot, -ef', topic: '105.2', exam: '102', desc: 'Evaluate file, string, and numeric conditions' },
-      { cmd: 'iconv', flags: '-f, -t, -o, //TRANSLIT', topic: '107.3', exam: '102', desc: 'Convert text files between character encodings' },
-      { cmd: 'ss', flags: '-tulnp', topic: '109.3', exam: '102', desc: 'Inspect listening TCP/UDP sockets' },
-      { cmd: 'gpg', flags: '--encrypt, --decrypt, --clearsign, --export', topic: '110.3', exam: '102', desc: 'Encrypt, sign, and manage OpenPGP keys' }
+      { cmd: 'uname -a', flags: '-a, -r, -o', topic: '103.1', exam: '101', en: 'Print kernel version, host, and architecture', mm: 'Kernel ဗားရှင်း၊ Hostname နှင့် Architecture ပြရန်' },
+      { cmd: 'lspci', flags: '-s, -v, -k', topic: '101.1', exam: '101', en: 'List PCI devices and active kernel drivers', mm: 'PCI device များနှင့် သုံးနေသော Driver ပြရန်' },
+      { cmd: 'lsusb', flags: '-t, -v, -d', topic: '101.1', exam: '101', en: 'List USB buses and device hierarchy tree', mm: 'USB device များနှင့် Tree ပုံစံ ပြရန်' },
+      { cmd: 'systemctl', flags: 'status, enable, isolate, set-default', topic: '101.3', exam: '101', en: 'Control systemd services and boot targets', mm: 'systemd Service နှင့် Boot Target များ ထိန်းချုပ်ရန်' },
+      { cmd: 'df -h', flags: '-h, -i, -T', topic: '104.2', exam: '101', en: 'Show mounted filesystem disk usage / inodes', mm: 'Filesystem နေရာလွတ်နှင့် Inode အသုံးပြုမှု ကြည့်ရန်' },
+      { cmd: 'free -h', flags: '-h, -m, -g', topic: '103.5', exam: '101', en: 'Display RAM and swap memory usage', mm: 'RAM နှင့် Swap အသုံးပြုမှု ကြည့်ရန်' },
+      { cmd: 'ps aux', flags: 'aux, -ef, -l', topic: '103.5', exam: '101', en: 'List running processes for all users', mm: 'Run နေသော Process အားလုံးကို ကြည့်ရန်' },
+      { cmd: 'dpkg / apt-get', flags: '-i, -r, -P, -S, update, install -f', topic: '102.4', exam: '101', en: 'Manage Debian (.deb) packages and repos', mm: 'Debian (.deb) ပက်ကေ့ချ်များ စီမံခန့်ခွဲရန်' },
+      { cmd: 'rpm / dnf', flags: '-ivh, -F, -qf, provides, search', topic: '102.5', exam: '101', en: 'Manage Red Hat / Fedora RPM packages', mm: 'Red Hat / Fedora RPM ပက်ကေ့ချ်များ စီမံခန့်ခွဲရန်' },
+      { cmd: 'BASH_ENV', flags: '~/.bashrc, ~/.profile, /etc/skel', topic: '105.1', exam: '102', en: 'Startup file read by non-interactive Bash scripts', mm: 'Non-interactive Bash Script ဖတ်သည့် Startup ဖိုင်' },
+      { cmd: 'ip addr', flags: 'addr, route, link', topic: '109.2', exam: '102', en: 'Show/configure network interfaces & IP addresses', mm: 'Network Interface နှင့် IP လိပ်စာ စစ်ဆေး/သတ်မှတ်ရန်' },
+      { cmd: 'ss -tulnp', flags: '-t, -u, -l, -n, -p', topic: '109.3', exam: '102', en: 'Inspect listening TCP/UDP sockets & PIDs', mm: 'ပွင့်နေသော TCP/UDP Port နှင့် Process ကြည့်ရန်' },
+      { cmd: 'gpg', flags: '--encrypt, --decrypt, --clearsign', topic: '110.3', exam: '102', en: 'Encrypt, decrypt, and sign files with GnuPG', mm: 'GnuPG ဖြင့် Data encrypt/decrypt/sign လုပ်ရန်' }
     ];
 
     const QUIZ_BANK = [
-      { exam: '101', topic: '101.1', q: 'Which lspci flag displays the kernel driver currently handling each PCI device?', opts: ['-s', '-k', '-t', '-d'], ans: 1, exp: 'lspci -k shows the kernel drivers handling each device and available kernel modules.' },
-      { exam: '101', topic: '101.2', q: 'Which filesystem format is required for the UEFI EFI System Partition (ESP)?', opts: ['ext4', 'XFS', 'FAT12/16/32', 'swap'], ans: 2, exp: 'UEFI firmware natively reads FAT (FAT12, FAT16, or FAT32) for the ESP mounted at /boot/efi.' },
-      { exam: '101', topic: '101.3', q: 'Which systemd target corresponds to SysVinit runlevel 1 (single-user mode)?', opts: ['multi-user.target', 'rescue.target', 'graphical.target', 'poweroff.target'], ans: 1, exp: 'Runlevel 1 maps to rescue.target in systemd.' },
-      { exam: '101', topic: '102.2', q: 'In GRUB 2, how is the first partition on the first disk denoted?', opts: ['(hd0,0)', '(hd0,1)', '(hd1,0)', '(sda1)'], ans: 1, exp: 'GRUB 2 counts drives from 0 and partitions from 1, so (hd0,1) is the first partition on the first drive.' },
-      { exam: '101', topic: '102.3', q: 'Which command rebuilds /etc/ld.so.cache after editing /etc/ld.so.conf?', opts: ['ldd', 'ldconfig', 'objdump', 'modprobe'], ans: 1, exp: 'ldconfig creates the necessary links and updates /etc/ld.so.cache.' },
-      { exam: '101', topic: '102.4', q: 'Which command finds which installed Debian package owns /usr/bin/unrar-nonfree?', opts: ['dpkg -L', 'dpkg-query -S', 'apt-cache show', 'dpkg -I'], ans: 1, exp: 'dpkg-query -S (or dpkg -S) searches installed packages for a specific file path.' },
-      { exam: '101', topic: '102.5', q: 'Which rpm option upgrades a package ONLY if an older version is already installed?', opts: ['rpm -U', 'rpm -i', 'rpm -F', 'rpm -e'], ans: 2, exp: 'rpm -F (freshen) only upgrades packages that are already present on the system.' },
-      { exam: '102', topic: '105.1', q: 'What does echo $0 return inside an interactive login Bash shell?', opts: ['bash', '-bash', '/bin/sh', 'login'], ans: 1, exp: 'A leading dash (-bash) indicates a login shell.' },
-      { exam: '102', topic: '105.1', q: 'Which environment variable tells a non-interactive, non-login Bash script which startup file to read?', opts: ['PATH', 'PS1', 'BASH_ENV', 'HISTFILE'], ans: 2, exp: 'BASH_ENV specifies the startup file sourced by non-interactive shells.' },
-      { exam: '102', topic: '105.2', q: 'Which special Bash variable stores the exit status of the most recently executed foreground command?', opts: ['$$', '$?', '$!', '$#'], ans: 1, exp: '$? holds the exit status (0 for success, non-zero for error).' },
-      { exam: '102', topic: '105.2', q: 'Which test operator checks if file1 is newer than file2?', opts: ['-ot', '-nt', '-ef', '-s'], ans: 1, exp: '-nt means "newer than" based on modification timestamp.' },
-      { exam: '102', topic: '107.3', q: 'Which locale variable overrides LANG and every other LC_* category?', opts: ['LC_CTYPE', 'LC_COLLATE', 'LC_ALL', 'TZ'], ans: 2, exp: 'LC_ALL has the highest precedence and overrides all other locale variables.' }
+      {
+        exam: '101', topic: '101.1',
+        qEn: 'Which lspci flag shows the kernel driver currently handling a PCI device?',
+        qMm: 'PCI Device တစ်ခုကို လက်ရှိကိုင်တွယ်နေသော Kernel Driver ပြသည့် lspci flag မှာ အဘယ်နည်း?',
+        opts: ['-s', '-k', '-t', '-d'], ans: 1,
+        expEn: 'lspci -k displays the kernel drivers handling each device and available modules.',
+        expMm: 'lspci -k သည် Device အား လက်ရှိသုံးနေသော Kernel Driver ကို ပြသပေးပါသည်။'
+      },
+      {
+        exam: '101', topic: '101.2',
+        qEn: 'Which filesystem format is required for the UEFI EFI System Partition (ESP)?',
+        qMm: 'UEFI EFI System Partition (ESP) အတွက် မည်သည့် Filesystem format လိုအပ်သနည်း?',
+        opts: ['ext4', 'XFS', 'FAT12/16/32', 'swap'], ans: 2,
+        expEn: 'UEFI firmware natively reads FAT12/16/32 formatted partitions for /boot/efi.',
+        expMm: 'UEFI firmware သည် /boot/efi အတွက် FAT12/16/32 format ကိုသာ ဖတ်နိုင်ပါသည်။'
+      },
+      {
+        exam: '101', topic: '101.3',
+        qEn: 'Which systemd target corresponds to SysVinit runlevel 1 (single-user mode)?',
+        qMm: 'SysVinit runlevel 1 (single-user mode) နှင့် ညီမျှသော systemd target မှာ အဘယ်နည်း?',
+        opts: ['multi-user.target', 'rescue.target', 'graphical.target', 'poweroff.target'], ans: 1,
+        expEn: 'Runlevel 1 maps directly to rescue.target in systemd.',
+        expMm: 'systemd တွင် Runlevel 1 သည် rescue.target နှင့် ညီမျှပါသည်။'
+      },
+      {
+        exam: '101', topic: '102.5',
+        qEn: 'Which rpm flag upgrades a package ONLY if an older version is already installed?',
+        qMm: 'ပက်ကေ့ချ်အဟောင်း ရှိနှင့်ပြီးသားမှသာ Upgrade လုပ်ပေးသော rpm flag မှာ အဘယ်နည်း?',
+        opts: ['rpm -U', 'rpm -i', 'rpm -F', 'rpm -e'], ans: 2,
+        expEn: 'rpm -F (freshen) only upgrades packages that are already installed.',
+        expMm: 'rpm -F (freshen) သည် ရှိနှင့်ပြီးသား ပက်ကေ့ချ်ကိုသာ upgrade လုပ်ပေးပါသည်။'
+      },
+      {
+        exam: '102', topic: '105.1',
+        qEn: 'Which environment variable tells a non-interactive Bash script which startup file to read?',
+        qMm: 'Non-interactive Bash Script ဖတ်ရမည့် Startup ဖိုင်ကို မည်သည့် Environment Variable က သတ်မှတ်သနည်း?',
+        opts: ['PATH', 'PS1', 'BASH_ENV', 'HISTFILE'], ans: 2,
+        expEn: 'BASH_ENV specifies the startup file sourced by non-interactive shells.',
+        expMm: 'BASH_ENV သည် non-interactive shell များ ဖတ်ရမည့် startup ဖိုင်လမ်းကြောင်းကို ညွှန်ပြပါသည်။'
+      },
+      {
+        exam: '102', topic: '105.2',
+        qEn: 'Which special Bash variable holds the exit status of the last foreground command?',
+        qMm: 'နောက်ဆုံး run ခဲ့သော Command ၏ Exit Status ကို မည်သည့် Bash Variable တွင် သိမ်းသနည်း?',
+        opts: ['$$', '$?', '$!', '$#'], ans: 1,
+        expEn: '$? stores the exit status (0 for success, non-zero for error).',
+        expMm: '$? တွင် exit status (0 = အောင်မြင်သည်၊ 0 မဟုတ် = အမှား) သိမ်းဆည်းပါသည်။'
+      }
     ];
 
     /* =====================================================================
-       State & Persistence
+       Persistence & UI Utilities
     ===================================================================== */
-    const STORAGE_KEY = 'lpic1_v5_hub_state';
-    let state = {
-      completed: [],
-      activeView: 'dashboard',
-      activeLessonId: '101.1',
-      dashFilter: 'all'
-    };
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (parsed.lang) state.lang = parsed.lang;
           if (Array.isArray(parsed.completed)) state.completed = parsed.completed;
         }
       } catch (e) {}
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ completed: state.completed })); } catch (e) {}
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      if (!t) return;
-      t.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>${msg}</span>`;
-      t.classList.remove('hidden');
-      refreshIcons();
-      setTimeout(() => t.classList.add('hidden'), 2200);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ lang: state.lang, completed: state.completed }));
+      } catch (e) {}
     }
 
     function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>${msg}</span>`;
+      el.classList.remove('hidden');
+      refreshIcons();
+      setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
       }
+      showToast(tPlain('Copied!', 'ကူးယူပြီးပါပြီ!'));
     }
 
     function toggleSidebar(force) {
@@ -1029,6 +699,44 @@
       bd.classList.toggle('hidden', !open);
     }
 
+    function toggleNavGroup(exam) {
+      state.openGroups[exam] = !state.openGroups[exam];
+      renderSidebarTopics();
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      applyLanguageUI();
+      if (state.activeView === 'dashboard') renderDashboard();
+      else if (state.activeView === 'lesson') renderLesson(state.activeLessonId);
+      else if (state.activeView === 'cheatsheet') renderCheatsheet();
+      else if (state.activeView === 'quiz') renderQuiz();
+      else if (state.activeView === 'terminal') renderTerminalHeader();
+    }
+
+    function applyLanguageUI() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = active
+          ? 'lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-[#0b1120] shadow mm-text transition-all'
+          : 'lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white mm-text transition-all';
+      });
+      document.getElementById('nav-label-dashboard').textContent = tPlain('Dashboard', 'ပင်မစာမျက်နှာ');
+      document.getElementById('nav-label-terminal').textContent = tPlain('Terminal', 'Terminal လက်တွေ့');
+      document.getElementById('nav-label-cheatsheet').textContent = tPlain('Cheat Sheet', 'Command အကျဉ်း');
+      document.getElementById('nav-label-quiz').textContent = tPlain('Quiz Engine', 'စမ်းသပ်မေးခွန်း');
+      document.getElementById('sb-progress-label').textContent = tPlain('Progress', 'တိုးတက်မှု');
+      document.getElementById('reset-label').textContent = tPlain('Reset Progress', 'ပြန်လည်စတင်ရန်');
+      document.getElementById('back-to-dash-label').textContent = tPlain('Back to Dashboard', 'ပင်မစာမျက်နှာသို့');
+      document.getElementById('track-101-title').innerHTML = t('Topics 101 – 104 · Core Architecture', 'ခေါင်းစဉ် ၁၀၁ – ၁၀၄ · အခြေခံ စနစ်ဗိသုကာ', { mmClass: 'text-xs text-cyan-300/80 mm-text font-normal mt-0.5' });
+      document.getElementById('track-102-title').innerHTML = t('Topics 105 – 110 · Admin & Security', 'ခေါင်းစဉ် ၁၀၅ – ၁၁၀ · စီမံခန့်ခွဲမှုနှင့် လုံခြုံရေး', { mmClass: 'text-xs text-amber-300/80 mm-text font-normal mt-0.5' });
+      renderSidebarTopics();
+      renderTerminalHeader();
+      renderCheatsheetHeader();
+      renderQuizHeader();
+    }
+
     function navigate(view, lessonId) {
       state.activeView = view;
       ['dashboard', 'lesson', 'terminal', 'cheatsheet', 'quiz'].forEach(v => {
@@ -1036,7 +744,7 @@
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === view;
-        btn.classList.toggle('bg-[#131c31]', active);
+        btn.classList.toggle('bg-[#111a2e]', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('border', active);
         btn.classList.toggle('border-[#1e293b]', active);
@@ -1044,15 +752,10 @@
       if (view === 'lesson' && lessonId) {
         state.activeLessonId = lessonId;
         renderLesson(lessonId);
-      } else if (view === 'cheatsheet') {
-        renderCheatsheet();
-      } else if (view === 'quiz') {
-        renderQuiz();
-      } else if (view === 'dashboard') {
-        renderDashboard();
-      } else if (view === 'terminal') {
-        setTimeout(() => { const i = document.getElementById('term-input'); if (i) i.focus(); }, 50);
-      }
+      } else if (view === 'dashboard') renderDashboard();
+      else if (view === 'cheatsheet') renderCheatsheet();
+      else if (view === 'quiz') renderQuiz();
+      else if (view === 'terminal') setTimeout(() => document.getElementById('term-input')?.focus(), 60);
       toggleSidebar(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       refreshIcons();
@@ -1075,141 +778,223 @@
       document.getElementById('sb-overall-bar').style.width = pct + '%';
       document.getElementById('sb-101-pct').textContent = p101 + '%';
       document.getElementById('sb-102-pct').textContent = p102 + '%';
-      document.getElementById('sb-completed-count').textContent = `${done} / ${total}`;
 
       document.getElementById('dash-101-pct').textContent = p101 + '%';
       document.getElementById('dash-101-bar').style.width = p101 + '%';
-      document.getElementById('dash-101-meta').textContent = `${d101} of ${l101.length} objectives completed`;
+      document.getElementById('dash-101-meta').textContent = `${d101} / ${l101.length} ${tPlain('completed', 'ပြီးမြောက်')}`;
 
       document.getElementById('dash-102-pct').textContent = p102 + '%';
       document.getElementById('dash-102-bar').style.width = p102 + '%';
-      document.getElementById('dash-102-meta').textContent = `${d102} of ${l102.length} objectives completed`;
+      document.getElementById('dash-102-meta').textContent = `${d102} / ${l102.length} ${tPlain('completed', 'ပြီးမြောက်')}`;
+    }
 
-      // Sidebar topic links
+    function renderSidebarTopics() {
+      const q = (document.getElementById('sb-search')?.value || '').toLowerCase();
       ['101', '102'].forEach(ex => {
         const container = document.getElementById('sb-topics-' + ex);
-        container.innerHTML = TOPICS.filter(t => t.exam === ex).map(t => {
-          const tLessons = LESSONS.filter(l => l.topic === t.id);
+        const chev = document.getElementById('chev-' + ex);
+        if (chev) chev.style.transform = state.openGroups[ex] ? 'rotate(0deg)' : 'rotate(-90deg)';
+        if (!state.openGroups[ex] && !q) { container.innerHTML = ''; return; }
+        const matched = TOPICS.filter(tp => tp.exam === ex && (!q || (tp.id + ' ' + tp.titleEn + ' ' + tp.titleMm).toLowerCase().includes(q)));
+        container.innerHTML = matched.map(tp => {
+          const tLessons = LESSONS.filter(l => l.topic === tp.id);
           const tDone = tLessons.filter(l => state.completed.includes(l.id)).length;
+          const accent = ex === '101' ? 'text-cyan-400' : 'text-amber-400';
           return `
-            <button onclick="navigate('lesson', '${tLessons[0].id}')" class="w-full flex items-center justify-between px-3 py-1.5 rounded-md text-xs text-slate-400 hover:text-white hover:bg-[#131c31] transition-colors">
-              <span class="truncate"><span class="font-mono ${ex === '101' ? 'text-cyan-400' : 'text-amber-400'}">${t.id}</span> ${t.title}</span>
-              <span class="font-mono text-[10px] ${tDone === tLessons.length ? 'text-emerald-400' : 'text-slate-500'}">${tDone}/${tLessons.length}</span>
+            <button onclick="navigate('lesson', '${tLessons[0].id}')" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs text-slate-300 hover:bg-[#111a2e] hover:text-white transition-colors text-left">
+              <span class="truncate flex items-center gap-1.5">
+                <span>${tp.icon}</span>
+                <span class="font-mono ${accent}">${tp.id}</span>
+                <span class="truncate mm-text">${state.lang === 'mm' ? tp.titleMm : tp.titleEn}</span>
+              </span>
+              <span class="font-mono text-[10px] shrink-0 ${tDone === tLessons.length ? 'text-emerald-400' : 'text-slate-500'}">${tDone}/${tLessons.length}</span>
             </button>
           `;
         }).join('');
       });
     }
 
-    function filterDashTopics(f) {
+    function setDashFilter(f) {
       state.dashFilter = f;
-      document.querySelectorAll('.dash-filter').forEach(btn => {
-        const active = btn.dataset.filter === f;
-        btn.className = active
-          ? 'dash-filter px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-          : 'dash-filter px-3 py-1 rounded-md text-xs font-mono bg-[#131c31] text-slate-400 border border-[#1e293b] hover:text-white';
-      });
       renderDashboard();
     }
 
     function renderDashboard() {
       updateProgressUI();
-      const grid = document.getElementById('topics-grid');
-      const filteredTopics = TOPICS.filter(t => state.dashFilter === 'all' || t.exam === state.dashFilter);
+      renderSidebarTopics();
 
-      grid.innerHTML = filteredTopics.map(t => {
-        const tLessons = LESSONS.filter(l => l.topic === t.id);
+      document.getElementById('hero-content').innerHTML = `
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+            <span>🎓 LPIC-1 Version 5.0 · Dual Language (EN + မြန်မာ)</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug">
+            ${state.lang === 'mm'
+              ? '<span class="mm-text text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Linux စနစ်စီမံခန့်ခွဲမှု လေ့လာရေးစင်တာ</span>'
+              : 'Linux System Administration <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Study Hub</span>'}
+          </h1>
+          ${state.lang === 'dual' ? '<div class="text-base sm:text-lg font-semibold text-cyan-200/90 mm-text">Linux စနစ်စီမံခန့်ခွဲမှု လေ့လာရေးစင်တာ (အင်္ဂလိပ် + မြန်မာ)</div>' : ''}
+          <div class="text-slate-400 text-sm leading-relaxed">
+            ${t(
+              'Master all 10 official LPIC-1 v5.0 topics with bilingual lessons, a live terminal sandbox, searchable cheat sheet, and practice quizzes.',
+              'LPIC-1 v5.0 တရားဝင် ခေါင်းစဉ် ၁၀ ခုလုံးကို အင်္ဂလိပ်-မြန်မာ နှစ်ဘာသာ သင်ခန်းစာများ၊ Terminal Sandbox၊ Command အကျဉ်းနှင့် စမ်းသပ်မေးခွန်းများဖြင့် လေ့လာပါ။'
+            )}
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button onclick="navigate('terminal')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0b1120] font-semibold text-sm flex items-center gap-2 transition-colors shadow-lg shadow-emerald-500/20">
+            <i data-lucide="terminal" class="w-4 h-4"></i><span>${tPlain('Terminal', 'Terminal')}</span>
+          </button>
+          <button onclick="navigate('quiz')" class="px-4 py-2.5 rounded-xl bg-[#1e293b] hover:bg-[#334155] text-amber-300 font-medium text-sm flex items-center gap-2 border border-amber-500/30 transition-colors">
+            <i data-lucide="help-circle" class="w-4 h-4"></i><span>${tPlain('Quiz', 'မေးခွန်း')}</span>
+          </button>
+        </div>
+      `;
+
+      document.getElementById('roadmap-heading').innerHTML = `
+        <i data-lucide="layers" class="w-5 h-5 text-emerald-400"></i>
+        <span>${tPlain('Topic Roadmap (10 Topics)', 'ခေါင်းစဉ် လမ်းပြမြေပုံ (၁၀ ခု)')}</span>
+      `;
+
+      const filters = [
+        { id: 'all', en: 'All Topics', mm: 'အားလုံး' },
+        { id: '101', en: 'Exam 101-500', mm: 'စာမေးပွဲ 101' },
+        { id: '102', en: 'Exam 102-500', mm: 'စာမေးပွဲ 102' },
+        { id: 'inprogress', en: 'In Progress', mm: 'လေ့လာဆဲ' },
+        { id: 'completed', en: 'Completed', mm: 'ပြီးမြောက်ပြီး' }
+      ];
+      document.getElementById('dash-filters').innerHTML = filters.map(f => {
+        const active = state.dashFilter === f.id;
+        return `<button onclick="setDashFilter('${f.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium mm-text transition-all ${active ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-[#111a2e] text-slate-400 border border-[#1e293b] hover:text-white'}">${tPlain(f.en, f.mm)}</button>`;
+      }).join('');
+
+      const filtered = TOPICS.filter(tp => {
+        const tLessons = LESSONS.filter(l => l.topic === tp.id);
         const tDone = tLessons.filter(l => state.completed.includes(l.id)).length;
-        const accent = t.exam === '101' ? 'cyan' : 'amber';
+        if (state.dashFilter === '101') return tp.exam === '101';
+        if (state.dashFilter === '102') return tp.exam === '102';
+        if (state.dashFilter === 'completed') return tDone === tLessons.length;
+        if (state.dashFilter === 'inprogress') return tDone > 0 && tDone < tLessons.length;
+        return true;
+      });
+
+      const grid = document.getElementById('topics-grid');
+      grid.innerHTML = filtered.length ? filtered.map(tp => {
+        const tLessons = LESSONS.filter(l => l.topic === tp.id);
+        const tDone = tLessons.filter(l => state.completed.includes(l.id)).length;
+        const pct = Math.round((tDone / tLessons.length) * 100);
+        const totalWt = tLessons.reduce((acc, l) => acc + l.weight, 0);
+        const is101 = tp.exam === '101';
+        const grad = is101 ? 'from-emerald-500/10 to-cyan-500/10 border-cyan-500/25 hover:border-cyan-400/60' : 'from-amber-500/10 to-violet-500/10 border-amber-500/25 hover:border-amber-400/60';
+        const barGrad = is101 ? 'from-emerald-500 to-cyan-500' : 'from-amber-500 to-violet-500';
+        const badgeCls = is101 ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+
         return `
-          <div class="glass-card p-5 flex flex-col gap-3 hover:border-${accent}-500/40 transition-colors">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[11px] font-mono uppercase tracking-wider text-${accent}-400">Exam ${t.exam} · Topic ${t.id}</span>
-                <h3 class="text-base font-bold text-white mt-0.5">${t.title}</h3>
+          <div class="rounded-2xl p-5 bg-gradient-to-br ${grad} border transition-all duration-200 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#0b1120] border border-[#1e293b] flex items-center justify-center text-2xl shrink-0">${tp.icon}</div>
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono border ${badgeCls}">${tp.exam}-500</span>
+                    <span class="text-[11px] font-mono text-slate-400">Topic ${tp.id}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#0b1120] text-slate-300 border border-[#1e293b]">wt ${totalWt}</span>
+                  </div>
+                  <h3 class="text-base font-bold text-white leading-snug">
+                    ${t(tp.titleEn, tp.titleMm, { mmClass: 'text-sm font-medium text-slate-300 mm-text mt-0.5' })}
+                  </h3>
+                </div>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-mono ${tDone === tLessons.length ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-[#0b1120] text-slate-400 border border-[#1e293b]'}">${tDone}/${tLessons.length}</span>
+              <span class="text-xs font-mono font-bold ${pct === 100 ? 'text-emerald-400' : 'text-slate-300'}">${tDone}/${tLessons.length}</span>
             </div>
-            <div class="space-y-1.5">
+
+            <div class="text-xs text-slate-400">
+              ${t(tp.descEn, tp.descMm, { mmClass: 'text-xs text-slate-400 mm-text mt-0.5' })}
+            </div>
+
+            <div class="h-1.5 w-full bg-[#0b1120] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${barGrad} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
               ${tLessons.map(l => {
-                const isDone = state.completed.includes(l.id);
-                return `
-                  <button onclick="navigate('lesson', '${l.id}')" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-[#1a2540] border border-[#1e293b] text-left text-xs transition-colors group">
-                    <span class="flex items-center gap-2 min-w-0">
-                      <span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${isDone ? 'bg-emerald-500/20 text-emerald-400' : 'bg-[#1e293b] text-slate-500'}">
-                        <i data-lucide="${isDone ? 'check' : 'circle'}" class="w-2.5 h-2.5"></i>
-                      </span>
-                      <span class="font-mono text-${accent}-400 shrink-0">${l.id}</span>
-                      <span class="text-slate-300 group-hover:text-white truncate">${l.title}</span>
-                    </span>
-                    <span class="font-mono text-[10px] text-slate-500 shrink-0">wt ${l.weight}</span>
-                  </button>
-                `;
+                const done = state.completed.includes(l.id);
+                return `<button onclick="navigate('lesson', '${l.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors ${done ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300' : 'bg-[#0b1120] border-[#1e293b] text-slate-300 hover:border-slate-500 hover:text-white'}">${done ? '✓ ' : ''}${l.id}</button>`;
               }).join('')}
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') : `<div class="col-span-full glass-card p-8 text-center text-slate-400 mm-text">${tPlain('No topics match this filter yet.', 'ဤစစ်ထုတ်မှုနှင့် ကိုက်ညီသော ခေါင်းစဉ် မရှိသေးပါ။')}</div>`;
       refreshIcons();
     }
 
-    function toggleComplete(lessonId) {
-      const idx = state.completed.indexOf(lessonId);
-      if (idx === -1) state.completed.push(lessonId);
+    function toggleComplete(id) {
+      const idx = state.completed.indexOf(id);
+      if (idx === -1) state.completed.push(id);
       else state.completed.splice(idx, 1);
       saveState();
       updateProgressUI();
-      renderLesson(lessonId);
-      showToast(idx === -1 ? `Objective ${lessonId} marked complete` : `Objective ${lessonId} unmarked`);
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-      showToast('Copied command to clipboard');
+      renderSidebarTopics();
+      renderLesson(id);
+      showToast(idx === -1 ? tPlain(`${id} completed!`, `${id} ပြီးမြောက်ကြောင်း မှတ်သားပြီး!`) : tPlain(`${id} unmarked`, `${id} ပြန်ဖြုတ်ပြီး`));
     }
 
     function renderLesson(id) {
       const idx = LESSONS.findIndex(l => l.id === id);
       const l = LESSONS[idx];
       if (!l) return;
-      const isDone = state.completed.includes(l.id);
+      const done = state.completed.includes(l.id);
       const prev = idx > 0 ? LESSONS[idx - 1] : null;
       const next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
-      const accent = l.exam === '101' ? 'cyan' : 'amber';
+      const is101 = l.exam === '101';
+      const badgeCls = is101 ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
 
       document.getElementById('lesson-nav-btns').innerHTML = `
-        ${prev ? `<button onclick="navigate('lesson', '${prev.id}')" class="px-3 py-1.5 rounded-lg bg-[#131c31] border border-[#1e293b] text-xs font-mono text-slate-300 hover:text-white">&larr; ${prev.id}</button>` : ''}
-        ${next ? `<button onclick="navigate('lesson', '${next.id}')" class="px-3 py-1.5 rounded-lg bg-[#131c31] border border-[#1e293b] text-xs font-mono text-slate-300 hover:text-white">${next.id} &rarr;</button>` : ''}
+        ${prev ? `<button onclick="navigate('lesson', '${prev.id}')" class="px-3 py-1.5 rounded-lg bg-[#111a2e] border border-[#1e293b] text-xs font-mono text-slate-300 hover:text-white">&larr; ${prev.id}</button>` : ''}
+        ${next ? `<button onclick="navigate('lesson', '${next.id}')" class="px-3 py-1.5 rounded-lg bg-[#111a2e] border border-[#1e293b] text-xs font-mono text-slate-300 hover:text-white">${next.id} &rarr;</button>` : ''}
       `;
 
+      const tableHtml = l.table ? `
+        <div class="overflow-x-auto rounded-xl border border-[#1e293b]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-[#0b1120] text-slate-400 font-mono">
+              <tr>${l.table.headers.map(h => `<th class="px-4 py-2.5">${h}</th>`).join('')}</tr>
+            </thead>
+            <tbody class="divide-y divide-[#1e293b] text-slate-300 mm-text">
+              ${l.table.rows.map(r => `<tr>${r.map((cell, ci) => `<td class="px-4 py-2.5 ${ci === 0 ? 'font-mono text-cyan-300' : ''}">${cell}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
       const snippetsHtml = l.snippets.length ? `
-        <div class="space-y-3">
-          <h3 class="text-sm font-mono uppercase tracking-wider text-slate-400">Command Examples</h3>
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400">${tPlain('Command Examples', 'Command နမူနာများ')}</h3>
           ${l.snippets.map(s => `
-            <div class="rounded-lg overflow-hidden border border-[#1e293b] bg-[#070b14]">
-              <div class="px-3 py-1.5 bg-[#131c31] border-b border-[#1e293b] flex items-center justify-between text-xs">
-                <span class="text-slate-400">${s.label}</span>
-                <button onclick="copyText('${s.cmd.replace(/'/g, "\\'")}')" class="font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
-                  <i data-lucide="copy" class="w-3 h-3"></i> Copy
+            <div class="rounded-xl overflow-hidden border border-[#1e293b] bg-[#070b14]">
+              <div class="px-3.5 py-2 bg-[#111a2e] border-b border-[#1e293b] flex items-center justify-between text-xs gap-2">
+                <span class="text-slate-300 mm-text">${tPlain(s.labelEn, s.labelMm)}</span>
+                <button onclick="copyText('${s.cmd.replace(/'/g, "\\'")}')" class="font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 shrink-0">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
                 </button>
               </div>
-              <pre class="p-3 text-xs sm:text-sm font-mono text-emerald-400 overflow-x-auto">$ ${s.cmd}</pre>
+              <pre class="p-3.5 text-xs sm:text-sm font-mono text-emerald-400 overflow-x-auto">$ ${s.cmd}</pre>
             </div>
           `).join('')}
         </div>
       ` : '';
 
       const exHtml = l.exercises.length ? `
-        <div class="space-y-2.5 pt-2">
-          <h3 class="text-sm font-mono uppercase tracking-wider text-amber-400">Guided &amp; Explorational Exercises</h3>
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400">${tPlain('Guided Exercises', 'လေ့ကျင့်ခန်း မေးခွန်းများ')}</h3>
           ${l.exercises.map((ex, i) => `
-            <div class="rounded-lg border border-[#1e293b] bg-[#0b1120] overflow-hidden">
-              <button onclick="document.getElementById('acc-${i}').classList.toggle('open')" class="w-full px-4 py-3 text-left text-sm text-slate-200 flex items-center justify-between gap-3 hover:bg-[#131c31]">
-                <span><strong>Q${i + 1}:</strong> ${ex.q}</span>
-                <span class="text-xs font-mono text-cyan-400 shrink-0">Show Answer</span>
+            <div class="rounded-xl border border-[#1e293b] bg-[#0b1120] overflow-hidden">
+              <button onclick="document.getElementById('acc-ex-${i}').classList.toggle('open')" class="w-full px-4 py-3 text-left text-sm text-slate-200 flex items-center justify-between gap-3 hover:bg-[#111a2e]">
+                <span class="mm-text">${t(`Q${i + 1}: ${ex.qEn}`, `မေးခွန်း ${i + 1}: ${ex.qMm}`)}</span>
+                <span class="text-xs font-mono text-cyan-400 shrink-0">${tPlain('Answer', 'အဖြေ')}</span>
               </button>
-              <div id="acc-${i}" class="accordion-content bg-[#070b14] border-t border-[#1e293b]">
-                <div class="px-4 py-3 text-sm text-emerald-300 font-mono">${ex.a}</div>
+              <div id="acc-ex-${i}" class="accordion-content bg-[#070b14] border-t border-[#1e293b]">
+                <div class="px-4 py-3 text-sm text-emerald-300 font-mono mm-text">${t(ex.aEn, ex.aMm, { mmClass: 'text-emerald-200/90 text-sm mm-text mt-1' })}</div>
               </div>
             </div>
           `).join('')}
@@ -1217,40 +1002,34 @@
       ` : '';
 
       document.getElementById('lesson-container').innerHTML = `
-        <div class="glass-card p-6 space-y-5">
+        <div class="glass-card p-6 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#1e293b] pb-5">
             <div class="space-y-2">
               <div class="flex flex-wrap gap-2">
-                <span class="px-2 py-0.5 rounded text-xs font-mono bg-${accent}-500/15 text-${accent}-400 border border-${accent}-500/30">Exam ${l.exam}</span>
-                <span class="px-2 py-0.5 rounded text-xs font-mono bg-[#0b1120] text-slate-300 border border-[#1e293b]">Objective ${l.id}</span>
-                <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Weight ${l.weight}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono border ${badgeCls}">Exam ${l.exam}-500</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#0b1120] text-slate-300 border border-[#1e293b]">Objective ${l.id}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Weight ${l.weight}</span>
               </div>
-              <h1 class="text-2xl font-bold text-white">${l.title}</h1>
+              <h1 class="text-2xl font-bold text-white leading-snug">
+                ${t(l.titleEn, l.titleMm, { mmClass: 'text-lg font-medium text-cyan-200/90 mm-text mt-1' })}
+              </h1>
             </div>
-            <button onclick="toggleComplete('${l.id}')" class="px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shrink-0 transition-colors ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-emerald-500 hover:bg-emerald-400 text-[#0b1120]'}">
-              <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
-              <span>${isDone ? 'Completed' : 'Mark as Complete'}</span>
+            <button onclick="toggleComplete('${l.id}')" class="px-4 py-2.5 rounded-xl text-sm font-semibold mm-text flex items-center gap-2 shrink-0 transition-colors ${done ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-emerald-500 hover:bg-emerald-400 text-[#0b1120]'}">
+              <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+              <span>${done ? tPlain('Completed', 'ပြီးမြောက်ပြီး') : tPlain('Mark Complete', 'ပြီးမြောက်ကြောင်း မှတ်သားမည်')}</span>
             </button>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="lg:col-span-2 p-4 rounded-lg bg-[#0b1120] border border-[#1e293b] space-y-2">
-              <div class="text-xs font-mono uppercase text-slate-400">Key Knowledge Areas</div>
-              <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
-                ${l.knowledge.map(k => `<li>${k}</li>`).join('')}
-              </ul>
-            </div>
-            <div class="p-4 rounded-lg bg-[#0b1120] border border-[#1e293b] space-y-2">
-              <div class="text-xs font-mono uppercase text-slate-400">Files, Terms &amp; Utilities</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${l.files.map(f => `<code class="code-inline">${f}</code>`).join('')}
-              </div>
-            </div>
+          <div class="p-4 rounded-xl bg-[#0b1120] border border-[#1e293b] text-sm text-slate-200 leading-relaxed">
+            ${t(l.summaryEn, l.summaryMm, { mmClass: 'text-sm text-slate-300 mm-text mt-1.5' })}
           </div>
 
-          <div class="pt-2 space-y-4">
-            ${l.content}
+          <div class="space-y-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">${tPlain('Key Commands & Files', 'အဓိက Command နှင့် File များ')}</div>
+            <div class="flex flex-wrap gap-1.5">${l.files.map(f => `<code class="code-inline">${f}</code>`).join('')}</div>
           </div>
+
+          ${tableHtml}
           ${snippetsHtml}
           ${exHtml}
         </div>
@@ -1259,100 +1038,57 @@
     }
 
     /* =====================================================================
-       Interactive Terminal Simulator
+       Terminal Sandbox
     ===================================================================== */
     const termHistory = [];
     let termHistIdx = -1;
-
     const TERM_RESPONSES = {
-      'help': `Supported simulated LPIC-1 commands:
-  lspci | lspci -s 04:02.0 -v | lspci -s 01:00.0 -k
-  lsusb | lsusb -t
-  lsmod
-  dmesg
-  journalctl --list-boots | journalctl -b 0
-  runlevel | systemctl get-default | systemctl status sshd.service
-  ldd /usr/bin/git | ldconfig -p
-  dpkg-query -S /usr/bin/unrar-nonfree | dpkg -L unrar
-  rpm -qf /usr/bin/unzip | rpm -qi unzip
-  dbus-uuidgen --get
-  echo $0 | echo $PATH | echo $HOME | echo $USER | echo $SHELL | echo $HISTCONTROL
-  env | alias | uname -o | cat /proc/cmdline | cat /etc/ld.so.conf | clear`,
-      'lspci': `00:00.0 Host bridge: Intel Corporation 8th Gen Core Processor
-00:02.0 VGA compatible controller: Intel Corporation UHD Graphics 620
-01:00.0 3D controller: NVIDIA Corporation GP108M [GeForce MX150]
-04:02.0 Network controller: Intel Corporation Wireless 8265 / 8275`,
-      'lspci -s 04:02.0 -v': `04:02.0 Network controller: Intel Corporation Wireless 8265 / 8275 (rev 78)
-        Subsystem: Intel Corporation Dual Band Wireless-AC 8265
-        Flags: bus master, fast devsel, latency 0, IRQ 132
-        Kernel driver in use: iwlwifi`,
-      'lspci -s 01:00.0 -k': `01:00.0 3D controller: NVIDIA Corporation GP108M [GeForce MX150] (rev a1)
-        Subsystem: Lenovo GP108M [GeForce MX150]
-        Kernel driver in use: nouveau
-        Kernel modules: nouveau`,
-      'lsusb': `Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
-Bus 001 Device 002: ID 046d:c52b Logitech, Inc. Unifying Receiver
-Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub`,
-      'lsusb -t': `/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/6p, 5000M
-/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/12p, 480M
-    |__ Port 3: Dev 2, If 0, Class=Human Interface Device, Driver=usbhid, 12M`,
-      'lsmod': `Module                  Size  Used by
-iwlwifi               319488  1
-mac80211              847872  1 iwlwifi
-ext4                  733184  2`,
-      'dmesg': `[    0.000000] Linux version 5.10.0-21-amd64 (debian-kernel@lists.debian.org)
-[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-5.10.0-21-amd64 root=/dev/sda1 ro quiet
-[    1.248102] EXT4-fs (sda1): mounted filesystem with ordered data mode.`,
-      'journalctl --list-boots': `-1 7a2d9c1f0e8a4c2b Tue 2026-12-15 08:11:02 UTC—Tue 2026-12-15 21:40:11 UTC
- 0 3f8b1a9d4c6e4108 Wed 2026-12-16 09:00:05 UTC—Sat 2026-12-19 17:42:00 UTC`,
-      'journalctl -b 0': `-- Journal begins at Tue 2026-12-15 08:11:02 UTC --
-Dec 16 09:00:05 debian kernel: Linux version 5.10.0-21-amd64
-Dec 16 09:00:07 debian systemd[1]: Started OpenBSD Secure Shell server.`,
-      'runlevel': `N 5`,
-      'systemctl get-default': `graphical.target`,
-      'systemctl status sshd.service': `● sshd.service - OpenBSD Secure Shell server
-     Loaded: loaded (/lib/systemd/system/ssh.service; enabled)
-     Active: active (running) since Wed 2026-12-16 09:00:07 UTC`,
-      'ldd /usr/bin/git': `        linux-vdso.so.1 (0x00007fffd2bf0000)
-        libpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0
-        libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1
-        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6`,
-      'ldconfig -p': `642 libs found in cache '/etc/ld.so.cache'
-        libz.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libz.so.1
-        libc.so.6 (libc6,x86-64) => /lib/x86_64-linux-gnu/libc.so.6`,
-      'dpkg-query -S /usr/bin/unrar-nonfree': `unrar: /usr/bin/unrar-nonfree`,
-      'dpkg -L unrar': `/.\n/usr\n/usr/bin\n/usr/bin/unrar-nonfree\n/usr/share/man/man1/unrar-nonfree.1.gz`,
-      'rpm -qf /usr/bin/unzip': `unzip-6.0-57.el9.x86_64`,
-      'rpm -qi unzip': `Name        : unzip\nVersion     : 6.0\nRelease     : 57.el9\nArchitecture: x86_64\nSummary     : A utility for unpacking zip files`,
-      'dbus-uuidgen --get': `4f9b2c8e1a3d4e7f8b0c6a2d5e9f1b3c`,
-      'echo $0': `-bash`,
-      'echo $PATH': `/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games`,
-      'echo $HOME': `/home/user2`,
-      'echo $USER': `user2`,
-      'echo $SHELL': `/bin/bash`,
-      'echo $HISTCONTROL': `ignoredups:ignorespace`,
-      'env': `SHELL=/bin/bash\nUSER=user2\nHOME=/home/user2\nLANG=en_US.UTF-8\nPATH=/usr/local/bin:/usr/bin:/bin`,
-      'alias': `alias ll='ls -alF'\nalias la='ls -A'\nalias l='ls -CF'`,
-      'uname -o': `GNU/Linux`,
-      'cat /proc/cmdline': `BOOT_IMAGE=/boot/vmlinuz-5.10.0-21-amd64 root=/dev/sda1 ro quiet`,
-      'cat /etc/ld.so.conf': `include /etc/ld.so.conf.d/*.conf`
+      'help': `Available LPIC-1 commands / စမ်းသပ်နိုင်သော Command များ:
+  ls | pwd | whoami | uname -a | cat /proc/cpuinfo | df -h | free -h
+  ps aux | ip addr | grep | history | lspci | lsusb | clear`,
+      'ls': `Desktop  Documents  Downloads  lpic1-notes.txt  scripts/  test.sh`,
+      'pwd': `/home/learner`,
+      'whoami': `learner`,
+      'uname -a': `Linux lpic1-host 5.15.0-91-generic #101-Ubuntu SMP x86_64 GNU/Linux`,
+      'cat /proc/cpuinfo': `processor\t: 0\nvendor_id\t: GenuineIntel\nmodel name\t: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz\ncpu cores\t: 6`,
+      'df -h': `Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2   50G   14G   34G  29% /\n/dev/nvme0n1p1  512M   12M  500M   3% /boot/efi`,
+      'free -h': `               total        used        free      shared  buff/cache   available\nMem:            15Gi       2.8Gi       9.4Gi       210Mi       3.2Gi        12Gi\nSwap:          4.0Gi          0B       4.0Gi`,
+      'ps aux': `USER       PID %CPU %MEM   COMMAND\nroot         1  0.0  0.1   /sbin/init\nroot       412  0.0  0.2   /usr/sbin/sshd -D\nlearner   1842  0.1  0.1   bash`,
+      'ip addr': `1: lo: <LOOPBACK,UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP> mtu 1500\n    inet 192.168.1.42/24 brd 192.168.1.255 scope global eth0`,
+      'lspci': `00:00.0 Host bridge: Intel Corporation Device 9b54\n01:00.0 VGA compatible controller: NVIDIA Corporation TU117M\n02:00.0 Network controller: Intel Corporation Wi-Fi 6 AX201`,
+      'lsusb': `Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 001 Device 002: ID 046d:c52b Logitech Unifying Receiver`,
+      'grep': `Usage: grep [OPTION]... PATTERN [FILE]...  (Try: grep -i root /etc/passwd)`
     };
 
+    function renderTerminalHeader() {
+      const el = document.getElementById('term-header');
+      if (!el) return;
+      el.innerHTML = `
+        <div>
+          <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="terminal-square" class="w-6 h-6 text-emerald-400"></i>
+            <span>${tPlain('Linux Terminal Sandbox', 'Linux Terminal လက်တွေ့စမ်းသပ်ခန်း')}</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 mm-text">${tPlain('Use Up/Down arrows for history. Click chips below to run quickly.', 'Up/Down arrow ဖြင့် ယခင် Command များ ပြန်ခေါ်နိုင်ပါသည်။')}</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${['help', 'uname -a', 'df -h', 'free -h', 'ip addr', 'clear'].map(c =>
+            `<button onclick="runQuickCmd('${c}')" class="px-2.5 py-1 rounded-md bg-[#111a2e] border border-[#1e293b] hover:border-cyan-500/50 text-xs font-mono ${c === 'clear' ? 'text-rose-300' : 'text-cyan-300'}">${c}</button>`
+          ).join('')}
+        </div>
+      `;
+      refreshIcons();
+    }
+
     function runQuickCmd(cmd) {
-      const input = document.getElementById('term-input');
-      if (input) {
-        input.value = cmd;
-        executeTerminalCmd(cmd);
-        input.value = '';
-        input.focus();
-      }
+      executeTerminalCmd(cmd);
+      document.getElementById('term-input')?.focus();
     }
 
     function handleTerminalSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('term-input');
-      const cmd = input.value.trim();
-      executeTerminalCmd(cmd);
+      executeTerminalCmd(input.value.trim());
       input.value = '';
     }
 
@@ -1361,84 +1097,73 @@ Dec 16 09:00:07 debian systemd[1]: Started OpenBSD Secure Shell server.`,
       if (!cmd) return;
       termHistory.push(cmd);
       termHistIdx = termHistory.length;
+      if (cmd === 'clear') { out.innerHTML = ''; return; }
 
-      if (cmd === 'clear') {
-        out.innerHTML = '';
-        return;
+      const line = document.createElement('div');
+      line.innerHTML = `<span class="text-emerald-400 font-semibold">learner@lpic1:~$</span> <span class="text-slate-100">${cmd.replace(/</g, '&lt;')}</span>`;
+      out.appendChild(line);
+
+      const res = document.createElement('pre');
+      res.className = 'whitespace-pre-wrap text-slate-300 pl-2 border-l-2 border-[#1e293b]';
+      if (cmd === 'history') res.textContent = termHistory.map((h, i) => `  ${i + 1}  ${h}`).join('\n');
+      else if (Object.prototype.hasOwnProperty.call(TERM_RESPONSES, cmd)) res.textContent = TERM_RESPONSES[cmd];
+      else {
+        res.className = 'text-amber-400 pl-2';
+        res.textContent = `bash: ${cmd.split(' ')[0]}: command not simulated. Type 'help'.`;
       }
-
-      const cmdDiv = document.createElement('div');
-      cmdDiv.innerHTML = `<span class="text-emerald-400 font-semibold">user2@debian:~$</span> <span class="text-slate-100">${cmd.replace(/</g, '&lt;')}</span>`;
-      out.appendChild(cmdDiv);
-
-      const resDiv = document.createElement('pre');
-      resDiv.className = 'whitespace-pre-wrap text-slate-300 pl-2 border-l-2 border-[#1e293b]';
-      if (Object.prototype.hasOwnProperty.call(TERM_RESPONSES, cmd)) {
-        resDiv.textContent = TERM_RESPONSES[cmd];
-      } else {
-        resDiv.className = 'text-amber-400 pl-2';
-        resDiv.textContent = `bash: ${cmd.split(' ')[0]}: command not simulated. Type 'help' for supported commands.`;
-      }
-      out.appendChild(resDiv);
+      out.appendChild(res);
       out.scrollTop = out.scrollHeight;
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      const termInput = document.getElementById('term-input');
-      if (termInput) {
-        termInput.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowUp' && termHistory.length) {
-            e.preventDefault();
-            if (termHistIdx > 0) termHistIdx--;
-            termInput.value = termHistory[termHistIdx] || '';
-          } else if (e.key === 'ArrowDown' && termHistory.length) {
-            e.preventDefault();
-            if (termHistIdx < termHistory.length - 1) {
-              termHistIdx++;
-              termInput.value = termHistory[termHistIdx];
-            } else {
-              termHistIdx = termHistory.length;
-              termInput.value = '';
-            }
-          }
-        });
-      }
-      renderDashboard();
-      refreshIcons();
-    });
 
     /* =====================================================================
        Cheat Sheet & Quiz
     ===================================================================== */
+    function renderCheatsheetHeader() {
+      const el = document.getElementById('cs-header');
+      if (!el) return;
+      el.innerHTML = `
+        <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+          <i data-lucide="book-open" class="w-6 h-6 text-cyan-400"></i>
+          <span>${tPlain('Command Cheat Sheet', 'Command အကျဉ်းချုပ်')}</span>
+        </h1>
+        <p class="text-sm text-slate-400 mt-1 mm-text">${tPlain('Searchable bilingual LPIC-1 command reference with one-click copy.', 'အင်္ဂလိပ်-မြန်မာ ရှင်းလင်းချက်ပါ LPIC-1 Command စာရင်း။')}</p>
+      `;
+      refreshIcons();
+    }
+
     function renderCheatsheet() {
       const q = (document.getElementById('cs-search').value || '').toLowerCase();
       const ef = document.getElementById('cs-exam-filter').value;
-      const rows = CHEATSHEET.filter(c => {
-        if (ef !== 'all' && c.exam !== ef) return false;
-        if (!q) return true;
-        return (c.cmd + ' ' + c.flags + ' ' + c.topic + ' ' + c.desc).toLowerCase().includes(q);
-      });
+      const rows = CHEATSHEET.filter(c => (ef === 'all' || c.exam === ef) && (!q || (c.cmd + ' ' + c.flags + ' ' + c.topic + ' ' + c.en + ' ' + c.mm).toLowerCase().includes(q)));
       document.getElementById('cs-tbody').innerHTML = rows.length ? rows.map(c => `
-        <tr class="hover:bg-[#1a2540]/60 transition-colors">
+        <tr class="hover:bg-[#1a2540]/50 transition-colors">
           <td class="px-4 py-3 font-mono text-cyan-400 font-medium whitespace-nowrap">${c.cmd}</td>
           <td class="px-4 py-3 font-mono text-xs text-emerald-400">${c.flags}</td>
-          <td class="px-4 py-3 font-mono text-xs"><span class="px-2 py-0.5 rounded bg-${c.exam === '101' ? 'cyan' : 'amber'}-500/15 text-${c.exam === '101' ? 'cyan' : 'amber'}-400">${c.topic}</span></td>
-          <td class="px-4 py-3 text-slate-300 text-xs sm:text-sm">${c.desc}</td>
+          <td class="px-4 py-3 font-mono text-xs"><span class="px-2 py-0.5 rounded bg-${c.exam === '101' ? 'cyan' : 'amber'}-500/15 text-${c.exam === '101' ? 'cyan' : 'amber'}-300">${c.topic}</span></td>
+          <td class="px-4 py-3 text-slate-300 text-xs sm:text-sm">${t(c.en, c.mm, { mmClass: 'text-slate-400 text-xs mm-text mt-0.5' })}</td>
+          <td class="px-4 py-3 text-right">
+            <button onclick="copyText('${c.cmd.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded bg-[#0b1120] border border-[#1e293b] text-xs font-mono text-cyan-300 hover:border-cyan-500/50">Copy</button>
+          </td>
         </tr>
-      `).join('') : `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">No matching commands found.</td></tr>`;
+      `).join('') : `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400 mm-text">${tPlain('No commands found.', 'Command မတွေ့ပါ။')}</td></tr>`;
+    }
+
+    function renderQuizHeader() {
+      const el = document.getElementById('quiz-header');
+      if (!el) return;
+      el.innerHTML = `
+        <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+          <i data-lucide="help-circle" class="w-6 h-6 text-amber-400"></i>
+          <span>${tPlain('Practice Quiz Engine', 'စမ်းသပ်မေးခွန်းများ')}</span>
+        </h1>
+        <p class="text-sm text-slate-400 mt-1 mm-text">${tPlain('Instant EN + Myanmar explanations for every question.', 'မေးခွန်းတိုင်းအတွက် အင်္ဂလိပ်-မြန်မာ ရှင်းလင်းချက် ပါဝင်ပါသည်။')}</p>
+      `;
+      refreshIcons();
     }
 
     let quizAnswers = {};
-    function resetQuizSession() {
-      quizAnswers = {};
-      renderQuiz();
-    }
-
-    function answerQuiz(idx, optIdx) {
-      quizAnswers[idx] = optIdx;
-      renderQuiz();
-    }
+    function resetQuizSession() { quizAnswers = {}; renderQuiz(); }
+    function answerQuiz(i, o) { quizAnswers[i] = o; renderQuiz(); }
 
     function renderQuiz() {
       const ef = document.getElementById('quiz-filter').value;
@@ -1446,10 +1171,12 @@ Dec 16 09:00:07 debian systemd[1]: Started OpenBSD Secure Shell server.`,
       let score = 0;
       const answered = Object.keys(quizAnswers).length;
       list.forEach((q, i) => { if (quizAnswers[i] === q.ans) score++; });
+      const pct = list.length ? Math.round((score / list.length) * 100) : 0;
 
       document.getElementById('quiz-score').textContent = `${score} / ${list.length}`;
       document.getElementById('quiz-answered').textContent = `${answered} / ${list.length}`;
-      document.getElementById('quiz-pct').textContent = list.length ? Math.round((score / list.length) * 100) + '%' : '0%';
+      document.getElementById('quiz-pct').textContent = pct + '%';
+      document.getElementById('quiz-bar').style.width = (list.length ? Math.round((answered / list.length) * 100) : 0) + '%';
 
       document.getElementById('quiz-container').innerHTML = list.map((q, i) => {
         const chosen = quizAnswers[i];
@@ -1457,10 +1184,12 @@ Dec 16 09:00:07 debian systemd[1]: Started OpenBSD Secure Shell server.`,
         return `
           <div class="glass-card p-5 space-y-3">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span class="text-${q.exam === '101' ? 'cyan' : 'amber'}-400">Exam ${q.exam} · Objective ${q.topic}</span>
-              <span class="text-slate-500">Question ${i + 1}</span>
+              <span class="text-${q.exam === '101' ? 'cyan' : 'amber'}-400">Exam ${q.exam}-500 · ${q.topic}</span>
+              <span class="text-slate-500">Q${i + 1}</span>
             </div>
-            <p class="font-semibold text-white text-sm sm:text-base">${q.q}</p>
+            <div class="font-semibold text-white text-sm sm:text-base leading-relaxed">
+              ${t(q.qEn, q.qMm, { mmClass: 'text-sm font-normal text-cyan-200/90 mm-text mt-1' })}
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${q.opts.map((opt, oIdx) => {
                 let cls = 'bg-[#0b1120] border-[#1e293b] text-slate-300 hover:border-slate-500';
@@ -1468,10 +1197,10 @@ Dec 16 09:00:07 debian systemd[1]: Started OpenBSD Secure Shell server.`,
                   if (oIdx === q.ans) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-300';
                   else if (oIdx === chosen) cls = 'bg-rose-500/15 border-rose-500 text-rose-300';
                 }
-                return `<button onclick="answerQuiz(${i}, ${oIdx})" class="px-3.5 py-2.5 rounded-lg border text-left text-xs sm:text-sm font-mono transition-colors ${cls}">${opt}</button>`;
+                return `<button onclick="answerQuiz(${i}, ${oIdx})" class="px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-mono transition-colors ${cls}">${opt}</button>`;
               }).join('')}
             </div>
-            ${done ? `<div class="p-3 rounded-lg bg-[#0b1120] border-l-4 ${chosen === q.ans ? 'border-emerald-500 text-emerald-300' : 'border-amber-500 text-amber-200'} text-xs sm:text-sm">${q.exp}</div>` : ''}
+            ${done ? `<div class="p-3.5 rounded-xl bg-[#0b1120] border-l-4 ${chosen === q.ans ? 'border-emerald-500 text-emerald-300' : 'border-amber-500 text-amber-200'} text-xs sm:text-sm">${t(q.expEn, q.expMm, { mmClass: 'text-xs sm:text-sm mm-text mt-1 opacity-90' })}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -1480,17 +1209,38 @@ Dec 16 09:00:07 debian systemd[1]: Started OpenBSD Secure Shell server.`,
     function handleReset(btn) {
       if (btn.dataset.armed !== 'true') {
         btn.dataset.armed = 'true';
-        btn.querySelector('span').textContent = 'Confirm Reset?';
-        setTimeout(() => { btn.dataset.armed = 'false'; btn.querySelector('span').textContent = 'Reset Progress'; }, 3500);
+        btn.querySelector('span').textContent = tPlain('Confirm Reset?', 'ဖျက်ရန် သေချာပါသလား?');
+        setTimeout(() => { btn.dataset.armed = 'false'; btn.querySelector('span').textContent = tPlain('Reset Progress', 'ပြန်လည်စတင်ရန်'); }, 3500);
         return;
       }
       btn.dataset.armed = 'false';
-      btn.querySelector('span').textContent = 'Reset Progress';
+      btn.querySelector('span').textContent = tPlain('Reset Progress', 'ပြန်လည်စတင်ရန်');
       state.completed = [];
       saveState();
       renderDashboard();
-      showToast('All study progress has been reset');
+      showToast(tPlain('Progress reset', 'တိုးတက်မှုများ ပြန်လည်စတင်ပြီး'));
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      const ti = document.getElementById('term-input');
+      if (ti) {
+        ti.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowUp' && termHistory.length) {
+            e.preventDefault();
+            if (termHistIdx > 0) termHistIdx--;
+            ti.value = termHistory[termHistIdx] || '';
+          } else if (e.key === 'ArrowDown' && termHistory.length) {
+            e.preventDefault();
+            if (termHistIdx < termHistory.length - 1) { termHistIdx++; ti.value = termHistory[termHistIdx]; }
+            else { termHistIdx = termHistory.length; ti.value = ''; }
+          }
+        });
+      }
+      applyLanguageUI();
+      renderDashboard();
+      refreshIcons();
+    });
   </script>
 </body>
 </html>
